@@ -18,6 +18,10 @@ class LLMUnavailable(RuntimeError):
     pass
 
 
+class LLMBadOutput(LLMUnavailable):
+    """The model answered, but not with valid JSON. Callers may retry."""
+
+
 _status_cache: dict[str, tuple[float, bool]] = {}
 _STATUS_TTL = 30.0
 
@@ -61,11 +65,23 @@ def generate_json(prompt: str, system: str, temperature: float = 0.4) -> dict:
             timeout=s.llm_timeout_seconds,
         )
         r.raise_for_status()
-        return json.loads(r.json()["response"])
-    except (httpx.HTTPError, KeyError, json.JSONDecodeError) as exc:
+        raw = r.json()["response"]
+    except (httpx.HTTPError, KeyError, ValueError) as exc:
         log.warning("LLM call failed: %s", exc)
         _status_cache.pop(s.ollama_model, None)
         raise LLMUnavailable(str(exc)) from exc
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError:
+        # Small models sometimes truncate or add trailing text; salvage the first JSON object.
+        start, end = raw.find("{"), raw.rfind("}")
+        if start != -1 and end > start:
+            try:
+                return json.loads(raw[start:end + 1])
+            except json.JSONDecodeError:
+                pass
+        log.info("LLM returned malformed JSON (%d chars)", len(raw))
+        raise LLMBadOutput("Model returned malformed JSON")
 
 
 def embed(texts: list[str]) -> list[list[float]]:

@@ -187,7 +187,7 @@ def test_full_email_lifecycle(client, auth):
     assert client.delete(f"/api/outreach/{e['id']}", headers=auth).status_code == 409
 
     stats = client.get("/api/dashboard/stats", headers=auth).json()
-    assert stats["emails_generated"] == 1 and stats["replied"] == 1 and stats["total_startups"] >= 30
+    assert stats["emails_generated"] == 1 and stats["replied"] == 1 and stats["sent_test"] == 1 and stats["total_startups"] >= 30
 
 
 def test_other_users_cannot_access_email(client, auth):
@@ -273,3 +273,16 @@ def test_database_down_returns_503(client, auth, monkeypatch):
     monkeypatch.setattr(profile_service, "get_or_create", broken)
     r = client.get("/api/profile", headers=auth)
     assert r.status_code == 503 and "Database" in r.json()["detail"]
+
+
+def test_malformed_model_json_is_retried_then_falls_back(client, auth, monkeypatch):
+    founder = _top_founder(client, auth)
+    calls = {"n": 0}
+
+    def bad(*a, **k):
+        calls["n"] += 1
+        raise llm.LLMBadOutput("Model returned malformed JSON")
+    monkeypatch.setattr(llm, "generate_json", bad)
+    r = client.post("/api/emails/generate", headers=auth, json={"founder_id": founder["id"]})
+    assert r.status_code == 200 and calls["n"] == 2
+    assert any("fact check" in w for w in r.json()["generation_warnings"])

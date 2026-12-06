@@ -113,10 +113,14 @@ def semantic_similarity(queries: list[str], docs: list[str]) -> tuple[np.ndarray
 
 
 def _minmax(row: np.ndarray) -> np.ndarray:
+    """Rank-stable rescale of raw cosines into [0.1, 0.9].
+
+    Min-max makes TF-IDF and embedding cosines comparable; squeezing to [0.1, 0.9]
+    stops the single most similar founder from automatically getting a perfect 100."""
     lo, hi = float(row.min()), float(row.max())
     if hi - lo < 1e-9:
         return np.full_like(row, 0.5)
-    return (row - lo) / (hi - lo)
+    return 0.1 + 0.8 * (row - lo) / (hi - lo)
 
 
 # ------------------------------------------------------------------ scoring
@@ -171,7 +175,7 @@ def score_founder(p: CandidateProfile, f: Founder, cand_skills: set[str], sem_sk
 
     # 1) Skill similarity: 70% explicit overlap, 30% semantic
     overlap = sorted(cand_skills & fskills, key=lambda x: (x not in (s.technologies or []), x))
-    denom = max(1, min(len(fskills), 6))
+    denom = max(4, min(len(fskills), 8))
     kw = min(1.0, len(overlap) / denom)
     skill = 100 * (0.7 * kw + 0.3 * sem_skill)
     if overlap:
@@ -183,7 +187,7 @@ def score_founder(p: CandidateProfile, f: Founder, cand_skills: set[str], sem_sk
     if not wanted:
         industry = 40 + 30 * sem_interest
     elif s.industry in wanted:
-        industry = 85 + 15 * sem_interest
+        industry = 80 + 20 * sem_interest
         reasons.append(f"{s.name} is in {s.industry}, one of the areas you said you're interested in.")
     elif startup_inds & wanted:
         hit = sorted(startup_inds & wanted)[0]
@@ -208,7 +212,7 @@ def score_founder(p: CandidateProfile, f: Founder, cand_skills: set[str], sem_sk
     if best_role and role >= 60:
         reasons.append(f"Their product and stack suit your target role: {best_role}.")
 
-    # 4) Experience similarity: semantic (70%) + skills you've actually applied (30%)
+    # 4) Experience similarity: semantic (60%) + skills you have actually applied (40%)
     applied = set()
     best_proj, best_proj_hits = None, 0
     for proj in p.projects or []:
@@ -220,7 +224,7 @@ def score_founder(p: CandidateProfile, f: Founder, cand_skills: set[str], sem_sk
     for exp in p.experience or []:
         applied |= set(skills_in_text(f"{exp.get('title', '')} {exp.get('description', '')}")) & fskills
     applied_fit = min(1.0, len(applied) / 3)
-    experience = 100 * (0.7 * sem_exp + 0.3 * applied_fit)
+    experience = 100 * (0.6 * sem_exp + 0.4 * applied_fit)
     if best_proj and best_proj_hits:
         used = sorted(set(canonical_skills(best_proj.get("technologies", []) + skills_in_text(best_proj.get("description", "")))) & fskills)
         reasons.append(f"Your project “{best_proj.get('name')}” used {_fmt_list(used, 3)}, relevant to what {s.name} builds.")

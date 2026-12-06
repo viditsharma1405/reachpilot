@@ -240,17 +240,26 @@ Return JSON: {{"subject": str, "body": str, "personalization": [short notes on w
 {feedback}"""
 
 
+def _call_model(fs: FactSheet, tone: str, feedback: str) -> dict:
+    return llm.generate_json(
+        USER_PROMPT.format(
+            facts=fs.text(), founder_first=fs.founder["first_name"], designation=fs.founder["designation"],
+            company=fs.founder["company"], tone=tone, goal=fs.objective, feedback=feedback,
+        ),
+        SYSTEM_PROMPT, temperature=0.6,
+    )
+
+
 def _llm_draft(fs: FactSheet, tone: str) -> tuple[EmailDraft, list[str]]:
     feedback = ""
     last_problems: list[str] = []
     for _ in range(2):
-        raw = llm.generate_json(
-            USER_PROMPT.format(
-                facts=fs.text(), founder_first=fs.founder["first_name"], designation=fs.founder["designation"],
-                company=fs.founder["company"], tone=tone, goal=fs.objective, feedback=feedback,
-            ),
-            SYSTEM_PROMPT, temperature=0.6,
-        )
+        try:
+            raw = _call_model(fs, tone, feedback)
+        except llm.LLMBadOutput:
+            last_problems = ["model returned malformed output"]
+            feedback = "Your previous answer was not valid JSON. Return only a JSON object."
+            continue
         try:
             draft = EmailDraft.model_validate(raw)
         except ValidationError:
@@ -385,7 +394,7 @@ def generate(profile: CandidateProfile, founder: Founder, match: MatchResult | N
         draft = template_draft(fs, tone)
         method = "template"
         msg = str(exc)
-        if "validation" in msg:
+        if "validation" in msg or "malformed" in msg:
             warnings.append("The AI draft failed our fact check, so a fact-only template was used instead.")
         else:
             warnings.append("Local AI model unavailable — generated from a fact-only template.")

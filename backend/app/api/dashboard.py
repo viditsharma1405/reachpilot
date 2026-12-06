@@ -34,7 +34,7 @@ def stats(user: User = Depends(current_user), db: Session = Depends(get_db)) -> 
         emails_generated=sum(by_status.values()),
         drafts=by_status.get("draft", 0),
         approved=by_status.get("approved", 0),
-        sent_test=by_status.get("sent_test", 0),
+        sent_test=db.query(Outreach).filter(Outreach.user_id == user.id, Outreach.sent_at.isnot(None)).count(),
         replied=by_status.get("replied", 0),
         follow_ups=by_status.get("follow_up", 0),
         rejected=by_status.get("rejected", 0),
