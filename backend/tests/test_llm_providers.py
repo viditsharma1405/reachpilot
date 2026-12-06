@@ -127,3 +127,34 @@ def test_email_generation_records_provider(chain, client, auth, monkeypatch):
     r = client.post("/api/emails/generate", headers=auth, json={"founder_id": founder["id"]})
     assert r.status_code == 200, r.text
     assert r.json()["generation_method"] == f"llm:gemini:{s.gemini_model}", r.json()["generation_warnings"]
+
+
+def test_groq_json_failure_is_bad_output_not_outage(chain, monkeypatch):
+    s, calls = chain
+    monkeypatch.setattr(s, "llm_providers", "groq")
+    monkeypatch.setattr(llm.httpx, "post", _router(calls, lambda: httpx.Response(500), lambda: httpx.Response(
+        400, json={"error": {"message": "Failed to generate JSON.", "code": "json_validate_failed"}})))
+    with pytest.raises(llm.LLMBadOutput):
+        llm.generate_json("p", "s")
+    assert "groq" not in llm._cooldown_until  # still usable for the retry
+
+
+def test_rate_limit_honours_retry_after(chain, monkeypatch):
+    s, calls = chain
+    monkeypatch.setattr(s, "llm_providers", "groq")
+    monkeypatch.setattr(llm.httpx, "post", _router(calls, lambda: httpx.Response(500), lambda: httpx.Response(
+        429, headers={"retry-after": "7"}, json={"error": "rate"})))
+    with pytest.raises(llm.LLMUnavailable):
+        llm.generate_json("p", "s")
+    import time as _t
+    assert 5 < llm._cooldown_until["groq"] - _t.monotonic() <= 7
+
+
+def test_duration_numbers_are_not_flagged():
+    from app.services.email_generator import EmailDraft, FactSheet, validate_draft
+    fs = FactSheet(candidate={}, founder={"first_name": "Asha"}, commonalities=[], matched_skills=[], reasons=[],
+                   objective="", lines=["Candidate name: Ravi", "Recipient: Asha"])
+    ok = EmailDraft(subject="Hello", body="Hi Asha, " + "word " * 70 + "Would a 15-minute chat work? Or 20 minutes?")
+    assert validate_draft(ok, fs) == []
+    bad = EmailDraft(subject="Hello", body="Hi Asha, " + "word " * 70 + "I grew revenue 300% last year.")
+    assert any("300" in p for p in validate_draft(bad, fs))

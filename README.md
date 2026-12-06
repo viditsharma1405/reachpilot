@@ -182,8 +182,9 @@ The hosted demo uses Gemini/Groq for writing and extraction. Semantic matching t
 
 - **Small, deep database:** 33 startups / 74 founders, prioritising verification over volume.
 - **No verified founder emails:** MX checks and pattern generation are implemented; SMTP probing and paid verifiers are designed but not run (see methodology §3).
-- **Drafts that fail the strict fact check fall back to the template.** With local `llama3.2` (3B), 8/10 sample drafts passed. Gemini/Groq pass rates depend on your keys and quotas, and I didn't measure them, because I had no keys. Safety over fluency.
-- **Free-tier rate limits** (Gemini, Groq) can push requests down the chain to Ollama or templates during heavy use.
+- **Drafts that fail the strict fact check fall back to the template.** Measured on the sample profile's top 10 founders: Gemini 10/10 (median 3.6s), Groq 7/10 (2.6s; failures were JSON-mode errors), local llama3.2 8/10. Details in methodology §4.
+- **The fact check catches invented names and numbers, not soft claims** ("I've been following your work"). Human review covers those.
+- **Free-tier rate limits:** Groq allows 8,000 tokens/min (≈ 3 emails/min). Under heavy use, requests move down the chain to Ollama or templates.
 - **Resume parser** is tuned for one-column tech resumes. No OCR for scanned PDFs.
 - **Replies are tracked manually.** No inbox integration.
 - **Demo-grade auth:** no email verification or password reset; JWT in localStorage.

@@ -169,7 +169,15 @@ Each component is on a 0–100 scale:
 4. **Deterministic fallback.** A template composer builds the email from the same facts: the shared background if real, why this company (tied to the candidate's own stated interest), the most relevant project, overlapping skills, and the ask. A good, true draft always exists. The UI states which path produced it, lists the personalisation decisions, and shows the full fact sheet.
 5. **Honesty when there's nothing in common.** If no shared school or employer exists, the email doesn't pretend. It makes a relevance-based introduction, and the UI says so.
 
-Measured with local `llama3.2` on the sample profile's top 10 founders: **8 drafts passed the fact check and were used; 2 were rejected and replaced by the template.** In testing, the validator also caught real model errors: a made-up word ("Experthip"), and in an adversarial test, an invented "we met at Davos" plus fake metrics. Both were rejected and replaced by the template. These cases are covered by automated tests.
+**Measured on 5 Dec 2026** (sample profile, its top 10 founders, each provider on its own):
+
+| Provider · model | Drafts passing the fact check | Median time per email | Resume extraction | Notes |
+|---|---|---|---|---|
+| Gemini · `gemini-3.5-flash-lite` (primary) | **10 / 10** | 3.6 s | ✅ correct, nothing dropped | Most natural prose |
+| Groq · `openai/gpt-oss-120b` (fallback) | **7 / 10** | 2.6 s | ✅ correct | All 3 failures were Groq JSON-mode errors. Free tier is 8,000 tokens/min ≈ 3 emails/min. |
+| Ollama · `llama3.2` 3B (local) | **8 / 10** | ~10–25 s | ✅ correct | 2 failed the fact check |
+
+Every failure fell back to the fact-only template, so no user ever got an unchecked draft. In testing, the validator also caught real model errors: a made-up word ("Experthip"), and in an adversarial test, an invented "we met at Davos" plus fake metrics. Both were rejected and replaced by the template. These cases are covered by automated tests.
 
 ---
 
@@ -306,7 +314,9 @@ The frontend type-checks, lints and builds cleanly. I also ran the whole flow in
 - **No verified founder emails.** Deliberate. I implemented the free, safe steps (domain + MX + patterns) and designed, but didn't run, SMTP probing. It needs a port-25 VPS, and probing real founders' mailboxes during an assignment that says "don't contact real founders" felt wrong.
 - **The hosted demo uses Gemini/Groq for writing, but TF-IDF for semantic matching**, because embeddings run on local Ollama. Gemini embeddings would be the next step. Every email shows which model wrote it.
 - **Free-tier rate limits.** Under heavy use, Gemini and then Groq can return 429. The chain cools them down and continues, ending at templates if needed.
-- **Drafts still fail the strict fact check sometimes.** With local `llama3.2` (3B), 8 of the sample profile's top 10 drafts passed and 2 fell back to the template. I haven't measured Gemini or Groq pass rates, because I had no keys while building; measure them once keys are set. My first validator was too strict (it flagged ordinary title-case words like "Exploring" and passed 0/10); fixing it to check only real names, acronyms and numbers raised the pass rate without weakening the hallucination tests. A 7–8B model would be more fluent. I chose strictness over fluency.
+- **Some drafts still fall back to the template.** Measured pass rates: Gemini 10/10, Groq 7/10 (JSON-mode errors), local llama3.2 8/10. Groq's strict `json_schema` mode would likely remove its JSON failures; I haven't built that yet.
+- **The fact check catches invented names and numbers, not soft claims.** A draft can still say "I have been following your work", which is unverifiable but not a factual invention. The user's review and approval step is the guard there.
+- **Groq's free tier is tight** (8,000 tokens/minute ≈ 3 emails/minute). That's fine for a fallback, but it can't serve as the primary at any volume. My first validator was too strict (it flagged ordinary title-case words like "Exploring" and passed 0/10); fixing it to check only real names, acronyms and numbers raised the pass rate without weakening the hallucination tests. A 7–8B model would be more fluent. I chose strictness over fluency.
 - **The resume parser is tuned for typical one-column Indian tech resumes.** Unusual layouts degrade to fewer extracted fields (there's a warning), and the user can fix everything by hand. Scanned PDFs are rejected with a clear message; OCR isn't implemented.
 - **Replies are tracked manually.** There's no inbox integration, and the UI says so.
 - **No email verification on sign-up, no password reset, JWT stored in localStorage** (simpler than httpOnly cookies across two hosts). Fine for a demo; I'd change these before real users.

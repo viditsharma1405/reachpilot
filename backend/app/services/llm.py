@@ -34,7 +34,9 @@ class LLMBadOutput(LLMUnavailable):
 
 
 class _ProviderError(RuntimeError):
-    pass
+    def __init__(self, message: str, retry_after: float | None = None):
+        super().__init__(message)
+        self.retry_after = retry_after
 
 
 _last_label: contextvars.ContextVar[str | None] = contextvars.ContextVar("llm_last_label", default=None)
@@ -95,9 +97,20 @@ def describe_chain() -> str:
 
 
 def _raise_for_status(r: httpx.Response, name: str) -> None:
-    if r.status_code >= 400:
-        # Never include request headers (they carry the key); keep body short.
-        raise _ProviderError(f"{name} HTTP {r.status_code}: {r.text[:200]}")
+    if r.status_code < 400:
+        return
+    body = r.text[:200]
+    # Groq JSON mode: the model produced invalid JSON. That's bad output, not an outage.
+    if r.status_code == 400 and ("json_validate_failed" in r.text or "Failed to generate JSON" in r.text):
+        raise LLMBadOutput(f"{name} could not produce valid JSON")
+    retry_after = None
+    if r.status_code == 429:
+        try:
+            retry_after = float(r.headers.get("retry-after", ""))
+        except ValueError:
+            retry_after = None
+    # Never include request headers (they carry the key); keep body short.
+    raise _ProviderError(f"{name} HTTP {r.status_code}: {body}", retry_after)
 
 
 def _call_gemini(prompt: str, system: str, temperature: float) -> str:
@@ -211,8 +224,11 @@ def generate_json(prompt: str, system: str, temperature: float = 0.4) -> dict:
             saw_bad_output = True
             continue
         except (_ProviderError, httpx.HTTPError, ValueError) as exc:
-            log.warning("LLM provider %s failed (%s); cooling down %ss", name, str(exc)[:160], int(COOLDOWN_SECONDS))
-            _cooldown_until[name] = time.monotonic() + COOLDOWN_SECONDS
+            wait = COOLDOWN_SECONDS
+            if isinstance(exc, _ProviderError) and exc.retry_after is not None:
+                wait = max(1.0, min(COOLDOWN_SECONDS, exc.retry_after))  # honour the provider's Retry-After
+            log.warning("LLM provider %s failed (%s); cooling down %ss", name, str(exc)[:160], int(wait))
+            _cooldown_until[name] = time.monotonic() + wait
             if name == "ollama":
                 _ollama_cache.pop(get_settings().ollama_model, None)
             continue

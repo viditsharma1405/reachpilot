@@ -220,6 +220,8 @@ def validate_draft(draft: EmailDraft, fs: FactSheet) -> list[str]:
             sentence_start = title_case or not before or before[-1] in ".!?:\n"
             if not looks_like_name(token, sentence_start):
                 continue
+            if token[0].isdigit() and re.match(r"\s*-?\s*(minutes?|mins?|hours?)\b", text[m.end():], re.I):
+                continue  # "a 15-minute chat" is an ask, not a claimed fact
             t = re.sub(r"['’]s$", "", token.lower()).strip(".,'’-")
             if t in COMMON_CAPS or len(t) <= 1:
                 continue
@@ -418,6 +420,4 @@ def generate(profile: CandidateProfile, founder: Founder, match: MatchResult | N
             warnings.append("No AI provider was available — generated from a fact-only template.")
         residual = [p for p in validate_draft(draft, fs) if "too" in p]
         warnings += [f"Template {p}" for p in residual]
-    if not fs.commonalities:
-        warnings.append("No shared school or employer with this founder — kept it to an honest relevance pitch.")
     return GeneratedEmail(draft.subject.strip(), draft.body.strip(), draft.personalization[:6], fs.lines, method, warnings)
