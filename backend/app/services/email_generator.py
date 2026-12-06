@@ -203,12 +203,28 @@ def validate_draft(draft: EmailDraft, fs: FactSheet) -> list[str]:
 
     vocab = _fact_vocab(fs)
     unknown = set()
-    for token in re.findall(r"\b[A-Z][A-Za-z0-9.+#&'-]*[A-Za-z0-9+#]|\b[A-Z]\b|\b\d[\d,.%+]*\b", draft.subject + " " + draft.body):
-        t = re.sub(r"['’]s$", "", token.lower()).strip(".,'’-")
-        if t in COMMON_CAPS or len(t) <= 1:
-            continue
-        if t not in vocab:
-            unknown.add(token)
+    token_re = re.compile(r"\b[A-Z][A-Za-z0-9.+#&'’-]*[A-Za-z0-9+#]|\b\d[\d,.%+]*\b")
+
+    def looks_like_name(tok: str, sentence_start: bool) -> bool:
+        # Numbers, acronyms (IIT) and CamelCase (AgentDesk) are always checked; an ordinary
+        # Capitalised word is only a "name" when it is capitalised mid-sentence.
+        if tok[0].isdigit() or sum(c.isupper() for c in tok) > 1:
+            return True
+        return not sentence_start
+
+    texts = [(draft.subject, True), (draft.body, False)]
+    for text, title_case in texts:
+        for m in token_re.finditer(text):
+            token = m.group(0)
+            before = text[:m.start()].rstrip(" \t\"'“(")
+            sentence_start = title_case or not before or before[-1] in ".!?:\n"
+            if not looks_like_name(token, sentence_start):
+                continue
+            t = re.sub(r"['’]s$", "", token.lower()).strip(".,'’-")
+            if t in COMMON_CAPS or len(t) <= 1:
+                continue
+            if t not in vocab:
+                unknown.add(token)
     if unknown:
         problems.append("mentions facts not in the fact sheet: " + ", ".join(sorted(unknown)[:8]))
     return problems
@@ -267,6 +283,8 @@ def _llm_draft(fs: FactSheet, tone: str) -> tuple[EmailDraft, list[str]]:
             feedback = "Your previous answer was not valid JSON with subject/body. Try again."
             continue
         draft.body = draft.body.replace("\\n", "\n").strip()
+        if "\n\n" not in draft.body:  # small models often drop paragraph breaks
+            draft.body = re.sub(r"\n", "\n\n", draft.body)
         problems = validate_draft(draft, fs)
         if not problems:
             return draft, []

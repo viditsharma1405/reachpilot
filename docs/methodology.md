@@ -127,7 +127,7 @@ Assumptions: we start from 1,000 founders whose company domain is known. About 1
 | **Total per 1,000 founders** | **≈ $5–6 (₹450–550)** | **≈ $15–30 (₹1,300–2,600)** |
 | Expected yield | ~65–75% verified or public, the rest flagged *risky* | ~80–90% |
 
-*Vendor figures are approximate entry-tier list prices at the time of writing. Check current pricing before buying. Fully outsourcing everything to a finder API costs roughly $30–100 per 1,000. The self-hosted steps above are what make this cheap.* For context, the **human research** behind each verified founder record (finding the founders, reading 2–3 sources) took me about 3–5 minutes per founder with AI-assisted search. At scale that's the real cost, and it's where an LLM-assisted research pipeline (see section 9) pays off.
+*Vendor figures are approximate entry-tier list prices at the time of writing. Check current pricing before buying. Fully outsourcing everything to a finder API costs roughly $30–100 per 1,000. The self-hosted steps above are what make this cheap.* For context, the **human research** behind each verified founder record (finding the founders, reading 2–3 sources) took a few minutes per company with AI-assisted search. At scale that's the real cost, and it's where an LLM-assisted research pipeline (see section 9) pays off.
 
 ---
 
@@ -169,7 +169,7 @@ Each component is on a 0–100 scale:
 4. **Deterministic fallback.** A template composer builds the email from the same facts: the shared background if real, why this company (tied to the candidate's own stated interest), the most relevant project, overlapping skills, and the ask. A good, true draft always exists. The UI states which path produced it, lists the personalisation decisions, and shows the full fact sheet.
 5. **Honesty when there's nothing in common.** If no shared school or employer exists, the email doesn't pretend. It makes a relevance-based introduction, and the UI says so.
 
-In testing, the validator caught real model errors: a made-up word ("Experthip"), and in an adversarial test, an invented "we met at Davos" plus fake metrics. Both were rejected and replaced by the template. These cases are covered by automated tests.
+Measured on the sample profile's top 10 founders: **8 drafts passed the fact check and were used; 2 were rejected and replaced by the template.** In testing, the validator also caught real model errors: a made-up word ("Experthip"), and in an adversarial test, an invented "we met at Davos" plus fake metrics. Both were rejected and replaced by the template. These cases are covered by automated tests.
 
 ---
 
@@ -298,7 +298,7 @@ The frontend type-checks, lints and builds cleanly. I also ran the whole flow in
 - **Database size: 33 startups / 74 founders.** The brief said a working approach on a real sample beats a big database, so I spent the time verifying rather than scaling. Growing it is a pipeline problem (section 9).
 - **No verified founder emails.** Deliberate. I implemented the free, safe steps (domain + MX + patterns) and designed, but didn't run, SMTP probing. It needs a port-25 VPS, and probing real founders' mailboxes during an assignment that says "don't contact real founders" felt wrong.
 - **The hosted demo uses template + TF-IDF**, because free hosts can't run Ollama. The local setup uses the full AI path. Both are honest about which path ran.
-- **The 3B model's drafts often fail the strict fact check** (in my tests, roughly half fell back to the template). That's the safety net working, but it means "AI-written" is less common than it could be. A 7–8B model would pass more often. I chose strictness over fluency.
+- **The 3B model still fails the strict fact check sometimes.** On the sample profile's top 10 founders, 8 drafts passed and 2 fell back to the template. My first validator was too strict (it flagged ordinary title-case words like "Exploring" and passed 0/10); fixing it to check only real names, acronyms and numbers raised the pass rate without weakening the hallucination tests. A 7–8B model would be more fluent. I chose strictness over fluency.
 - **The resume parser is tuned for typical one-column Indian tech resumes.** Unusual layouts degrade to fewer extracted fields (there's a warning), and the user can fix everything by hand. Scanned PDFs are rejected with a clear message; OCR isn't implemented.
 - **Replies are tracked manually.** There's no inbox integration, and the UI says so.
 - **No email verification on sign-up, no password reset, JWT stored in localStorage** (simpler than httpOnly cookies across two hosts). Fine for a demo; I'd change these before real users.

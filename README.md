@@ -170,7 +170,7 @@ The hosted demo runs without a model (template + TF-IDF). The full AI path is av
 
 - **Small, deep database:** 33 startups / 74 founders, prioritising verification over volume.
 - **No verified founder emails:** MX checks and pattern generation are implemented; SMTP probing and paid verifiers are designed but not run (see methodology §3).
-- **The 3B local model often fails the strict fact check,** so many drafts come from the template. This is by design, safety over fluency.
+- **The 3B local model sometimes fails the strict fact check** (8/10 drafts passed on the sample profile); failures fall back to the fact-only template. Safety over fluency.
 - **Resume parser** is tuned for one-column tech resumes. No OCR for scanned PDFs.
 - **Replies are tracked manually.** No inbox integration.
 - **Demo-grade auth:** no email verification or password reset; JWT in localStorage.

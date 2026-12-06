@@ -31,7 +31,7 @@ export default function Landing() {
 
       <section className="relative overflow-hidden">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-[480px] bg-[radial-gradient(60%_60%_at_50%_0%,rgba(99,102,241,0.12),transparent)]" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 pb-20 pt-14 lg:grid-cols-[1.05fr_1fr]">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 pb-28 pt-14 lg:grid-cols-[1.05fr_1fr]">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-[12px] font-medium text-indigo-700">
               <Sparkles className="size-3.5" />Networking copilot for India&apos;s startup ecosystem
@@ -73,7 +73,7 @@ export default function Landing() {
                 </div>
               ))}
             </div>
-            <div className="absolute -bottom-8 -left-6 hidden w-72 rounded-xl border bg-white p-4 text-[12.5px] shadow-pop sm:block">
+            <div className="absolute -bottom-20 -left-6 hidden w-72 rounded-xl border bg-white p-4 text-[12.5px] shadow-pop sm:block">
               <div className="font-medium">Draft · 104 words</div>
               <p className="mt-1.5 leading-relaxed text-slate-600">Hi —, I noticed we&apos;re both from the same college. A recent project of mine…</p>
               <div className="mt-2 flex gap-1.5"><span className="rounded bg-emerald-50 px-1.5 py-0.5 text-emerald-700">Fact-checked</span><span className="rounded bg-slate-100 px-1.5 py-0.5 text-slate-600">Needs approval</span></div>
