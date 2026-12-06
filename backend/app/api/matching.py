@@ -63,7 +63,7 @@ def _query(db: Session, user: User, industry: str | None = None, location: str |
         q = q.filter(Startup.headquarters.ilike(f"%{location}%"))
     if stage:
         q = q.filter(Startup.funding_stage == stage)
-    rows = q.order_by(MatchResult.score.desc(), Founder.full_name).all()
+    rows = matching.order_results(q.all())  # best founder per startup first, then co-founders
     if role:
         fam = role_family(role)
         if fam:

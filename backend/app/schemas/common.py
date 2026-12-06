@@ -129,6 +129,7 @@ class MatchComponents(BaseModel):
     role: float
     experience: float
     commonality_bonus: float
+    contact_fit: float = 0.0  # 0-1: how suitable this co-founder is as the first contact (part of `role`)
 
 
 class MatchOut(BaseModel):

@@ -20,9 +20,9 @@ Built for the Proofr Founding Full-Stack Tech Internship assignment, using [mppe
 |---|---|
 | **Auth** | Register, log in, log out. bcrypt password hashing, JWT bearer tokens, protected routes. |
 | **Profile & resume parsing** | PDF upload (validated: type, size, magic bytes, encryption, text layer). PyMuPDF extraction → rule-based parser → optional LLM structuring → **grounding filter** that drops anything not present in the PDF. Everything is editable. A sample resume is bundled for demos. |
-| **Indian startup database** | **33 startups, 74 founders, 228 cited sources**, verification status and date on every record, live MX status per domain, company email-format evidence for 9 companies, cited hometowns/activities for connection matching. Zero guessed emails. |
+| **Indian startup database** | **57 startups, 132 founders, 394 cited sources** across 7 cities, verification status and date on every record, live MX status per domain, company email-format evidence for 9 companies, cited hometowns/activities for connection matching. Zero guessed emails. |
 | **Email finding** | Live MX lookup + provider, company-format evidence re-ranks pattern guesses (e.g. `first.last@razorpay.com`), SMTP verifier with catch-all detection (off by default: needs port 25). Guesses are always labelled unverified. |
-| **Matching engine** | `0.35·Skill + 0.25·Industry + 0.20·Role + 0.20·Experience + connection bonus(≤10)` (role-aware weights for product/design/growth candidates). Mapped-style connections: same school, employer, hometown, activity, or "you worked at their startup" (+6); same IIT/NIT/BITS network (+2). Keyword and taxonomy overlap + semantic similarity (local `nomic-embed-text` embeddings, TF-IDF fallback) + verified shared-background bonus. Score breakdown and factual reasons for every match. Filters: industry, city, stage, target role, minimum score. |
+| **Matching engine** | `0.35·Skill + 0.25·Industry + 0.20·Role + 0.20·Experience + connection bonus(≤10)` (role-aware weights for product/design/growth candidates; rarity-weighted and related-skill overlap; contact fit picks the right co-founder; one founder per company first). Mapped-style connections: same school, employer, hometown, activity, or "you worked at their startup" (+6); same IIT/NIT/BITS network (+2). Keyword and taxonomy overlap + semantic similarity (local `nomic-embed-text` embeddings, TF-IDF fallback) + verified shared-background bonus. Score breakdown and factual reasons for every match. Filters: industry, city, stage, target role, minimum score. |
 | **Founder profiles** | Background, education, past companies, company details, sources, verification badges, "not publicly available" labels, co-founders, and a live **email-discovery** panel (MX lookup + clearly-labelled pattern guesses). |
 | **Email generation** | Fact sheet → LLM provider chain (Gemini → Groq → Ollama) → validator (proper nouns and numbers must come from the fact sheet, no clichés, no unverifiable claims like "I've been following your work", 60–170 words) → repair by deleting the offending sentence → retry → deterministic template fallback (wording varies per founder). Shows which path ran, the personalisation choices, and the exact fact sheet. Edit, regenerate (warm/direct/formal), copy, save, approve. |
 | **Test sending** | Preview + confirmation → SMTP (e.g. Gmail app password) or a local `.eml` outbox. Errors recorded; attempts counted. |
@@ -70,8 +70,8 @@ reachpilot/
 │   ├── app/{api,core,models,schemas,services,utils}
 │   ├── migrations/          # Alembic
 │   ├── seed/seed.py         # loads data/startups.json (+ --check-mx)
-│   ├── scripts/             # eval_email_quality.py: provider pass-rate evaluation
-│   └── tests/               # 60 API tests, eval script, sample resume
+│   ├── scripts/             # eval_matching.py (NDCG/diversity benchmark), eval_email_quality.py
+│   └── tests/               # 62 API tests, eval scripts, sample resume
 ├── frontend/
 │   ├── app/                 # routes: (auth), (app)/dashboard, discover, founders/[id], emails/[id], outreach, ...
 │   ├── components/ lib/ types/
@@ -104,7 +104,7 @@ cd backend
 cp ../.env.example .env        # then edit: DATABASE_URL, JWT_SECRET, TEST_RECIPIENT
 uv sync
 uv run alembic upgrade head    # create tables
-uv run python -m seed.seed --check-mx   # load 33 startups / 74 founders + live MX lookups
+uv run python -m seed.seed --check-mx   # load 57 startups / 132 founders + live MX lookups
 uv run uvicorn app.main:app --reload --port 8010
 ```
 
@@ -168,11 +168,13 @@ Secrets live only in `backend/.env` and `frontend/.env.local`, both git-ignored.
 
 ```bash
 createdb reachpilot_test
-cd backend && uv run pytest -q          # 60 tests (no network; providers mocked)
+cd backend && uv run pytest -q          # 62 tests (no network; providers mocked)
 cd frontend && npx tsc --noEmit && npm run lint && npm run build
 ```
 
 The tests cover registration and login; resume extraction (and that no skill is invented); invalid, empty, corrupted, scanned and non-PDF uploads; empty profiles; ranking order and that each score equals the documented formula; filters; commonality detection; founder profiles and email discovery; generation, duplicate prevention, edit/approve/re-approve, test send, status transitions, and that sent emails are immutable; cross-user access; SMTP failure; a missing or unsafe test recipient; model unavailable, hallucinating and malformed-JSON paths; database outage → 503; and the provider chain (Gemini primary, Groq fallback on 429/5xx/timeouts, cool-down, malformed JSON salvage, keys never logged).
+
+**Matching benchmark** (no keys needed): `cd backend && uv run python -m scripts.eval_matching`. It reports NDCG@10, startup precision, diversity and best-contact rate for 6 personas.
 
 **Email quality evaluation** (needs provider keys; paced for free tiers; sends nothing):
 
@@ -195,7 +197,7 @@ The hosted demo uses Gemini/Groq for writing and extraction. Semantic matching t
 
 ## Known limitations
 
-- **Small, deep database:** 33 startups / 74 founders, prioritising verification over volume.
+- **Mid-sized, deep database:** 57 startups / 132 founders across 7 cities, prioritising verification over volume (49 founders partially verified).
 - **No verified founder emails:** MX checks and pattern generation are implemented; SMTP probing and paid verifiers are designed but not run (see methodology §3).
 - **Drafts that fail the fact check fall back to the template.** Measured on 3 profiles × top 10 founders: Gemini 30/30 (7 repaired by deleting one sentence), Groq 27/30. Details in methodology §4.
 - **The fact check catches invented names and numbers, not soft claims** ("I've been following your work"). Human review covers those.

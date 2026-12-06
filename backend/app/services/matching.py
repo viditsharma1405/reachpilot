@@ -9,6 +9,7 @@ and TF-IDF cosine (scikit-learn) otherwise. Raw cosines are min-max normalised a
 the founder pool so both methods land on the same 0-1 scale.
 """
 import hashlib
+import re
 import logging
 from dataclasses import dataclass, field
 
@@ -37,6 +38,88 @@ WEIGHTS = {"skill": 0.35, "industry": 0.25, "role": 0.20, "experience": 0.20}
 # so tech-skill overlap counts for less and domain interest / role fit for more.
 WEIGHTS_NON_TECH = {"skill": 0.20, "industry": 0.30, "role": 0.25, "experience": 0.25}
 NON_TECH_FAMILIES = {"Product Manager", "Product Designer", "Founder's Office / Generalist", "Growth / Marketing"}
+
+
+# Related skills earn half credit: someone strong in React can pick up Next.js quickly, etc.
+RELATED_SKILLS: dict[str, set[str]] = {
+    "React": {"Next.js", "React Native", "JavaScript", "TypeScript", "Vue", "Angular"},
+    "Next.js": {"React"}, "Vue": {"React", "Angular"}, "Angular": {"React", "Vue"},
+    "React Native": {"React", "Android", "iOS", "Flutter"}, "Flutter": {"React Native", "Dart", "Android", "iOS"},
+    "Android": {"Kotlin", "Java", "Flutter", "React Native"}, "iOS": {"Swift", "Flutter", "React Native"},
+    "Kotlin": {"Android", "Java"}, "Swift": {"iOS"}, "Java": {"Kotlin", "Spring Boot", "Scala"},
+    "Go": {"Rust", "Distributed Systems", "Microservices"}, "Rust": {"Go", "C++"}, "C++": {"C", "Rust", "Embedded Systems"},
+    "C": {"C++", "Embedded Systems"}, "Embedded Systems": {"C", "C++", "Robotics"}, "Robotics": {"Embedded Systems", "Computer Vision"},
+    "Python": {"FastAPI", "Django", "Flask", "Data Analysis"}, "FastAPI": {"Python", "Django", "Flask", "REST APIs"},
+    "Django": {"Python", "FastAPI", "Flask"}, "Node.js": {"JavaScript", "TypeScript", "REST APIs"},
+    "PostgreSQL": {"MySQL", "SQL"}, "MySQL": {"PostgreSQL", "SQL"}, "SQL": {"PostgreSQL", "MySQL", "Data Analysis"},
+    "Kafka": {"Data Engineering", "Distributed Systems"}, "ClickHouse": {"Data Engineering", "SQL"},
+    "Data Engineering": {"Kafka", "SQL", "ClickHouse", "Python"}, "Data Analysis": {"SQL", "Data Science", "Statistics"},
+    "Data Science": {"Machine Learning", "Data Analysis", "Statistics"},
+    "Machine Learning": {"Deep Learning", "Data Science", "PyTorch", "Scikit-learn"},
+    "Deep Learning": {"Machine Learning", "PyTorch", "TensorFlow", "Computer Vision", "NLP"},
+    "PyTorch": {"Deep Learning", "Machine Learning", "TensorFlow"}, "TensorFlow": {"Deep Learning", "PyTorch"},
+    "LLMs": {"NLP", "RAG", "AI Agents", "LangChain", "Embeddings"}, "RAG": {"LLMs", "Embeddings", "LangChain"},
+    "AI Agents": {"LLMs", "LangChain", "RAG"}, "LangChain": {"LLMs", "AI Agents", "RAG"}, "NLP": {"LLMs", "Speech AI"},
+    "Speech AI": {"NLP", "Deep Learning"}, "Computer Vision": {"Deep Learning", "Machine Learning"},
+    "MLOps": {"Kubernetes", "Docker", "Machine Learning"}, "Docker": {"Kubernetes", "Linux", "CI/CD"},
+    "Kubernetes": {"Docker", "AWS", "GCP", "MLOps"}, "AWS": {"GCP", "Azure", "Kubernetes"}, "GCP": {"AWS", "Azure"},
+    "Azure": {"AWS", "GCP", "C#"}, "C#": {"Azure", "Java"},
+    "Distributed Systems": {"Microservices", "Kafka", "Go", "System Design"}, "Microservices": {"Distributed Systems", "REST APIs"},
+    "Payments": {"Fintech"}, "Product Management": {"UI/UX Design", "Data Analysis", "Growth Marketing"},
+    "Growth Marketing": {"Data Analysis", "Product Management"}, "UI/UX Design": {"Product Management"},
+    "Security": {"Linux", "AWS"}, "Testing": {"CI/CD", "Developer Tools"}, "Observability": {"Kubernetes", "Distributed Systems"},
+}
+
+
+def skill_idf(founders: list[Founder]) -> dict[str, float]:
+    """Inverse document frequency of each skill across startups: rare skills count more than common ones."""
+    import math as _m
+    per_startup: dict[int, set[str]] = {}
+    for f in founders:
+        per_startup.setdefault(f.startup_id, set()).update(founder_skill_set(f))
+    n = len(per_startup)
+    df: dict[str, int] = {}
+    for skills in per_startup.values():
+        for sk in skills:
+            df[sk] = df.get(sk, 0) + 1
+    return {sk: 1.0 + _m.log((n + 1) / (c + 1)) for sk, c in df.items()}
+
+
+_TECH_TITLE = re.compile(r"\b(cto|technology|technical|engineering|architect|chief scientist)\b", re.I)
+_PRODUCT_TITLE = re.compile(r"\b(cpo|product)\b", re.I)
+_BIZ_TITLE = re.compile(r"\b(ceo|coo|operating|md|managing|cmo|marketing|growth|chairman)\b", re.I)
+
+
+def contact_fit(designation: str, non_tech: bool) -> float:
+    """How suitable this founder is as the *first* contact for this candidate (0-1)."""
+    d = designation or ""
+    if non_tech:
+        if _PRODUCT_TITLE.search(d) or re.search(r"\bceo\b", d, re.I):
+            return 1.0
+        if _BIZ_TITLE.search(d):
+            return 0.85
+        return 0.5 if _TECH_TITLE.search(d) else 0.65
+    if _TECH_TITLE.search(d):
+        return 1.0
+    if re.search(r"\b(ceo|founder)\b", d, re.I) and not re.search(r"\b(coo|cmo|operating|marketing)\b", d, re.I):
+        return 0.7 if re.search(r"\bceo\b", d, re.I) else 0.6
+    return 0.4  # COO / CMO / MD: usually not the engineering conversation
+
+
+def order_results(rows: list) -> list:
+    """Company-diverse ordering: each startup's best founder first (by score), then the other co-founders.
+    Mirrors how a person actually reaches out: one founder per company, the most relevant one."""
+    best: dict[int, object] = {}
+    # Within a startup, prefer the co-founder who is the right first contact (score + contact-fit nudge).
+    pick = lambda r: (-(r.score + 8.0 * (r.components or {}).get("contact_fit", 0.0)), r.founder_id)  # noqa: E731
+    for r in sorted(rows, key=pick):
+        sid = r.founder.startup_id
+        if sid not in best:
+            best[sid] = r
+    primary = sorted(best.values(), key=lambda r: (-r.score, r.founder_id))
+    primary_ids = {id(r) for r in primary}
+    rest = sorted((r for r in rows if id(r) not in primary_ids), key=lambda r: (-r.score, r.founder_id))
+    return primary + rest
 
 
 def weights_for(p: CandidateProfile) -> dict[str, float]:
@@ -148,6 +231,7 @@ class Scored:
     commonalities: list[str] = field(default_factory=list)
     matched_skills: list[str] = field(default_factory=list)
     weights: dict[str, float] = field(default_factory=lambda: WEIGHTS)
+    contact_fit: float = 0.0
 
     @property
     def total(self) -> float:
@@ -252,18 +336,25 @@ def _short_institute(name: str) -> str:
 
 
 def score_founder(p: CandidateProfile, f: Founder, cand_skills: set[str], sem_skill: float,
-                  sem_exp: float, sem_interest: float) -> Scored:
+                  sem_exp: float, sem_interest: float, idf: dict[str, float] | None = None) -> Scored:
     s = f.startup
     fskills = founder_skill_set(f)
     reasons: list[str] = []
 
-    # 1) Skill similarity: 70% explicit overlap, 30% semantic
-    overlap = sorted(cand_skills & fskills, key=lambda x: (x not in (s.technologies or []), x))
-    denom = max(4, min(len(fskills), 8))
-    kw = min(1.0, len(overlap) / denom)
+    # 1) Skill similarity: 70% rarity-weighted overlap (exact + related at half credit), 30% semantic
+    idf = idf or {}
+    w = lambda sk: idf.get(sk, 1.0)  # noqa: E731
+    overlap = sorted(cand_skills & fskills, key=lambda x: (-w(x), x))
+    related = sorted(sk for sk in fskills - cand_skills if RELATED_SKILLS.get(sk, set()) & cand_skills)
+    gained = sum(w(sk) for sk in overlap) + 0.5 * sum(w(sk) for sk in related)
+    top_weights = sorted((w(sk) for sk in fskills), reverse=True)[:6]
+    denom = max(sum(top_weights), 4.0)
+    kw = min(1.0, gained / denom)
     skill = 100 * (0.7 * kw + 0.3 * sem_skill)
     if overlap:
         reasons.append(f"Skill overlap with {s.name}'s stack and focus: {_fmt_list(overlap, 4)}.")
+    elif related:
+        reasons.append(f"Related skills: your experience transfers to their {_fmt_list(related, 3)} work.")
 
     # 2) Industry interest
     wanted = industries_for_terms((p.preferred_industries or []) + (p.interests or []))
@@ -295,6 +386,12 @@ def score_founder(p: CandidateProfile, f: Founder, cand_skills: set[str], sem_sk
             role, best_role = r, fam
     if best_role and role >= 60:
         reasons.append(f"Their product and stack suit your target role: {best_role}.")
+    non_tech = bool(fams) and sum(fm in NON_TECH_FAMILIES for fm in fams) * 2 > len(fams)
+    cfit = contact_fit(f.designation, non_tech)
+    role = 0.7 * role + 30.0 * cfit
+    if cfit >= 1.0 and fams:
+        who = "product or business" if non_tech else "engineering"
+        reasons.append(f"As {f.designation}, {f.full_name.split()[0]} is the right first contact for a {who} conversation.")
 
     # 4) Experience similarity: semantic (60%) + skills you have actually applied (40%)
     applied = set()
@@ -326,11 +423,13 @@ def score_founder(p: CandidateProfile, f: Founder, cand_skills: set[str], sem_sk
         reasons.append(f"Headquartered in {hq}, one of your preferred locations.")
     reasons = commonalities + reasons
 
-    return Scored(
+    sc_obj = Scored(
         founder=f, skill=round(skill, 1), industry=round(industry, 1), role=round(role, 1),
         experience=round(experience, 1), bonus=round(bonus, 1), reasons=reasons[:5],
         commonalities=commonalities, matched_skills=overlap[:8],
     )
+    sc_obj.contact_fit = cfit
+    return sc_obj
 
 
 def ensure_matchable(p: CandidateProfile) -> None:
@@ -352,18 +451,20 @@ def compute_recommendations(db: Session, profile: CandidateProfile) -> tuple[lis
     sem_skill, sem_exp, sem_int = (_minmax(sims[i]) for i in range(3))
     cand_skills = candidate_skill_set(profile)
     weights = weights_for(profile)
+    idf = skill_idf(founders)
 
     db.query(MatchResult).filter_by(user_id=profile.user_id).delete()
     rows = []
     for i, f in enumerate(founders):
-        sc = score_founder(profile, f, cand_skills, float(sem_skill[i]), float(sem_exp[i]), float(sem_int[i]))
+        sc = score_founder(profile, f, cand_skills, float(sem_skill[i]), float(sem_exp[i]), float(sem_int[i]), idf)
         sc.weights = weights
         if not sc.reasons:
             sc.reasons = [f"General fit based on {f.startup.name}'s description; no strong overlap found."]
         rows.append(MatchResult(
             user_id=profile.user_id, founder_id=f.id, score=sc.total,
             components={"skill": sc.skill, "industry": sc.industry, "role": sc.role,
-                        "experience": sc.experience, "commonality_bonus": sc.bonus},
+                        "experience": sc.experience, "commonality_bonus": sc.bonus,
+                        "contact_fit": round(sc.contact_fit, 2)},
             reasons=sc.reasons, commonalities=sc.commonalities, matched_skills=sc.matched_skills,
             semantic_method=method,
         ))

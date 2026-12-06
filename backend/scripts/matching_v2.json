@@ -1,0 +1,107 @@
+{
+  "ai_engineer": {
+    "ndcg@10": 1.0,
+    "p@10": 0.7,
+    "mrr": 1.0,
+    "diversity@10": 10,
+    "contact_fit@10": 0.3,
+    "startup_precision@10": 1.0,
+    "best_contact_rate": 1.0,
+    "top5": [
+      "TrueFoundry / Abhishek Choudhary (Co-founder & CTO)",
+      "Simplismart / Devansh Ghatak (Co-founder)",
+      "Composio / Soham Ganatra (Co-founder & CEO)",
+      "Krutrim / Bhavish Aggarwal (Founder)",
+      "Gnani.ai / Ananth Nagaraj (Co-founder & CTO)"
+    ]
+  },
+  "backend_fintech": {
+    "ndcg@10": 0.837,
+    "p@10": 0.7,
+    "mrr": 1.0,
+    "diversity@10": 10,
+    "contact_fit@10": 0.3,
+    "startup_precision@10": 0.78,
+    "best_contact_rate": 0.9,
+    "top5": [
+      "Razorpay / Harshil Mathur (Co-founder & CEO)",
+      "Juspay / Vimal Kumar (Founder & CEO)",
+      "Chargebee / Saravanan KP (Co-founder & CTO)",
+      "Zerodha / Nithin Kamath (Founder & CEO)",
+      "CRED / Kunal Shah (Founder & CEO)"
+    ]
+  },
+  "pm_consumer": {
+    "ndcg@10": 0.927,
+    "p@10": 0.5,
+    "mrr": 1.0,
+    "diversity@10": 10,
+    "contact_fit@10": 0.7,
+    "startup_precision@10": 1.0,
+    "best_contact_rate": 0.9,
+    "top5": [
+      "Spinny / Niraj Singh (Co-founder & CEO)",
+      "Zepto / Kaivalya Vohra (Co-founder & CTO)",
+      "Dream11 (Dream Sports) / Harsh Jain (Co-founder & CEO)",
+      "DeHaat / Shashank Kumar (Co-founder & CEO)",
+      "CRED / Kunal Shah (Founder & CEO)"
+    ]
+  },
+  "data_engineer": {
+    "ndcg@10": 0.956,
+    "p@10": 0.1,
+    "mrr": 1.0,
+    "diversity@10": 10,
+    "contact_fit@10": 0.5,
+    "startup_precision@10": 1.0,
+    "best_contact_rate": 1.0,
+    "top5": [
+      "Hevo Data / Sourabh Agarwal (Co-founder & CTO)",
+      "Hasura / Tanmai Gopal (Co-founder & CEO)",
+      "CleverTap / Suresh Kondamudi (Co-founder & CTO)",
+      "TrueFoundry / Abhishek Choudhary (Co-founder & CTO)",
+      "Composio / Soham Ganatra (Co-founder & CEO)"
+    ]
+  },
+  "hardware_engineer": {
+    "ndcg@10": 0.998,
+    "p@10": 0.5,
+    "mrr": 1.0,
+    "diversity@10": 10,
+    "contact_fit@10": 0.3,
+    "startup_precision@10": 1.0,
+    "best_contact_rate": 1.0,
+    "top5": [
+      "Agnikul Cosmos / Srinath Ravichandran (Co-founder & CEO)",
+      "Pixxel / Kshitij Khandelwal (Co-founder & CTO)",
+      "Skyroot Aerospace / Pawan Kumar Chandana (Co-founder & CEO)",
+      "Exponent Energy / Arun Vinayak (Co-founder & CEO)",
+      "Ultraviolette Automotive / Niraj Rajmohan (Co-founder & CTO)"
+    ]
+  },
+  "growth_edtech": {
+    "ndcg@10": 0.904,
+    "p@10": 0.5,
+    "mrr": 1.0,
+    "diversity@10": 10,
+    "contact_fit@10": 0.9,
+    "startup_precision@10": 1.0,
+    "best_contact_rate": 1.0,
+    "top5": [
+      "Unstop / Ankit Aggarwal (Founder & CEO)",
+      "Testbook / Ashutosh Kumar (Co-founder & CEO)",
+      "Classplus / Mukul Rustagi (Co-founder & CEO)",
+      "Scaler / Abhimanyu Saxena (Co-founder)",
+      "PhysicsWallah / Alakh Pandey (Founder & CEO)"
+    ]
+  },
+  "_mean": {
+    "ndcg@10": 0.937,
+    "p@10": 0.5,
+    "mrr": 1.0,
+    "diversity@10": 10.0,
+    "contact_fit@10": 0.5,
+    "startup_precision@10": 0.963,
+    "best_contact_rate": 0.967
+  }
+}

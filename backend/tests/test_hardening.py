@@ -350,3 +350,27 @@ def test_repair_deletes_only_the_unsupported_sentence():
     # an invented fact spread across many sentences is not "repaired": caller falls back to the template
     spread = EmailDraft(subject="Hello there", body="Hi Asha,\n\n" + "We met at Davos. " * 5 + good)
     assert repair_by_deletion(spread, fs, validate_draft(spread, fs)) is None
+
+
+# ---------------------------------------------------------------- matching v2
+def test_results_are_company_diverse_and_pick_the_right_contact(client, auth):
+    client.put("/api/profile", headers=auth, json={
+        "name": "Asha", "skills": ["Python", "PyTorch", "LLMs", "Kubernetes", "MLOps"],
+        "target_roles": ["AI/ML Engineer"], "preferred_industries": ["AI / ML"]})
+    res = client.post("/api/matching/recommendations", headers=auth).json()["results"]
+    top10 = res[:10]
+    assert len({m["founder"]["startup"]["id"] for m in top10}) == 10  # no co-founder clustering
+    tf = next(m for m in res if m["founder"]["startup"]["name"] == "TrueFoundry")  # first TrueFoundry entry
+    assert "CTO" in tf["founder"]["designation"]  # engineer -> technical co-founder first
+
+
+def test_rare_and_related_skills_count_more():
+    from types import SimpleNamespace as N
+
+    from app.services.matching import RELATED_SKILLS, skill_idf
+    st = lambda i, tech: N(id=i, technologies=tech, tags=[], description="", )  # noqa: E731
+    founders = [N(startup_id=i, startup=st(i, t), expertise=[], background="")
+                for i, t in enumerate([["Python", "ClickHouse"], ["Python"], ["Python"], ["Python", "Go"]])]
+    idf = skill_idf(founders)
+    assert idf["ClickHouse"] > idf["Python"]
+    assert "Next.js" in RELATED_SKILLS["React"]

@@ -1,0 +1,138 @@
+[
+  {
+    "slug": "dream11", "name": "Dream11 (Dream Sports)", "website": "https://www.dream11.com", "domain": "dreamsports.group",
+    "description": "India's largest fantasy-sports platform and parent Dream Sports, building consumer sports products at very large scale.",
+    "industry": "Consumer Tech", "tags": ["sports tech", "consumer", "gaming", "scale"],
+    "headquarters": "Mumbai, Maharashtra", "founded_year": 2008, "funding_stage": null,
+    "technologies": ["Distributed Systems", "Android", "iOS", "Data Science", "Kafka"],
+    "source_urls": ["https://yourstory.com/2021/10/the-turning-point-sports-tech-dream11-india-gaming-unicorn", "https://www.bentley.edu/magazine/bhavit-sheth", "https://yourstory.com/people/harsh-jain"],
+    "why_selected": "Consumer scale (crores of users, huge traffic spikes); a top Mumbai destination for engineers and product people.",
+    "verification_status": "partially_verified",
+    "founders": [
+      {"full_name": "Harsh Jain", "designation": "Co-founder & CEO",
+       "background": "Studied at the University of Pennsylvania and earned an MBA from Columbia Business School; interned at Microsoft and worked at Jai Corp before co-founding Dream11 in 2008.",
+       "education": ["University of Pennsylvania", "Columbia Business School"], "previous_companies": ["Microsoft", "Jai Corp"],
+       "expertise": ["Product Management", "Consumer", "Growth Marketing"],
+       "source_urls": ["https://yourstory.com/people/harsh-jain", "https://startuptalky.com/harsh-jain-ceo-dream11"], "verification_status": "partially_verified"},
+      {"full_name": "Bhavit Sheth", "designation": "Co-founder & COO",
+       "background": "Co-founded Dream11 with Harsh Jain in 2008; COO of Dream Sports and involved in its philanthropic arm.",
+       "education": [], "previous_companies": [],
+       "expertise": ["Operations", "Consumer"],
+       "source_urls": ["https://www.bentley.edu/magazine/bhavit-sheth"], "verification_status": "partially_verified"}
+    ]
+  },
+  {
+    "slug": "spinny", "name": "Spinny", "website": "https://www.spinny.com", "domain": "spinny.com",
+    "description": "Full-stack used-car platform: inspected, fixed-price cars bought and sold online with home test drives and financing.",
+    "industry": "Consumer Tech", "tags": ["automotive", "e-commerce", "marketplace", "consumer"],
+    "headquarters": "Gurugram, Haryana", "founded_year": 2015, "funding_stage": null,
+    "technologies": ["Data Science", "Android", "iOS", "Python", "Operations"],
+    "source_urls": ["https://www.spinny.com/blog/the-story-behind-spinny/", "https://yourstory.com/2015/08/spinny-used-cars-platform/", "https://inc42.com/company/spinny/people/"],
+    "why_selected": "Delhi NCR consumer unicorn mixing software with heavy operations; strong for product, data and ops roles.",
+    "founders": [
+      {"full_name": "Niraj Singh", "designation": "Co-founder & CEO",
+       "background": "B.Tech in Electrical Engineering from IIT Delhi; had two startups behind him before Spinny.",
+       "education": ["IIT Delhi"], "previous_companies": [],
+       "expertise": ["Product Management", "Operations", "Consumer"],
+       "source_urls": ["https://in.benzinga.com/content/36674380/how-this-iit-delhi-alumnus-drove-a-used-car-company-to-a-14-500-cr-valuation", "https://www.spinny.com/blog/the-story-behind-spinny/"]},
+      {"full_name": "Ramanshu Mahaur", "designation": "Co-founder & CTO",
+       "background": "IIT Delhi computer science alumnus; previously on Adobe's technical staff.",
+       "education": ["IIT Delhi"], "previous_companies": ["Adobe"],
+       "expertise": ["Software Engineering", "Distributed Systems"],
+       "source_urls": ["https://yourstory.com/2015/08/spinny-used-cars-platform/", "https://siliconvalleyinvestclub.com/companies/spinny/team/ramanshu-mahaur/"], "verification_status": "partially_verified"},
+      {"full_name": "Mohit Gupta", "designation": "Co-founder",
+       "background": "MBA from IMT Ghaziabad; worked at Flipkart (2011–2014) before co-founding Spinny.",
+       "education": ["IMT Ghaziabad"], "previous_companies": ["Flipkart"],
+       "expertise": ["Operations", "Growth Marketing"],
+       "source_urls": ["https://www.spinny.com/blog/the-story-behind-spinny/", "https://yourstory.com/2015/08/spinny-used-cars-platform/"]}
+    ]
+  },
+  {
+    "slug": "unstop", "name": "Unstop", "website": "https://unstop.com", "domain": "unstop.com",
+    "description": "Early-talent platform where students and freshers take part in competitions, hackathons and assessments, and companies hire from them.",
+    "industry": "EdTech", "tags": ["hiring", "early talent", "competitions", "careers"],
+    "headquarters": "New Delhi, Delhi", "founded_year": 2019, "funding_stage": null,
+    "technologies": ["React", "Node.js", "Data Analysis", "LLMs"],
+    "source_urls": ["https://unstop.com/about/amp", "https://inc42.com/startups/how-this-startup-is-blending-naukri-linkedin-playbooks-to-transform-indias-job-market", "https://yourstory.com/2025/12/unstopai-is-building-indias-largest-early-talent-hiring-engine"],
+    "why_selected": "Careers and hiring for students, the same space as Proofr; good for product, growth and full-stack roles.",
+    "founders": [
+      {"full_name": "Ankit Aggarwal", "designation": "Founder & CEO",
+       "background": "MBA from IMT Ghaziabad, where B-school competitions inspired Dare2Compete (rebranded Unstop in 2022). Worked at Deloitte and Sapient (2010–2016) and with Teach For India.",
+       "education": ["IMT Ghaziabad"], "previous_companies": ["Deloitte", "Sapient", "Teach For India"],
+       "expertise": ["Product Management", "Growth Marketing", "EdTech"],
+       "source_urls": ["https://thebetterindia.com/311500/ankit-agarwal-from-delhi-starts-unstop-learning-hiring-platform-tech-startup-shark-tank", "https://inc42.com/startups/how-this-startup-is-blending-naukri-linkedin-playbooks-to-transform-indias-job-market"]}
+    ]
+  },
+  {
+    "slug": "khatabook", "name": "Khatabook", "website": "https://khatabook.com", "domain": "khatabook.com",
+    "description": "Digital ledger and business tools for India's small merchants (kirana stores, traders) to record credit, collect payments and run their shop.",
+    "industry": "Fintech", "tags": ["MSME", "bookkeeping", "payments", "Bharat"],
+    "headquarters": "Bengaluru, Karnataka", "founded_year": 2018, "funding_stage": null,
+    "technologies": ["Android", "Kotlin", "Payments", "Data Analysis"],
+    "source_urls": ["https://www.ycombinator.com/companies/khatabook", "https://inc42.com/startups/sequoia-surge-backed-khatabook-is-helping-indian-shopkeepers-get-cashback/", "https://yourstory.com/2021/08/product-roadmap-fintech-startup-khatabook-10-million-msme-users"],
+    "why_selected": "Products for small-town India at crore-user scale; Android-first engineering and product craft.",
+    "founders": [
+      {"full_name": "Ravish Naresh", "designation": "Co-founder & CEO",
+       "background": "IIT Bombay graduate; co-founder and COO of Housing.com; earlier at Citi and Kyte.ai.",
+       "education": ["IIT Bombay"], "previous_companies": ["Housing.com", "Citi", "Kyte"],
+       "expertise": ["Product Management", "Operations", "Fintech"],
+       "source_urls": ["https://inc42.com/startups/sequoia-surge-backed-khatabook-is-helping-indian-shopkeepers-get-cashback/", "https://www.cbinsights.com/company/khatabook/people"]},
+      {"full_name": "Vaibhav Kalpe", "designation": "Co-founder",
+       "background": "Built the original app after seeing his father's bookkeeping struggles at their electrical shop in Nanded, Maharashtra; the app was acquired by Kyte Technologies in 2018.",
+       "education": [], "previous_companies": [], "hometown": "Nanded, Maharashtra",
+       "expertise": ["Android", "Software Engineering"],
+       "source_urls": ["https://inc42.com/startups/sequoia-surge-backed-khatabook-is-helping-indian-shopkeepers-get-cashback/"], "verification_status": "partially_verified"},
+      {"full_name": "Jaideep Poonia", "designation": "Co-founder",
+       "background": "From Hanumangarh, Rajasthan, from a family that runs a pesticides shop.",
+       "education": [], "previous_companies": [], "hometown": "Hanumangarh, Rajasthan",
+       "expertise": ["Software Engineering"],
+       "source_urls": ["https://inc42.com/startups/sequoia-surge-backed-khatabook-is-helping-indian-shopkeepers-get-cashback/"], "verification_status": "partially_verified"},
+      {"full_name": "Ashish Sonone", "designation": "Co-founder",
+       "background": "Named among Khatabook's co-founders; further public background not verified.",
+       "education": [], "previous_companies": [], "expertise": ["Software Engineering"],
+       "source_urls": ["https://india.entrepreneur.com/news-and-trends/this-fintech-app-has-10-million-plus-downloads-within-a/344167"], "verification_status": "partially_verified"},
+      {"full_name": "Dhanesh Kumar", "designation": "Co-founder",
+       "background": "Named among Khatabook's co-founders; further public background not verified.",
+       "education": [], "previous_companies": [], "expertise": ["Software Engineering"],
+       "source_urls": ["https://inc42.com/company/khatabook/people/"], "verification_status": "partially_verified"}
+    ]
+  },
+  {
+    "slug": "jupiter", "name": "Jupiter", "website": "https://jupiter.money", "domain": "jupiter.money",
+    "description": "Mobile-first neobanking app for young professionals: savings accounts and cards with partner banks, plus spending insights, investments and credit.",
+    "industry": "Fintech", "tags": ["neobank", "consumer fintech", "banking", "payments"],
+    "headquarters": "Bengaluru, Karnataka", "founded_year": 2019, "funding_stage": null,
+    "technologies": ["Android", "iOS", "Payments", "Data Science"],
+    "source_urls": ["https://techcrunch.com/2021/06/21/jiten-gupta-jupiter-launch/", "https://jupiter.money/team", "https://yourstory.com/2021/07/fintech-veteran-jitendra-gupta-jupiter-neobank-disrupt-banking/amp"],
+    "why_selected": "Consumer banking product built by a second-time fintech founder; design-led consumer fintech.",
+    "founders": [
+      {"full_name": "Jitendra Gupta", "designation": "Founder & CEO",
+       "background": "Chartered accountant and Sydenham College (Mumbai) graduate. Seven years at ICICI Bank, then founded Citrus Pay (2010), acquired by PayU in 2016, where he was managing director for India and started LazyPay. Launched Jupiter in 2021.",
+       "education": ["Sydenham College, Mumbai"], "previous_companies": ["ICICI Bank", "Citrus Pay", "PayU"],
+       "expertise": ["Fintech", "Payments", "Product Management"],
+       "source_urls": ["https://yourstory.com/2021/07/fintech-veteran-jitendra-gupta-jupiter-neobank-disrupt-banking/amp", "https://yourstory.com/people/jitendra-gupta"]}
+    ]
+  },
+  {
+    "slug": "fampay", "name": "FamPay", "website": "https://famapp.in", "domain": "famapp.in",
+    "description": "Payments app for teenagers and young users in India: UPI and a card without needing a full bank account, with parental controls.",
+    "industry": "Fintech", "tags": ["consumer fintech", "payments", "UPI", "Gen Z"],
+    "headquarters": "Bengaluru, Karnataka", "founded_year": 2019, "funding_stage": "Series A",
+    "technologies": ["Android", "iOS", "Payments", "UI/UX Design"],
+    "source_urls": ["https://business-standard.com/article/companies/meet-the-iit-roorkee-grads-who-co-founded-fampay-the-neobank-for-teens-121081700698_1.html", "https://ycombinator.com/companies/fampay", "https://techcrunch.com/2021/06/15/fampay-a-fintech-aimed-at-teens-in-india-raises-38-million"],
+    "why_selected": "Young founders building for Gen Z; Y Combinator alumnus; strong product and design culture.",
+    "verification_status": "partially_verified",
+    "founders": [
+      {"full_name": "Sambhav Jain", "designation": "Co-founder",
+       "background": "IIT Roorkee graduate; met Kush Taneja there, where they built a campus canteen app. Co-founded FamPay (Y Combinator S19).",
+       "education": ["IIT Roorkee"], "previous_companies": [],
+       "expertise": ["Product Management", "Fintech", "Consumer"],
+       "source_urls": ["https://business-standard.com/article/companies/meet-the-iit-roorkee-grads-who-co-founded-fampay-the-neobank-for-teens-121081700698_1.html", "https://yourstory.com/2021/09/fintech-startup-farmpay-addressing-financial-literacy"]},
+      {"full_name": "Kush Taneja", "designation": "Co-founder",
+       "background": "IIT Roorkee graduate; co-built a campus canteen app with Sambhav Jain before co-founding FamPay.",
+       "education": ["IIT Roorkee"], "previous_companies": [],
+       "expertise": ["Software Engineering", "Android", "Fintech"],
+       "source_urls": ["https://business-standard.com/article/companies/meet-the-iit-roorkee-grads-who-co-founded-fampay-the-neobank-for-teens-121081700698_1.html", "https://yourstory.com/2020/08/fintech-startup-fampay-iit-roorkee-alumni"]}
+    ]
+  }
+]

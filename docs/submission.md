@@ -2,10 +2,10 @@
 
 ## "Your database and founder-email approach" (short note for the Tally form)
 
-> **Database:** 33 Indian startups and 74 founders I'd want to work at as an engineer, across AI/ML (Sarvam, Composio, TrueFoundry), dev tools (Postman, Hasura, SigNoz), fintech (Razorpay, Juspay, Zerodha), SaaS, health, edtech and space. Every record cites public sources (228 citations) with a verification status and date; 20 founders are marked "partially verified" where sources disagreed. Nothing was scraped against site terms and no email was guessed or stored.
+> **Database:** 57 Indian startups (7 cities) and 132 founders I'd want to work at, across AI/ML (Sarvam, Composio, TrueFoundry), dev tools (Postman, Hasura, SigNoz), fintech (Razorpay, Juspay, Zerodha), SaaS, health, edtech and space. Every record cites public sources (394 citations) with a verification status and date; 49 founders are marked "partially verified" where sources disagreed. Nothing was scraped against site terms and no email was guessed or stored.
 >
 > **Finding emails, run on the real sample:**
-> 1. A live MX check: all 33 domains accept mail (28 Google Workspace, 5 Microsoft 365).
+> 1. A live MX check: all 57 domains accept mail (46 Google Workspace, 8 Microsoft 365, 3 others).
 > 2. A search for publicly listed founder addresses: none published, which is the normal case.
 > 3. Company email-format evidence from public format data for 9 companies. It showed the usual `first@` guess is wrong for Razorpay, Zerodha, Postman and Hasura (`first.last@`), so guesses are now ranked per company.
 > 4. An SMTP RCPT verifier with catch-all detection, built and tested but switched off. Port 25 is blocked on normal networks (I measured it timing out), so it needs a small VPS.
@@ -18,8 +18,8 @@
 
 | Required | Status |
 |---|---|
-| Working tool: background → ranked people → profile → personal email → review/edit → test send → tracking | ✅ 60 API tests + browser-tested |
-| Own database of Indian startups, self-sourced | ✅ 33 / 74 / 228 citations |
+| Working tool: background → ranked people → profile → personal email → review/edit → test send → tracking | ✅ 62 API tests + browser-tested |
+| Own database of Indian startups, self-sourced | ✅ 57 / 132 / 394 citations |
 | Find and verify founder emails + cost per 1,000 | ✅ Real-sample results + verifier + cost table (methodology §3) |
 | Free tools; runs with no API keys | ✅ Gemini/Groq optional; template + TF-IDF fallback |
 | No secrets in repo | ✅ `.env` ignored; history clean |

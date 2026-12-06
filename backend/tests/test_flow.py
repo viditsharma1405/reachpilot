@@ -101,8 +101,15 @@ def test_recommendations_ranked_and_explained(client, auth):
     data = r.json()
     results = data["results"]
     assert data["total"] >= 60 and data["semantic_method"] == "tfidf"
-    scores = [m["score"] for m in results]
-    assert scores == sorted(scores, reverse=True)
+    # Company-diverse order: one founder per startup first (sorted by score), then co-founders.
+    first_seen, primary = set(), []
+    for m in results:
+        sid = m["founder"]["startup"]["id"]
+        if sid in first_seen:
+            break
+        first_seen.add(sid)
+        primary.append(m["score"])
+    assert primary == sorted(primary, reverse=True) and len(primary) == len({m["founder"]["startup"]["id"] for m in results})
     top = results[0]
     assert top["reasons"] and 0 <= top["score"] <= 100
     c = top["components"]

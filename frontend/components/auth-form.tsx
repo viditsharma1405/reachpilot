@@ -82,8 +82,8 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
             “The best cold emails are short, specific and true. ReachPilot only writes what it can back up.”
           </blockquote>
           <div className="mt-6 grid max-w-md grid-cols-3 gap-4 text-[12.5px] text-slate-300">
-            <div><div className="text-2xl font-semibold text-white">33</div>Indian startups, hand-researched</div>
-            <div><div className="text-2xl font-semibold text-white">74</div>founders with cited sources</div>
+            <div><div className="text-2xl font-semibold text-white">57</div>Indian startups, hand-researched</div>
+            <div><div className="text-2xl font-semibold text-white">132</div>founders with cited sources</div>
             <div><div className="text-2xl font-semibold text-white">0</div>invented email addresses</div>
           </div>
         </div>

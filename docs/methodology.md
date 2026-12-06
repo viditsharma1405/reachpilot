@@ -22,7 +22,7 @@ I copied the *idea*, not the interface. ReachPilot asks the same kind of questio
 | Step | ReachPilot |
 |---|---|
 | Add your background | PDF resume → structured profile (education, experience, projects, skills, LinkedIn/GitHub, including links hidden behind icons) + a few personal answers. Everything is editable. A new resume replaces the resume sections, with Undo. |
-| Find the right people | 74 founders across 33 Indian startups, each with a 0–100 score, a visible breakdown, plain-English reasons, and the strongest genuine connection. |
+| Find the right people | 132 founders across 57 Indian startups, each with a 0–100 score, a visible breakdown, plain-English reasons, and the strongest genuine connection. |
 | Profile view | Background, education, past companies, company details, cited sources, verification labels, and a live email-discovery panel. |
 | Review and send | A fact-checked draft → edit, regenerate, approve → a test send to *your own* inbox, or open it as a Gmail draft with no recipient. |
 | Track outreach | Draft → approved → sent (test) → replied / follow-up / rejected, with an event timeline and a live dashboard. |
@@ -37,13 +37,15 @@ I copied the *idea*, not the interface. ReachPilot asks the same kind of questio
 ## 2. Data sourcing
 
 **The database (verified 5–6 Dec 2026):**
-- **33 startups, 74 founders, 228 source citations.**
-- **Industries:** AI/ML 6, Developer Tools 6, Fintech 6, SaaS 5, HealthTech 4, EdTech 2, Deep Tech 2, Consumer Tech 2.
-- **Cities:** Bengaluru 23, Mumbai 5, Chennai 2, Hyderabad 2, Noida 1.
-- **Verification:** 54 founders are *verified* and 20 *partially verified* (sources disagreed, or only one source).
+- **57 startups, 132 founders, 394 source citations.**
+- **Industries:** SaaS 13, Fintech 9, AI/ML 7, Developer Tools 6, HealthTech 6, EdTech 5, Consumer Tech 5, Deep Tech 3, Climate & Energy 2, Data & Analytics 1.
+- **Cities:** Bengaluru 34, Mumbai 7, Chennai 5, Hyderabad 3, Delhi NCR 5 (Gurugram, Noida, New Delhi), Pune 2, Patna 1.
+- **Verification:** 83 founders are *verified* and 49 *partially verified* (sources disagreed, or only one source). The second research round added more partial records because I kept thinly-documented co-founders rather than dropping them.
 - **Files:** `data/research/` holds the raw cited research and `data/startups.json` is the built dataset (CSV copies alongside).
 
-**How I chose them: companies I'd want to work at as an engineer.** Product companies where an early engineer gets ownership of hard problems: Indian-language LLMs (Sarvam), agent infrastructure (Composio), inference and MLOps (TrueFoundry, Simplismart), open-source dev tools (Hasura, SigNoz, Appsmith, Keploy, Postman), payment rails (Razorpay, Juspay), lean high-scale fintech (Zerodha), global SaaS from Chennai and Hyderabad (Chargebee, Darwinbox, Rocketlane), plus health, education and space companies (Qure.ai, NIRAMAI, PhysicsWallah, Pixxel, Skyroot). Each record has a `why_selected` line.
+**How I chose them: companies I'd want to work at as an engineer.** Product companies where an early engineer gets ownership of hard problems: Indian-language LLMs (Sarvam), agent infrastructure (Composio), inference and MLOps (TrueFoundry, Simplismart), open-source dev tools (Hasura, SigNoz, Appsmith, Keploy, Postman), payment rails (Razorpay, Juspay), lean high-scale fintech (Zerodha), global SaaS from Chennai and Hyderabad (Chargebee, Darwinbox, Rocketlane), plus health, education and space companies (Qure.ai, NIRAMAI, PhysicsWallah, Pixxel, Skyroot).
+
+A second round (24 companies) deliberately widened two things the first round lacked. **Cities:** Chennai (Zoho, Kissflow, Agnikul), Pune (Mindtickle, Druva), Hyderabad (Keka), Delhi NCR (Spinny, Pristyn Care, Classplus, Unstop) and Patna (DeHaat). **Non-engineering roles:** consumer, health, education, agritech, manufacturing and climate (Dream11, Jupiter, FamPay, Khatabook, HealthifyMe, Testbook, DeHaat, Zetwerk, Exponent Energy, Ultraviolette). Each record has a `why_selected` line.
 
 I left out companies that moved their base abroad (Atlan, Smallest.ai), were absorbed in acquisitions (Portkey → Palo Alto Networks; Setu → Pine Labs), or whose founder details I couldn't corroborate.
 
@@ -69,14 +71,14 @@ I left out companies that moved their base abroad (Atlan, Smallest.ai), were abs
 
 Only `public_listed` or `verified` addresses should ever be sendable.
 
-### What I ran on the real sample (33 companies, 74 founders)
+### What I ran on the real sample (57 companies, 132 founders)
 
 | Step | Result |
 |---|---|
-| **1. Mail domain** from the company site (it isn't always the web domain: Juspay's site is `juspay.io`, its mail is `juspay.in`) | 33/33 resolved |
-| **2. Live DNS MX check** | **33/33 accept mail: 28 Google Workspace, 5 Microsoft 365** |
+| **1. Mail domain** from the company site (it isn't always the web domain: Juspay's site is `juspay.io`, its mail is `juspay.in`) | 57/57 resolved |
+| **2. Live DNS MX check** | **57/57 accept mail: 46 Google Workspace, 8 Microsoft 365, 3 behind other gateways** (Trend Micro, Barracuda, Zoho's own servers) |
 | **3. Search for publicly listed founder addresses** | **0 found.** None of the founders I checked publishes a personal address; data-broker sites only show masked ones, which I did not use. This is the normal case, and why a pattern step is needed. |
-| **4. Company email-format evidence** from public format pages of contact-data providers | **Found for 9 of 33 companies; 2 with cross-source consensus** (Razorpay and Zerodha: `first.last@`, 3 sources each). Postman and BrowserStack sources conflict. |
+| **4. Company email-format evidence** from public format pages of contact-data providers | **Found for 9 of 57 companies; 2 with cross-source consensus** (Razorpay and Zerodha: `first.last@`, 3 sources each). Postman and BrowserStack sources conflict. |
 | **5. Candidate ranking** | The company's format ranks first; the other 7 common patterns follow, by a generic prior |
 | **6. SMTP mailbox check** (implemented, off by default) | **Port 25 was blocked** from my network: connections to Google's and Microsoft's MX timed out. This confirms SMTP checks need a dedicated server. |
 
@@ -90,7 +92,7 @@ Only `public_listed` or `verified` addresses should ever be sendable.
 
 It never sends `DATA`, so no email is delivered. It is tested with a scripted SMTP server.
 
-In production: run it from a small VPS with port 25 open and proper reverse DNS. Probe slowly (one domain every few seconds) and stop at the first hit. Expect Google Workspace domains (28/33 here) to answer usefully. Microsoft 365 often accepts first and bounces later, so treat it as *risky* unless confirmed another way.
+In production: run it from a small VPS with port 25 open and proper reverse DNS. Probe slowly (one domain every few seconds) and stop at the first hit. Expect Google Workspace domains (46/57 here) to answer usefully. Microsoft 365 often accepts first and bounces later, so treat it as *risky* unless confirmed another way.
 
 ### Proposed (not built)
 - A crawler that respects `robots.txt` for each company's own site and the founder's own pages (press pages, blogs, talks), storing any address with its source URL.
@@ -140,7 +142,27 @@ Engineering candidates get weights 0.35 / 0.25 / 0.20 / 0.20. **Product, design,
   - **+2** (network): same institute family on a different campus (IIT Madras and IIT Bombay).
   - **+3**: a preferred city.
 
+**Version 2 improvements** (driven by the benchmark below):
+- **Rare skills count more.** Skill overlap is weighted by inverse document frequency across startups, so sharing *ClickHouse* or *Haskell* beats sharing *Python*.
+- **Related skills earn half credit** (React ≈ Next.js, PyTorch ≈ Deep Learning, Kafka ≈ Data Engineering), via a ~60-entry related-skills map.
+- **The right person, not just the right company.** A *contact fit* score (CTO / technical co-founder for engineers; CEO, CPO or COO for business roles) is blended into Role, shown in the breakdown, and explained ("As Co-founder & CTO, Abhishek is the right first contact…").
+- **One founder per company first.** Results list each startup's best contact, then the other co-founders. This matches how people should reach out, and it spreads interest across startups instead of piling onto one founding team.
+
 Semantic similarity uses local embeddings (`nomic-embed-text` via Ollama), or TF-IDF when unavailable, rescaled across the founder pool so the top founder doesn't automatically score 100. Every reason shown in the UI is emitted by the same computation, and the UI shows the breakdown. A test checks that each score equals the formula.
+
+### Measuring the matcher
+
+`backend/scripts/eval_matching.py` runs 6 personas (AI engineer, fintech backend engineer, consumer PM, data engineer, hardware/embedded engineer, edtech growth marketer) against the full database. Each startup gets a rule-based relevance label (0/1/2) from its industry and focus, written independently of the scoring code. It's a sanity benchmark, not ground truth: real labels should come from shortlists, sends and replies.
+
+| Metric (mean of 6 personas) | v1 | **v2** |
+|---|---|---|
+| NDCG@10 (ranking quality over distinct startups) | 0.921 | **0.937** |
+| Startup precision@10 (vs. achievable with this database) | 0.945 | **0.963** |
+| Diversity: distinct startups in the top 10 | 5.5 | **10.0** |
+| Best-contact rate: the first founder shown is the most suitable co-founder | 0.833 | **0.967** |
+| MRR (first clearly relevant result) | 1.0 | 1.0 |
+
+Raw founder-level precision fell (0.72 → 0.50) because v1 filled the top 10 with several co-founders of the same company. With one founder per company, the ceiling is how many relevant startups exist: only 5 consumer and 5 edtech companies. Against that ceiling, v2 reaches the maximum for 5 of 6 personas.
 
 ### Keeping each email true
 
@@ -215,7 +237,7 @@ Next.js 14 (Vercel) ──JWT/REST──▶ FastAPI modular monolith (Render)
 - **Auth:** password rules, logout that revokes tokens on the server, and a production boot check for a strong `JWT_SECRET`.
 - **Input:** single-line email subjects, http(s)-only links.
 - **UX:** an unsaved-changes guard.
-- **Tests:** **60 API tests** cover the full flow and the edge cases (bad uploads, empty profiles, duplicates, model down/hallucinating/malformed/rate-limited, SMTP failure, unsafe recipients, database down, cross-user access) with no network calls. The frontend type-checks, lints and builds, and every screen was exercised in a browser.
+- **Tests:** **62 API tests** cover the full flow and the edge cases (bad uploads, empty profiles, duplicates, model down/hallucinating/malformed/rate-limited, SMTP failure, unsafe recipients, database down, cross-user access) with no network calls. The frontend type-checks, lints and builds, and every screen was exercised in a browser.
 
 ---
 
@@ -240,7 +262,7 @@ For comparison, Mapped charges $49.99/month for 1,000 drafts. Our marginal cost 
 
 **What doesn't (yet):**
 - **No verified founder emails.** I proved the free steps on the real sample and built the SMTP verifier, but my network blocks port 25. Verifying real founder mailboxes during an assignment that says "don't contact founders" also felt wrong.
-- **Small, deep database** (33/74), chosen to verify rather than scale. Format evidence covers 9/33 companies, personal facts 7/74 founders, LinkedIn URLs 0.
+- **Mid-sized, deep database** (57/132), chosen to verify rather than scale. Format evidence covers 9/57 companies, personal facts 12/132 founders, LinkedIn URLs 0. Only one data-infrastructure company, so data-engineering candidates get few strong matches.
 - **Single verification date.** No refresh pipeline yet.
 - **The fact check covers names, numbers and known claim phrases,** not every subtle exaggeration. Human approval is the last guard.
 - **Hand-set weights,** sanity-checked on three profiles, not learned from outcomes.

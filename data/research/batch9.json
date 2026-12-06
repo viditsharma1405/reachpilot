@@ -1,0 +1,133 @@
+[
+  {
+    "slug": "kissflow", "name": "Kissflow", "website": "https://kissflow.com", "domain": "kissflow.com",
+    "description": "Low-code platform for building business workflows and applications, used by enterprises to automate processes without heavy engineering.",
+    "industry": "SaaS", "tags": ["low-code", "workflow automation", "B2B SaaS", "enterprise software"],
+    "headquarters": "Chennai, Tamil Nadu", "founded_year": 2004, "funding_stage": null,
+    "technologies": ["Product Management", "REST APIs", "JavaScript"],
+    "source_urls": ["https://kissflow.com/about-us/", "https://yourstory.com/2019/01/cloud-paas-kissflow-suresh-sambandam", "https://chargebee.com/blog/kissflow-saas-journey"],
+    "why_selected": "Chennai SaaS veteran (one of India's earliest cloud platforms); strong for product and solutions roles.",
+    "founders": [
+      {"full_name": "Suresh Sambandam", "designation": "Founder & CEO",
+       "background": "Software analyst at HP and director of engineering at Selectica/Determine before building OrangeScape, a self-funded PaaS, which became Kissflow. Co-founder of SaaSBOOMi. Sources conflict on his formal education.",
+       "education": [], "previous_companies": ["HP", "Selectica", "OrangeScape"],
+       "expertise": ["B2B SaaS", "Product Management", "Low-code"],
+       "source_urls": ["https://yourstory.com/2019/01/cloud-paas-kissflow-suresh-sambandam", "https://theorg.com/org/kissflow/org-chart/suresh-sambandam"], "verification_status": "partially_verified"}
+    ]
+  },
+  {
+    "slug": "hevo-data", "name": "Hevo Data", "website": "https://hevodata.com", "domain": "hevodata.com",
+    "description": "No-code data pipeline platform that moves data from 150+ sources into warehouses like Snowflake and BigQuery in near real time.",
+    "industry": "Data & Analytics", "tags": ["data engineering", "data pipelines", "B2B SaaS", "ETL"],
+    "headquarters": "Bengaluru, Karnataka / San Francisco", "founded_year": 2017, "funding_stage": null,
+    "technologies": ["Data Engineering", "Kafka", "Java", "SQL", "AWS", "Distributed Systems"],
+    "source_urls": ["https://yourstory.com/2019/10/funding-hevo-data-sequoia-capital-chiratae-ventures-startup", "https://techcrunch.com/2017/11/03/hevo-data-gets-1m-in-seed-funding-to-streamline-data-integration/", "https://hevodata.com/careers"],
+    "why_selected": "Data-infrastructure product with a large Bengaluru engineering team; ideal for data engineers.",
+    "founders": [
+      {"full_name": "Manish Jethani", "designation": "Co-founder",
+       "background": "B.Tech from IIT Roorkee (2008). Worked at startups including tBits Global and FashionAndYou, then co-founded food-delivery startup SpoonJoy (acquired by Grofers) with Sourabh Agarwal before Hevo.",
+       "education": ["IIT Roorkee"], "previous_companies": ["tBits Global", "FashionAndYou", "SpoonJoy", "Grofers"],
+       "expertise": ["Data Engineering", "Product Management", "B2B SaaS"],
+       "source_urls": ["https://yourstory.com/2019/10/funding-hevo-data-sequoia-capital-chiratae-ventures-startup"]},
+      {"full_name": "Sourabh Agarwal", "designation": "Co-founder & CTO",
+       "background": "IIT alumnus who held key technology roles at Flipkart, Myntra and Grofers; co-founded SpoonJoy with Manish Jethani.",
+       "education": [], "previous_companies": ["Flipkart", "Myntra", "Grofers", "SpoonJoy"],
+       "expertise": ["Distributed Systems", "Data Engineering", "Software Engineering"],
+       "source_urls": ["https://yourstory.com/2019/10/funding-hevo-data-sequoia-capital-chiratae-ventures-startup", "https://wellfound.com/company/hevo-data-inc"], "verification_status": "partially_verified"}
+    ]
+  },
+  {
+    "slug": "sprinto", "name": "Sprinto", "website": "https://sprinto.com", "domain": "sprinto.com",
+    "description": "Compliance automation platform that helps companies get and stay compliant with SOC 2, ISO 27001, GDPR and similar frameworks.",
+    "industry": "SaaS", "tags": ["security", "compliance", "B2B SaaS", "automation"],
+    "headquarters": "Bengaluru, Karnataka", "founded_year": 2020, "funding_stage": "Series B",
+    "technologies": ["Security", "AWS", "Python", "REST APIs"],
+    "source_urls": ["https://sprinto.com/about-us/", "https://techcrunch.com/2024/04/09/sprinto-funding-security-compliance-management/", "https://www.elevationcapital.com/summit/insights/investing-in-sprinto"],
+    "why_selected": "Second-time founders; security/compliance SaaS selling globally from Bengaluru.",
+    "founders": [
+      {"full_name": "Girish Redekar", "designation": "Co-founder & CEO",
+       "background": "Previously co-founded Recruiterbox, acquired by Turn/River Capital in 2018, before starting Sprinto in 2020.",
+       "education": [], "previous_companies": ["Recruiterbox"],
+       "expertise": ["B2B SaaS", "Security", "Product Management"],
+       "source_urls": ["https://techcrunch.com/2024/04/09/sprinto-funding-security-compliance-management/", "https://sprinto.com/about-us/"]},
+      {"full_name": "Raghuveer Kancherla", "designation": "Co-founder",
+       "background": "Co-founded Recruiterbox with Girish Redekar; their own compliance pain there led to Sprinto.",
+       "education": [], "previous_companies": ["Recruiterbox"],
+       "expertise": ["Software Engineering", "Security", "B2B SaaS"],
+       "source_urls": ["https://www.elevationcapital.com/summit/insights/investing-in-sprinto", "https://sprinto.com/about-us/"]}
+    ]
+  },
+  {
+    "slug": "mindtickle", "name": "Mindtickle", "website": "https://www.mindtickle.com", "domain": "mindtickle.com",
+    "description": "Sales readiness and revenue enablement platform: onboarding, training, coaching and conversation intelligence for sales teams.",
+    "industry": "SaaS", "tags": ["sales enablement", "B2B SaaS", "AI", "learning"],
+    "headquarters": "Pune, Maharashtra / San Francisco", "founded_year": 2011, "funding_stage": null,
+    "technologies": ["Machine Learning", "React", "Java", "Data Analysis"],
+    "source_urls": ["https://india.entrepreneur.com/news-and-trends/three-pivots-and-a-billion-dollar-valuation-later/417448", "https://www.businesstoday.in/magazine/cover-story/story/coolest-start-ups-mindtickle-39152-2013-01-23", "https://seedtoscale.com/blog/mindtickle-a-journey-of-product-and-people"],
+    "why_selected": "Pune-built SaaS unicorn; one of the few large product companies engineering out of Pune.",
+    "founders": [
+      {"full_name": "Krishna Depura", "designation": "Co-founder & CEO",
+       "background": "One of four Pune engineers who founded Mindtickle after several pivots.",
+       "education": [], "previous_companies": [],
+       "expertise": ["B2B SaaS", "Sales", "Product Management"],
+       "source_urls": ["https://india.entrepreneur.com/news-and-trends/three-pivots-and-a-billion-dollar-valuation-later/417448"], "verification_status": "partially_verified"},
+      {"full_name": "Deepak Diwakar", "designation": "Co-founder & CTO",
+       "background": "Co-founder; leads technology at Mindtickle.",
+       "education": [], "previous_companies": [],
+       "expertise": ["Software Engineering", "Distributed Systems"],
+       "source_urls": ["https://www.businesstoday.in/magazine/cover-story/story/coolest-start-ups-mindtickle-39152-2013-01-23"], "verification_status": "partially_verified"},
+      {"full_name": "Nishant Mungali", "designation": "Co-founder & Chief Product Officer",
+       "background": "Co-founder leading product; studied at IIT Guwahati.",
+       "education": ["IIT Guwahati"], "previous_companies": [],
+       "expertise": ["Product Management", "UI/UX Design"],
+       "source_urls": ["https://ca.marketscreener.com/insider/NISHANT-MUNGALI-A1RPSY/", "https://www.businesstoday.in/magazine/cover-story/story/coolest-start-ups-mindtickle-39152-2013-01-23"], "verification_status": "partially_verified"},
+      {"full_name": "Mohit Garg", "designation": "Co-founder",
+       "background": "Listed among Mindtickle's four founders in 2011-era profiles.",
+       "education": [], "previous_companies": [],
+       "expertise": ["B2B SaaS"],
+       "source_urls": ["https://www.businesstoday.in/magazine/cover-story/story/coolest-start-ups-mindtickle-39152-2013-01-23"], "verification_status": "partially_verified"}
+    ]
+  },
+  {
+    "slug": "keka", "name": "Keka HR", "website": "https://www.keka.com", "domain": "keka.com",
+    "description": "HR and payroll platform for small and mid-sized businesses: core HR, payroll, attendance, performance and hiring in one product.",
+    "industry": "SaaS", "tags": ["HR tech", "payroll", "B2B SaaS", "SMB"],
+    "headquarters": "Hyderabad, Telangana", "founded_year": 2014, "funding_stage": "Series A",
+    "technologies": ["C#", "React", "Azure", "SQL"],
+    "source_urls": ["https://www.keka.com/llm-info", "https://yourstory.com/2022/01/us-european-markets-keka-global-hr-industry-innovative-solutions", "https://inc42.com/startups/how-keka-cracked-the-pmf-code-in-indias-crowded-hr-tech-market/"],
+    "why_selected": "Profitable-minded Hyderabad SaaS with a large product team; good for product and growth roles.",
+    "founders": [
+      {"full_name": "Vijay Yalamanchili", "designation": "Founder & CEO",
+       "background": "Studied electronics and communications at JNTU Hyderabad and a master's in computer science at the University of Delaware. Software engineer at Microsoft from 2003, later ran IT services company Technovart, whose HR needs led to Keka.",
+       "education": ["JNTU Hyderabad", "University of Delaware"], "previous_companies": ["Microsoft", "Technovart"],
+       "expertise": ["Software Engineering", "B2B SaaS", "HR tech"],
+       "source_urls": ["https://www.entrepreneurindia.com/2024/vijay-yalamanchilli.php", "https://inc42.com/startups/how-keka-cracked-the-pmf-code-in-indias-crowded-hr-tech-market/"]}
+    ]
+  },
+  {
+    "slug": "leadsquared", "name": "LeadSquared", "website": "https://www.leadsquared.com", "domain": "leadsquared.com",
+    "description": "Sales execution CRM and marketing automation platform for high-velocity sales teams in education, healthcare, BFSI and more.",
+    "industry": "SaaS", "tags": ["CRM", "sales automation", "B2B SaaS", "marketing automation"],
+    "headquarters": "Bengaluru, Karnataka", "founded_year": 2011, "funding_stage": null,
+    "technologies": ["C#", "AWS", "Data Analysis", "REST APIs"],
+    "source_urls": ["https://leadsquared.com/team", "https://yourstory.com/2022/06/sales-automation-startup-leadsquared-unicorn-club", "https://startuptalky.com/leadsquared-success-story/"],
+    "why_selected": "Indian SaaS unicorn serving Indian verticals; strong for sales-tech, product and solutions roles.",
+    "founders": [
+      {"full_name": "Nilesh Patel", "designation": "Co-founder & CEO",
+       "background": "Sales and marketing veteran; previously founded Proteans Software, acquired by Symphony Teleca in 2010.",
+       "education": [], "previous_companies": ["Proteans Software"],
+       "expertise": ["Sales", "Growth Marketing", "B2B SaaS"],
+       "source_urls": ["https://leadsquared.com/team", "https://startuptalky.com/leadsquared-success-story/"], "verification_status": "partially_verified"},
+      {"full_name": "Prashant Singh", "designation": "Co-founder",
+       "background": "IIT Delhi alumnus (mathematics and computing). Co-founded Proteans; earlier on product teams at Telesoft, i2 Technologies and Oracle.",
+       "education": ["IIT Delhi"], "previous_companies": ["Proteans Software", "Telesoft", "i2 Technologies", "Oracle"],
+       "expertise": ["Product Management", "Software Engineering", "Operations"],
+       "source_urls": ["https://westbridgecap.com/people/founder/prashant-singh", "https://leadsquared.com/team"]},
+      {"full_name": "Sudhakar Gorti", "designation": "Co-founder & CTO",
+       "background": "Electrical engineering degree from IIT Kanpur (1999); software development roles at IBM, Talisma and Oracle before co-founding Proteans and LeadSquared.",
+       "education": ["IIT Kanpur"], "previous_companies": ["IBM", "Talisma", "Oracle", "Proteans Software"],
+       "expertise": ["Software Engineering", "Distributed Systems"],
+       "source_urls": ["https://leadsquared.com/team"], "verification_status": "partially_verified"}
+    ]
+  }
+]

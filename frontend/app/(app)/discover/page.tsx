@@ -80,6 +80,11 @@ function MatchCard({ m, weights }: { m: Match; weights: Record<string, number> }
           <div className="text-[12px]">
             <div className="mb-1 text-muted-foreground">Shared-background bonus</div>
             <div className="font-medium">+{m.components.commonality_bonus}</div>
+            {m.components.contact_fit != null && (
+              <div className="mt-1 text-muted-foreground" title="How suitable this co-founder is as your first contact (part of the role score)">
+                Contact fit {Math.round((m.components.contact_fit ?? 0) * 100)}%
+              </div>
+            )}
           </div>
           <p className="text-[11.5px] text-muted-foreground sm:col-span-5">
             Score = {weights.skill}·Skills + {weights.industry}·Industry + {weights.role}·Role + {weights.experience}·Experience + shared-background bonus (max +10). Semantic similarity via {m.semantic_method.startsWith("embeddings") ? "local embeddings (nomic-embed-text)" : "TF-IDF"}.

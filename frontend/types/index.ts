@@ -111,6 +111,7 @@ export interface MatchComponents {
   role: number;
   experience: number;
   commonality_bonus: number;
+  contact_fit?: number;
 }
 
 export interface Match {
