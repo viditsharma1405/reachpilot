@@ -67,16 +67,22 @@ def candidates(full_name: str, domain: str) -> list[dict]:
 
 
 def lookup_mx(domain: str) -> tuple[str, list[str]]:
-    try:
-        answers = dns.resolver.resolve(domain, "MX", lifetime=4.0)
-        hosts = sorted((r.preference, str(r.exchange).rstrip(".").lower()) for r in answers)
-        return "valid", [h for _, h in hosts]
-    except dns.resolver.NXDOMAIN:
-        return "no_domain", []
-    except dns.resolver.NoAnswer:
-        return "no_mx", []
-    except (dns.exception.Timeout, dns.resolver.NoNameservers, dns.exception.DNSException):
-        return "lookup_failed", []
+    """Live MX lookup. Tries the system resolver, then public resolvers (large answers can time out)."""
+    public = dns.resolver.Resolver(configure=False)
+    public.nameservers = ["1.1.1.1", "8.8.8.8"]
+    for resolver in (dns.resolver.get_default_resolver(), public):
+        try:
+            answers = resolver.resolve(domain, "MX", lifetime=8.0)
+            hosts = sorted((r.preference, str(r.exchange).rstrip(".").lower()) for r in answers)
+            # Ignore Google's domain-verification pseudo-MX records
+            return "valid", [h for _, h in hosts if "mx-verification" not in h]
+        except dns.resolver.NXDOMAIN:
+            return "no_domain", []
+        except dns.resolver.NoAnswer:
+            return "no_mx", []
+        except (dns.exception.Timeout, dns.resolver.NoNameservers, dns.exception.DNSException):
+            continue
+    return "lookup_failed", []
 
 
 def provider_for(mx_hosts: list[str]) -> str | None:
