@@ -76,6 +76,7 @@ export function EmailStatusBadge({ status }: { status: string }) {
     verified: { l: "Email verified", t: "green" },
     public_listed: { l: "Public email", t: "indigo" },
     pattern_unverified: { l: "Pattern guess", t: "amber" },
+    pattern_evidence: { l: "Email format known", t: "amber" },
     not_found: { l: "No public email", t: "neutral" },
   };
   const m = map[status] ?? map.not_found;

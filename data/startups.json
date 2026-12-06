@@ -54,8 +54,10 @@
         "verification_status": "partially_verified",
         "linkedin_url": null,
         "public_email": null,
-        "email_status": "not_found",
+        "email_status": "pattern_evidence",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -79,8 +81,10 @@
         "verification_status": "verified",
         "linkedin_url": null,
         "public_email": null,
-        "email_status": "not_found",
+        "email_status": "pattern_evidence",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -106,13 +110,25 @@
         "verification_status": "partially_verified",
         "linkedin_url": null,
         "public_email": null,
-        "email_status": "not_found",
+        "email_status": "pattern_evidence",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       }
     ],
     "verification_status": "verified",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": {
+      "pattern": "{f}{last}",
+      "share": 0.75,
+      "agreement": "single source",
+      "detail": "One provider reports first-initial + last name at 75%.",
+      "sources": [
+        "https://wellfound.com/company/appsmith/people",
+        "https://contactout.com/company/Appsmith-23658"
+      ]
+    }
   },
   {
     "slug": "browserstack",
@@ -167,8 +183,10 @@
         "verification_status": "verified",
         "linkedin_url": null,
         "public_email": null,
-        "email_status": "not_found",
+        "email_status": "pattern_evidence",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -193,13 +211,27 @@
         "verification_status": "verified",
         "linkedin_url": null,
         "public_email": null,
-        "email_status": "not_found",
+        "email_status": "pattern_evidence",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       }
     ],
     "verification_status": "verified",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": {
+      "pattern": "{first}",
+      "share": 0.49,
+      "agreement": "conflicting",
+      "detail": "Providers disagree: first@ at 98% / 78% / 49%, but one reports first-initial + last at 64%.",
+      "sources": [
+        "https://mailmo.io/email-patterns/email-address-format-of-browserstack",
+        "https://contactout.com/company/browserstack-131316",
+        "https://prospeo.io/c/browserstack-email-format",
+        "https://leadiq.com/c/browserstack/5a1d98a72300005a00874df1"
+      ]
+    }
   },
   {
     "slug": "chargebee",
@@ -254,6 +286,8 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -277,6 +311,8 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -301,6 +337,8 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -323,11 +361,14 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       }
     ],
     "verification_status": "verified",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": null
   },
   {
     "slug": "clevertap",
@@ -383,6 +424,8 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -409,6 +452,8 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -434,11 +479,14 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       }
     ],
     "verification_status": "verified",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": null
   },
   {
     "slug": "composio",
@@ -489,11 +537,15 @@
           "https://analyticsindiamag.com/it-services/iit-bombay-duo-builds-platform-to-create-devin-like-ai-agents-effortlessly/",
           "https://www.newsbytesapp.com/news/business/iit-bombay-grads-ai-startup-composio-raises-25-million/tldr"
         ],
+        "activities": [
+          "Physics Olympiad"
+        ],
         "verification_status": "verified",
         "linkedin_url": null,
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
         "last_verified": "2026-12-05"
       },
       {
@@ -512,15 +564,20 @@
         "source_urls": [
           "https://analyticsindiamag.com/it-services/iit-bombay-duo-builds-platform-to-create-devin-like-ai-agents-effortlessly/"
         ],
+        "activities": [
+          "Physics Olympiad"
+        ],
         "verification_status": "verified",
         "linkedin_url": null,
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
         "last_verified": "2026-12-05"
       }
     ],
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": null
   },
   {
     "slug": "cred",
@@ -579,11 +636,14 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       }
     ],
     "verification_status": "verified",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": null
   },
   {
     "slug": "darwinbox",
@@ -636,6 +696,8 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -656,6 +718,8 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -680,11 +744,14 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       }
     ],
     "verification_status": "verified",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": null
   },
   {
     "slug": "eka-care",
@@ -740,6 +807,8 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -763,11 +832,14 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       }
     ],
     "verification_status": "verified",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": null
   },
   {
     "slug": "gnani-ai",
@@ -822,6 +894,8 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -842,11 +916,14 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       }
     ],
     "verification_status": "verified",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": null
   },
   {
     "slug": "hasura",
@@ -903,8 +980,10 @@
         "verification_status": "verified",
         "linkedin_url": null,
         "public_email": null,
-        "email_status": "not_found",
+        "email_status": "pattern_evidence",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -923,13 +1002,24 @@
         "verification_status": "partially_verified",
         "linkedin_url": null,
         "public_email": null,
-        "email_status": "not_found",
+        "email_status": "pattern_evidence",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       }
     ],
     "verification_status": "verified",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": {
+      "pattern": "{first}.{last}",
+      "share": 1.0,
+      "agreement": "single source",
+      "detail": "One provider (via its PromptQL listing on hasura.io) reports first.last.",
+      "sources": [
+        "https://prospeo.io/c/promptql-email-format"
+      ]
+    }
   },
   {
     "slug": "juspay",
@@ -978,13 +1068,16 @@
         ],
         "source_urls": [
           "https://yourstory.com/2022/01/fintech-startup-juspay-building-credit-rails-vimal-kumar",
-          "https://siliconvalleyinvestclub.com/companies/juspay/team/vimal-kumar/"
+          "https://siliconvalleyinvestclub.com/companies/juspay/team/vimal-kumar/",
+          "https://startuptalky.com/juspay-success-story/"
         ],
         "verification_status": "partially_verified",
+        "hometown": "Tiruchirappalli (Trichy), Tamil Nadu",
         "linkedin_url": null,
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -1005,11 +1098,14 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       }
     ],
     "verification_status": "verified",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": null
   },
   {
     "slug": "keploy",
@@ -1064,8 +1160,10 @@
         "verification_status": "verified",
         "linkedin_url": null,
         "public_email": null,
-        "email_status": "not_found",
+        "email_status": "pattern_evidence",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -1090,12 +1188,23 @@
         "verification_status": "partially_verified",
         "linkedin_url": null,
         "public_email": null,
-        "email_status": "not_found",
+        "email_status": "pattern_evidence",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       }
     ],
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": {
+      "pattern": "{first}.{last}",
+      "share": null,
+      "agreement": "single source",
+      "detail": "One provider names first.last as the most common format.",
+      "sources": [
+        "https://prospeo.io/c/keploy-email-format"
+      ]
+    }
   },
   {
     "slug": "neysa",
@@ -1151,6 +1260,8 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -1174,11 +1285,14 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       }
     ],
     "verification_status": "verified",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": null
   },
   {
     "slug": "niramai",
@@ -1234,6 +1348,8 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -1261,11 +1377,14 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       }
     ],
     "verification_status": "verified",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": null
   },
   {
     "slug": "physicswallah",
@@ -1319,6 +1438,8 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -1343,11 +1464,14 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       }
     ],
     "verification_status": "verified",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": null
   },
   {
     "slug": "pixxel",
@@ -1398,11 +1522,16 @@
           "https://en.wikipedia.org/wiki/Pixxel",
           "https://india.entrepreneur.com/en-in/entrepreneurs/the-satellite-heroes/469719"
         ],
+        "activities": [
+          "Student satellite team (Team Anant)",
+          "Hyperloop India"
+        ],
         "verification_status": "verified",
         "linkedin_url": null,
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
         "last_verified": "2026-12-05"
       },
       {
@@ -1424,16 +1553,22 @@
           "https://en.wikipedia.org/wiki/Pixxel",
           "https://india.entrepreneur.com/en-in/entrepreneurs/the-satellite-heroes/469719"
         ],
+        "activities": [
+          "Student satellite team (Team Anant)",
+          "Hyperloop India"
+        ],
         "verification_status": "verified",
         "linkedin_url": null,
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
         "last_verified": "2026-12-05"
       }
     ],
     "verification_status": "verified",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": null
   },
   {
     "slug": "plum",
@@ -1493,6 +1628,8 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -1521,11 +1658,14 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       }
     ],
     "verification_status": "verified",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": null
   },
   {
     "slug": "postman",
@@ -1577,11 +1717,13 @@
           "https://yourstory.com/2020/07/postman-ceo-abhinav-asthana-untold-story",
           "https://yourstory.com/2017/07/techie-tuesdays-abhinav-asthana-postman"
         ],
+        "hometown": "Basti, Uttar Pradesh",
         "verification_status": "verified",
         "linkedin_url": null,
         "public_email": null,
-        "email_status": "not_found",
+        "email_status": "pattern_evidence",
         "email_source_url": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -1605,8 +1747,10 @@
         "verification_status": "verified",
         "linkedin_url": null,
         "public_email": null,
-        "email_status": "not_found",
+        "email_status": "pattern_evidence",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -1631,13 +1775,25 @@
         "verification_status": "verified",
         "linkedin_url": null,
         "public_email": null,
-        "email_status": "not_found",
+        "email_status": "pattern_evidence",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       }
     ],
     "verification_status": "verified",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": {
+      "pattern": "{first}.{last}",
+      "share": 0.85,
+      "agreement": "conflicting",
+      "detail": "One provider reports first.last at 85%; another reports f.last at 53%.",
+      "sources": [
+        "https://www.clay.com/dossier/postman-email-format",
+        "https://prospeo.io/c/postman-email-format"
+      ]
+    }
   },
   {
     "slug": "qure-ai",
@@ -1694,6 +1850,8 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -1718,11 +1876,14 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       }
     ],
     "verification_status": "verified",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": null
   },
   {
     "slug": "rapido",
@@ -1777,6 +1938,8 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -1805,6 +1968,8 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -1829,11 +1994,14 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       }
     ],
     "verification_status": "verified",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": null
   },
   {
     "slug": "razorpay",
@@ -1888,8 +2056,10 @@
         "verification_status": "verified",
         "linkedin_url": null,
         "public_email": null,
-        "email_status": "not_found",
+        "email_status": "pattern_evidence",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -1910,16 +2080,29 @@
         "source_urls": [
           "https://yourstory.com/2019/07/techie-tuesday-razorpay-shashank-kumar-payments-startups"
         ],
+        "hometown": "Patna, Bihar",
         "verification_status": "verified",
         "linkedin_url": null,
         "public_email": null,
-        "email_status": "not_found",
+        "email_status": "pattern_evidence",
         "email_source_url": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       }
     ],
     "verification_status": "verified",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": {
+      "pattern": "{first}.{last}",
+      "share": 0.71,
+      "agreement": "consensus",
+      "detail": "3 providers agree first.last (71%, 91%, 92%).",
+      "sources": [
+        "https://prospeo.io/c/razorpay-revenue",
+        "https://mailmo.io/email-patterns/email-address-format-of-razorpay",
+        "https://leadiq.com/c/razorpay/5a1d98b92300005900875bed"
+      ]
+    }
   },
   {
     "slug": "rocketlane",
@@ -1974,6 +2157,8 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -1997,6 +2182,8 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -2020,11 +2207,14 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       }
     ],
     "verification_status": "verified",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": null
   },
   {
     "slug": "sarvam-ai",
@@ -2084,6 +2274,8 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -2112,11 +2304,14 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       }
     ],
     "verification_status": "verified",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": null
   },
   {
     "slug": "scaler",
@@ -2172,6 +2367,8 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -2198,11 +2395,14 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       }
     ],
     "verification_status": "verified",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": null
   },
   {
     "slug": "signoz",
@@ -2258,8 +2458,10 @@
         "verification_status": "verified",
         "linkedin_url": null,
         "public_email": null,
-        "email_status": "not_found",
+        "email_status": "pattern_evidence",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -2283,13 +2485,24 @@
         "verification_status": "verified",
         "linkedin_url": null,
         "public_email": null,
-        "email_status": "not_found",
+        "email_status": "pattern_evidence",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       }
     ],
     "verification_status": "verified",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": {
+      "pattern": "{first}",
+      "share": 0.63,
+      "agreement": "single source",
+      "detail": "One provider: first@ 63%, first-initial@ 37%.",
+      "sources": [
+        "https://prospeo.io/c/signoz-revenue"
+      ]
+    }
   },
   {
     "slug": "simplismart",
@@ -2342,6 +2555,8 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -2363,11 +2578,14 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       }
     ],
     "verification_status": "verified",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": null
   },
   {
     "slug": "skyroot-aerospace",
@@ -2422,6 +2640,8 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -2449,11 +2669,14 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       }
     ],
     "verification_status": "verified",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": null
   },
   {
     "slug": "smallcase",
@@ -2507,6 +2730,8 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -2530,6 +2755,8 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -2553,11 +2780,14 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       }
     ],
     "verification_status": "verified",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": null
   },
   {
     "slug": "truefoundry",
@@ -2613,8 +2843,10 @@
         "verification_status": "verified",
         "linkedin_url": null,
         "public_email": null,
-        "email_status": "not_found",
+        "email_status": "pattern_evidence",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -2639,8 +2871,10 @@
         "verification_status": "verified",
         "linkedin_url": null,
         "public_email": null,
-        "email_status": "not_found",
+        "email_status": "pattern_evidence",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -2665,13 +2899,25 @@
         "verification_status": "verified",
         "linkedin_url": null,
         "public_email": null,
-        "email_status": "not_found",
+        "email_status": "pattern_evidence",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       }
     ],
     "verification_status": "verified",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": {
+      "pattern": "{first}",
+      "share": 0.86,
+      "agreement": "single source",
+      "detail": "One provider: first@ at 85.9%.",
+      "sources": [
+        "https://seedtable.com/person/Nikunj_Bajaj-EW9K858",
+        "https://prospeo.io/c/truefoundry-revenue"
+      ]
+    }
   },
   {
     "slug": "ultrahuman",
@@ -2727,6 +2973,8 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -2752,11 +3000,14 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       }
     ],
     "verification_status": "verified",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": null
   },
   {
     "slug": "whatfix",
@@ -2811,11 +3062,14 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       }
     ],
     "verification_status": "verified",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": null
   },
   {
     "slug": "zepto",
@@ -2871,6 +3125,8 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -2897,11 +3153,14 @@
         "public_email": null,
         "email_status": "not_found",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       }
     ],
     "verification_status": "verified",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": null
   },
   {
     "slug": "zerodha",
@@ -2953,8 +3212,10 @@
         "verification_status": "verified",
         "linkedin_url": null,
         "public_email": null,
-        "email_status": "not_found",
+        "email_status": "pattern_evidence",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       },
       {
@@ -2976,12 +3237,25 @@
         "verification_status": "verified",
         "linkedin_url": null,
         "public_email": null,
-        "email_status": "not_found",
+        "email_status": "pattern_evidence",
         "email_source_url": null,
+        "hometown": null,
+        "activities": [],
         "last_verified": "2026-12-05"
       }
     ],
     "verification_status": "verified",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-05",
+    "email_pattern": {
+      "pattern": "{first}.{last}",
+      "share": 0.62,
+      "agreement": "consensus",
+      "detail": "3 providers agree first.last (62%, 68%, 92%); first@ is a distant second (21%).",
+      "sources": [
+        "https://leadiq.com/c/zerodha/5a1d7c7f2400002400564787",
+        "https://mailmo.io/email-patterns/email-address-format-of-zerodha",
+        "https://prospeo.io/c/zerodha-revenue"
+      ]
+    }
   }
 ]

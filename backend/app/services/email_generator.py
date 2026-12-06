@@ -11,6 +11,7 @@
 """
 import logging
 import re
+import zlib
 from dataclasses import dataclass, field
 
 from pydantic import BaseModel, Field, ValidationError
@@ -20,6 +21,15 @@ from app.services import llm
 from app.utils.taxonomy import canonical_skills, role_family, skills_in_text
 
 log = logging.getLogger(__name__)
+
+# Claims about the sender's own past behaviour that no fact sheet can support. A real user may well
+# have followed the company; if so they can add it themselves while editing. The generator must not.
+UNVERIFIABLE_CLAIMS = [
+    "i've been following", "i have been following", "i follow what", "i follow your", "been following your",
+    "big fan", "huge fan", "long admired", "always admired", "i admire", "i've admired", "i read your",
+    "i loved your", "i've been using", "i have been using", "i use your", "i've used your", "i have used your",
+    "i was inspired by your", "your talk at", "your recent post",
+]
 
 BANNED_PHRASES = [
     "i hope this email finds you well", "i hope this finds you well", "i am writing to", "i'm writing to",
@@ -187,7 +197,13 @@ def _fact_vocab(fs: FactSheet) -> str:
     return (text + " " + " ".join(aliases)).lower()
 
 
+_TYPO = str.maketrans({"’": "'", "‘": "'", "“": '"', "”": '"', "\u2011": "-", "\u2010": "-", "\u00a0": " "})
+
+
 def validate_draft(draft: EmailDraft, fs: FactSheet) -> list[str]:
+    # Models use typographic quotes and non-breaking hyphens; normalise so "I’m" == "I'm".
+    draft = EmailDraft(subject=draft.subject.translate(_TYPO), body=draft.body.translate(_TYPO),
+                       personalization=draft.personalization)
     problems = []
     body_low = draft.body.lower()
     n = word_count(draft.body)
@@ -198,6 +214,9 @@ def validate_draft(draft: EmailDraft, fs: FactSheet) -> list[str]:
     for phrase in BANNED_PHRASES:
         if phrase in body_low or phrase in draft.subject.lower():
             problems.append(f"uses cliché '{phrase}'")
+    for phrase in UNVERIFIABLE_CLAIMS:
+        if phrase in body_low.replace("’", "'"):
+            problems.append(f"makes an unverifiable claim about the sender ('{phrase}')")
     if fs.founder["first_name"].lower() not in body_low:
         problems.append("does not address the founder by name")
 
@@ -235,7 +254,8 @@ def validate_draft(draft: EmailDraft, fs: FactSheet) -> list[str]:
 # ------------------------------------------------------------------ LLM path
 SYSTEM_PROMPT = (
     "You write short, honest cold emails from a job seeker to a startup founder in India. "
-    "You may ONLY use the numbered facts provided. Never invent achievements, metrics, "
+    "You may ONLY use the numbered facts provided. Do not claim the sender has followed, used, read or "
+    "admired the company's work. Never invent achievements, metrics, "
     "relationships, shared experiences, mutual friends, or knowledge of the company beyond the facts. "
     "If there is no genuine commonality listed, do not imply one — just explain relevance honestly. "
     "Sound like a thoughtful human: plain words, no clichés, no flattery, no exclamation marks. Output JSON only."
@@ -268,6 +288,54 @@ def _call_model(fs: FactSheet, tone: str, feedback: str) -> dict:
     )
 
 
+def _offending_terms(problems: list[str]) -> list[str] | None:
+    """Terms a sentence-level repair should remove, or None if a problem can't be fixed by deletion."""
+    terms: list[str] = []
+    for p in problems:
+        if m := re.match(r"uses cliché '(.+)'", p):
+            terms.append(m.group(1))
+        elif m := re.match(r"makes an unverifiable claim about the sender \('(.+)'\)", p):
+            terms.append(m.group(1))
+        elif p.startswith("mentions facts not in the fact sheet: "):
+            terms += [t.strip() for t in p.split(": ", 1)[1].split(",") if t.strip()]
+        else:
+            return None  # length / greeting problems: deleting sentences won't fix them
+    return terms
+
+
+def repair_by_deletion(draft: EmailDraft, fs: FactSheet, problems: list[str]) -> tuple[EmailDraft, int] | None:
+    """Delete (never rewrite) the sentences that contain unsupported claims, then re-check.
+
+    Removing a sentence cannot introduce a new fact, so this is safe. Gives up if more than two
+    sentences would go, or if the result fails any check (e.g. becomes too short)."""
+    terms = _offending_terms(problems)
+    if not terms:
+        return None
+    body = draft.body.translate(_TYPO)
+    removed = 0
+    paras = []
+    for para in body.split("\n\n"):
+        sentences = re.split(r"(?<=[.!?])\s+", para)
+        keep = []
+        for sent in sentences:
+            low = sent.lower()
+            bad = any((t.lower() in low) if " " in t or t.islower() else re.search(r"\b" + re.escape(t) + r"\b", sent)
+                      for t in terms)
+            if bad and not re.match(r"^(hi|hello|dear)\b", low):
+                removed += 1
+            else:
+                keep.append(sent)
+        if keep:
+            paras.append(" ".join(keep))
+    if removed == 0 or removed > 2:
+        return None
+    subject = draft.subject
+    if any(re.search(r"\b" + re.escape(t) + r"\b", subject, re.I) for t in terms):
+        subject = f"{fs.candidate.get('target_role') or 'Opportunities'} at {fs.founder['company']}"
+    fixed = EmailDraft(subject=subject, body="\n\n".join(paras), personalization=draft.personalization)
+    return (fixed, removed) if not validate_draft(fixed, fs) else None
+
+
 def _llm_draft(fs: FactSheet, tone: str) -> tuple[EmailDraft, list[str]]:
     feedback = ""
     last_problems: list[str] = []
@@ -290,6 +358,10 @@ def _llm_draft(fs: FactSheet, tone: str) -> tuple[EmailDraft, list[str]]:
         problems = validate_draft(draft, fs)
         if not problems:
             return draft, []
+        repaired = repair_by_deletion(draft, fs, problems)
+        if repaired:
+            fixed, n = repaired
+            return fixed, [f"Removed {n} sentence{'s' if n > 1 else ''} the fact check couldn't verify ({'; '.join(problems)[:120]})."]
         last_problems = problems
         feedback = "Your previous draft was rejected because it " + "; ".join(problems) + ". Fix these issues."
     raise llm.LLMUnavailable("Draft failed validation: " + "; ".join(last_problems))
@@ -321,6 +393,11 @@ def _join(items: list[str]) -> str:
     return ", ".join(items[:-1]) + " and " + items[-1]
 
 
+def _a(word: str) -> str:
+    """Indefinite article by sound: 'an AI/ML Engineer', 'a Backend Engineer'."""
+    return "an" if re.match(r"^(AI|ML|SDE|SRE|MBA|[AEIOU]|[aeiou])", word.strip()) else "a"
+
+
 def _commonality_in_email(c: str) -> str:
     """'You both studied at IIT Madras' (UI voice) -> 'we both studied at IIT Madras' (email voice)."""
     m = re.match(r"You both studied at (.+)", c)
@@ -329,6 +406,15 @@ def _commonality_in_email(c: str) -> str:
     m = re.match(r"You both have worked at (.+)", c)
     if m:
         return f"we've both worked at {m.group(1)}"
+    m = re.match(r"You're both (\w+) alumni \((.+) and (.+)\)", c)
+    if m:
+        return f"we're both part of the {m.group(1)} network ({m.group(2)} for me, {m.group(3)} for you)"
+    m = re.match(r"You're both from (.+)", c)
+    if m:
+        return f"we're both from {m.group(1)}"
+    m = re.match(r"You both have (.+) in your background", c)
+    if m:
+        return f"we both have {m.group(1)} in our background"
     m = re.match(r"You've worked at (.+?), the company", c)
     if m:
         return f"I've already worked at {m.group(1)}, so I know the product from the inside"
@@ -353,17 +439,31 @@ def template_draft(fs: FactSheet, tone: str) -> EmailDraft:
     interest_hit = next((i for i in c["interests"] + c["industries"] if i.lower() in company_text), None)
     tags = sorted(f["tags"], key=lambda t: not (interest_hit and interest_hit.lower() in t.lower()))
     focus = _join(tags[:2]) if tags else f["industry"]
+    v = zlib.crc32(f"{f['name']}|{tone}".encode()) % 3  # stable per founder, varies across founders
+    interest_txt = interest_hit.lower() if interest_hit and interest_hit[:2] != interest_hit[:2].upper() else interest_hit
     if interest_hit:
-        why = f"{f['company']}'s work on {focus} caught my attention — I'm keen to work on {interest_hit.lower() if interest_hit[:2] != interest_hit[:2].upper() else interest_hit}."
+        why = [
+            f"{f['company']}'s work on {focus} caught my attention — I'm keen to work on {interest_txt}.",
+            f"The area I most want to work in is {interest_txt}, which is why {f['company']}'s focus on {focus} stood out.",
+            f"I'm looking for a team working on {interest_txt}, and {f['company']}'s work on {focus} is a close fit.",
+        ][v]
         notes.append(f"Tied {f['company']}'s focus to your stated interest in {interest_hit}.")
     else:
-        why = f"{f['company']}'s work on {focus} caught my attention, and it's the kind of product I'd like to help build."
+        why = [
+            f"{f['company']}'s work on {focus} caught my attention, and it's the kind of product I'd like to help build.",
+            f"The problem {f['company']} is solving in {focus} is one I'd like to work on.",
+            f"{f['company']}'s focus on {focus} is close to the kind of engineering I want to do next.",
+        ][v]
 
     proof = ""
     proj = c["project"]
     if proj:
         desc = _first_sentence(proj.get("description", ""), 18)
-        proof = f"A recent project: {proj['name']} — {_lower_first(desc)}." if desc else f"A recent project of mine is {proj['name']}."
+        proof = ([f"A recent project: {proj['name']} — {_lower_first(desc)}.",
+                  (f"Most relevant is {proj['name']}, where I {_lower_first(desc)}." if re.match(r"^[A-Z][a-z]+ed\b", desc)
+                   else f"Most relevant is {proj['name']} — {_lower_first(desc)}."),
+                  f"One example is {proj['name']}: {_lower_first(desc)}."][v]
+                 if desc else f"A recent project of mine is {proj['name']}.")
         notes.append(f"Highlighted your project '{proj['name']}' as proof of relevant work.")
     elif c["experience"] and c["experience"].get("company"):
         e = c["experience"]
@@ -376,8 +476,14 @@ def template_draft(fs: FactSheet, tone: str) -> EmailDraft:
         notes.append(f"Mentioned overlapping skills: {_join(stack)}.")
 
     role = c["target_role"]
-    ask = (f"I'd love to explore {role} opportunities at {f['company']}. Would you be open to a 15-minute chat, "
-           f"or could you point me to the right person on your team?")
+    ask = [
+        f"I'd love to explore {role} opportunities at {f['company']}. Would you be open to a 15-minute chat, "
+        f"or could you point me to the right person on your team?",
+        f"Is there room for {_a(role)} {role} on your team? If you're open to it, I'd value a short call — or a pointer "
+        f"to whoever is hiring.",
+        f"I'm hoping to join {f['company']} as {_a(role)} {role}. Could we find 15 minutes to talk, or is there someone "
+        f"else I should reach out to?",
+    ][v]
     links = "\n".join(x for x in (c["linkedin"], c["github"]) if x)
     sign = {"warm": "Thanks", "direct": "Best", "formal": "Kind regards"}.get(tone, "Thanks")
     body = f"{greeting} {f['first_name']},\n\n{intro} {why}\n\n{proof.strip()}\n\n{ask}\n\n{sign},\n{c['first_name']}"
@@ -414,7 +520,8 @@ def generate(profile: CandidateProfile, founder: Founder, match: MatchResult | N
     fs = build_fact_sheet(profile, founder, match, objective)
     warnings: list[str] = []
     try:
-        draft, _ = _llm_draft(fs, tone)
+        draft, repair_notes = _llm_draft(fs, tone)
+        warnings += repair_notes
         method = f"llm:{llm.last_label() or 'unknown'}"
         # The model's self-reported notes are unreliable; derive them from the facts we supplied.
         draft.personalization = template_draft(fs, tone).personalization

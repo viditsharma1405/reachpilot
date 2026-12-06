@@ -75,5 +75,7 @@ def _query(db: Session, user: User, industry: str | None = None, location: str |
     computed_at = db.query(func.max(MatchResult.computed_at)).filter(MatchResult.user_id == user.id).scalar()
     updated_at = db.query(CandidateProfile.updated_at).filter_by(user_id=user.id).scalar()
     stale = bool(computed_at and updated_at and updated_at > computed_at)
-    return RecommendationsOut(total=total, semantic_method=method, weights=matching.WEIGHTS,
+    prof = db.query(CandidateProfile).filter_by(user_id=user.id).one_or_none()
+    weights = matching.weights_for(prof) if prof else matching.WEIGHTS
+    return RecommendationsOut(total=total, semantic_method=method, weights=weights,
                               results=_serialise(db, user.id, rows[:limit]), stale=stale, computed_at=computed_at)

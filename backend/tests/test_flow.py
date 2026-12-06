@@ -131,7 +131,7 @@ def test_founder_profile_and_email_discovery(client, auth, monkeypatch):
     from app.services import email_discovery
     monkeypatch.setattr(email_discovery, "lookup_mx", lambda d: ("valid", ["aspmx.l.google.com"]))
     d = client.get(f"/api/founders/{fid}/email-discovery", headers=auth).json()
-    assert d["candidates"] and d["smtp_verification"] == "not_performed"
+    assert d["candidates"] and d["smtp_verification"] == "disabled"
     assert all(c["address"].endswith("@" + d["domain"]) for c in d["candidates"])
 
 

@@ -52,6 +52,11 @@ class Settings(BaseSettings):
     # Uploads
     max_upload_mb: int = 5
 
+    # SMTP mailbox verification (RCPT probe). Off by default; needs outbound port 25 (see email_verifier.py).
+    smtp_verify_enabled: bool = False
+    smtp_verify_helo: str = "verify.reachpilot.local"
+    smtp_verify_from: str = "verify@reachpilot.local"
+
     # Abuse protection (see app/core/rate_limit.py)
     rate_limit_enabled: bool = True
 

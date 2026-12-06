@@ -32,6 +32,8 @@ export interface Profile {
   linkedin_url: string;
   github_url: string;
   outreach_goal: string;
+  hometown: string;
+  activities: string[];
   education: Education[];
   experience: Experience[];
   skills: string[];
@@ -92,6 +94,8 @@ export interface Founder {
   education: string[];
   previous_companies: string[];
   expertise: string[];
+  hometown: string | null;
+  activities: string[];
   public_email: string | null;
   email_status: string;
   email_source_url: string | null;
@@ -132,6 +136,7 @@ export interface Recommendations {
 }
 
 export interface FounderDetail {
+  weights: Record<string, number>;
   founder: Founder;
   startup: Startup;
   cofounders: { id: number; full_name: string; designation: string }[];
@@ -146,7 +151,9 @@ export interface EmailDiscovery {
   email_status: string;
   mx_status: string;
   mx_records: string[];
-  candidates: { address: string; pattern: string; prior_confidence: number }[];
+  candidates: { address: string; pattern: string; prior_confidence: number; basis: string }[];
+  mail_provider: string | null;
+  pattern_evidence: { pattern: string; share: number | null; agreement: string; detail: string; sources: string[] } | null;
   smtp_verification: string;
   note: string;
 }

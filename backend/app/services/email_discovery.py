@@ -20,6 +20,7 @@ import dns.exception
 import dns.resolver
 from sqlalchemy.orm import Session
 
+from app.core.config import get_settings
 from app.models import Founder, Startup
 
 PATTERNS = [
@@ -105,17 +106,51 @@ def refresh_mx(db: Session, startup: Startup, force: bool = False) -> Startup:
     return startup
 
 
+AGREEMENT_WEIGHT = {"consensus": 1.0, "single source": 0.7, "conflicting": 0.5}
+
+
+def rank_candidates(full_name: str, domain: str, evidence: dict | None) -> list[dict]:
+    """Pattern candidates, re-ranked by the company's published email format when we have evidence."""
+    cands = candidates(full_name, domain)
+    if not evidence or not evidence.get("pattern"):
+        for c in cands:
+            c["basis"] = "generic prior"
+        return cands
+    weight = AGREEMENT_WEIGHT.get(evidence.get("agreement", ""), 0.5)
+    share = evidence.get("share") or 0.6
+    top = round(min(0.95, share * weight + 0.1), 2)
+    for c in cands:
+        if c["pattern"] == evidence["pattern"]:
+            c["prior_confidence"], c["basis"] = top, f"company format ({evidence.get('agreement')})"
+        else:
+            c["prior_confidence"] = round(c["prior_confidence"] * (1 - top), 3)
+            c["basis"] = "generic prior"
+    return sorted(cands, key=lambda c: -c["prior_confidence"])
+
+
 def discover(db: Session, founder: Founder) -> dict:
+    from app.services import email_verifier
+
     s = refresh_mx(db, founder.startup)
     provider = provider_for(s.mx_records or [])
+    evidence = s.email_pattern
     if founder.public_email:
         note = "This address is publicly listed by the founder/company (see source)."
-    elif s.mx_status == "valid":
-        note = (f"Domain accepts email{f' (hosted on {provider})' if provider else ''}. Candidates below are "
-                "pattern guesses ranked by how common each pattern is — none is verified. "
-                "In production we'd confirm with an SMTP/verification service and treat catch-all domains as 'risky'.")
-    else:
+    elif s.mx_status != "valid":
         note = "No working MX record found for this domain, so pattern guesses would likely bounce."
+    elif evidence:
+        note = (f"Public format data suggests {s.name} uses {evidence['pattern']}@{s.domain} "
+                f"({evidence.get('detail', '')}). The top guess uses that format. Founders sometimes use a "
+                "different format from employees, so this is still unverified.")
+    else:
+        note = (f"Domain accepts email{f' (hosted on {provider})' if provider else ''}. No public format data "
+                "for this company, so guesses are ranked by a generic prior. None is verified.")
+    cands = rank_candidates(founder.full_name, s.domain, evidence) if s.mx_status == "valid" else []
+    smtp_state = "disabled" if not get_settings().smtp_verify_enabled else "available"
+    if cands and smtp_state == "available":
+        r = email_verifier.verify(cands[0]["address"], s.mx_records or [])
+        smtp_state = r.status
+        note += f" SMTP check on the top guess: {r.status} ({r.detail})"
     return {
         "founder_id": founder.id,
         "domain": s.domain,
@@ -123,7 +158,9 @@ def discover(db: Session, founder: Founder) -> dict:
         "email_status": founder.email_status,
         "mx_status": s.mx_status or "unknown",
         "mx_records": s.mx_records or [],
-        "candidates": candidates(founder.full_name, s.domain) if s.mx_status == "valid" else [],
-        "smtp_verification": "not_performed",
+        "mail_provider": provider,
+        "pattern_evidence": evidence,
+        "candidates": cands,
+        "smtp_verification": smtp_state,
         "note": note,
     }

@@ -1,6 +1,6 @@
 "use client";
 
-import { Briefcase, FolderGit2, GraduationCap, Plus, Target, Trash2, UserRound } from "lucide-react";
+import { Briefcase, FolderGit2, GraduationCap, Heart, Plus, Target, Trash2, UserRound } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { TagInput } from "@/components/common";
@@ -64,6 +64,16 @@ export function ProfileEditor({ value, onChange }: { value: Profile; onChange: (
           <div><Label>Interests</Label><TagInput value={value.interests} onChange={(v) => set("interests", v)} placeholder="e.g. developer tools" /></div>
         </div>
         <div><Label>Outreach goal</Label><Input placeholder="e.g. find a summer 2027 backend internship" value={value.outreach_goal} onChange={(e) => set("outreach_goal", e.target.value)} /></div>
+      </Section>
+
+      <Section icon={<Heart />} title="A bit about you (optional)"
+        description="Founders reply to people they have something in common with. We only use these to find genuine connections.">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div><Label>Where did you grow up?</Label><Input placeholder="e.g. Patna" value={value.hometown} onChange={(e) => set("hometown", e.target.value)} /></div>
+          <div><Label>What do you spend real time on outside work or study?</Label>
+            <TagInput value={value.activities} onChange={(v) => set("activities", v)} placeholder="e.g. Physics Olympiad, robotics club"
+              suggestions={["Physics Olympiad", "Math Olympiad", "Student satellite team", "Hyperloop team", "Robotics club", "Open source", "Hackathons", "Competitive programming", "Debate", "NSS / volunteering"]} /></div>
+        </div>
       </Section>
 
       <Section icon={<Target />} title="Skills" description="Only list skills you can talk about in an interview — they appear in your emails.">

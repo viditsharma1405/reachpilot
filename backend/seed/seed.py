@@ -14,8 +14,9 @@ from app.models import Founder, Startup
 DATA = Path(__file__).resolve().parents[2] / "data" / "startups.json"
 
 STARTUP_FIELDS = ["name", "website", "domain", "description", "industry", "tags", "headquarters", "founded_year",
-                  "funding_stage", "technologies", "source_urls", "why_selected", "verification_status"]
+                  "funding_stage", "technologies", "source_urls", "why_selected", "verification_status", "email_pattern"]
 FOUNDER_FIELDS = ["designation", "linkedin_url", "background", "education", "previous_companies", "expertise",
+                  "hometown", "activities",
                   "public_email", "email_status", "email_source_url", "source_urls", "verification_status"]
 
 
@@ -42,7 +43,7 @@ def run(check_mx: bool = False) -> None:
                     f = Founder(startup_id=s.id, full_name=fr["full_name"])
                     db.add(f)
                 for k in FOUNDER_FIELDS:
-                    setattr(f, k, fr.get(k))
+                    setattr(f, k, fr.get(k) if k != "activities" else (fr.get(k) or []))
                 f.last_verified = date.fromisoformat(fr["last_verified"])
                 founders += 1
         db.commit()

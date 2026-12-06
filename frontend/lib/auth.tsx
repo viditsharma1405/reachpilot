@@ -48,6 +48,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const logout = useCallback(() => {
+    // Revoke the token on the server (all devices), then clear it locally either way.
+    api("/api/auth/logout", { method: "POST" }).catch(() => undefined);
     tokenStore.clear();
     setUser(null);
     router.push("/login");

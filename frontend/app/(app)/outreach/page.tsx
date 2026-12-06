@@ -2,6 +2,7 @@
 
 import { Inbox, Mail } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 
 import { Avatar, EmptyState, ErrorState, PageHeader, STATUS_LABEL, StatusBadge } from "@/components/common";
@@ -13,6 +14,7 @@ import type { Outreach, OutreachStatus } from "@/types";
 const TABS: (OutreachStatus | "all")[] = ["all", "draft", "approved", "sent_test", "follow_up", "replied", "rejected"];
 
 export default function OutreachPage() {
+  const router = useRouter();
   const { data, error, loading, reload } = useApi<Outreach[]>("/api/outreach");
   const [tab, setTab] = useState<OutreachStatus | "all">("all");
   const counts = useMemo(() => {
@@ -44,7 +46,30 @@ export default function OutreachPage() {
       )}
       {data && data.length > 0 && rows.length === 0 && <EmptyState icon={<Inbox />} title={`Nothing in ${STATUS_LABEL[tab as OutreachStatus]}`} description="Emails will show up here as their status changes." />}
       {rows.length > 0 && (
-        <Card className="overflow-hidden">
+        <div className="space-y-2 md:hidden">
+          {rows.map((o) => (
+            <Link key={o.id} href={`/emails/${o.id}`} className="block rounded-lg border bg-white p-3.5 shadow-card active:bg-slate-50">
+              <div className="flex items-start gap-2.5">
+                <Avatar name={o.founder_name} size="sm" />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="truncate font-medium">{o.founder_name}</span>
+                    <StatusBadge status={o.status} />
+                  </div>
+                  <div className="text-[12px] text-muted-foreground">{o.startup_name}{o.match_score != null ? ` · match ${Math.round(o.match_score)}` : ""}</div>
+                  <div className="mt-1 truncate text-[13px] text-slate-700">{o.subject}</div>
+                  <div className="mt-1 text-[11.5px] text-muted-foreground">
+                    {o.sent_at ? `Sent ${timeAgo(o.sent_at)}` : `Updated ${timeAgo(o.updated_at ?? o.created_at)}`}
+                    {o.error_detail && <span className="ml-2 text-red-600">Last send failed</span>}
+                  </div>
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+      )}
+      {rows.length > 0 && (
+        <Card className="hidden overflow-hidden md:block">
           <div className="overflow-x-auto">
             <table className="w-full text-[13px]">
               <thead className="border-b bg-slate-50 text-left text-[12px] text-muted-foreground">
@@ -59,7 +84,7 @@ export default function OutreachPage() {
               </thead>
               <tbody className="divide-y">
                 {rows.map((o) => (
-                  <tr key={o.id} className="group cursor-pointer hover:bg-slate-50/80" onClick={() => (window.location.href = `/emails/${o.id}`)}>
+                  <tr key={o.id} className="group cursor-pointer hover:bg-slate-50/80" onClick={() => router.push(`/emails/${o.id}`)}>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2.5">
                         <Avatar name={o.founder_name} size="sm" />

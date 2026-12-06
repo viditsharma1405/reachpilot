@@ -3,7 +3,7 @@
 import { ArrowUpRight, Sparkles, Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import { Button, Modal, type ButtonProps } from "@/components/ui";
@@ -16,6 +16,16 @@ export function GenerateEmailButton({ founderId, outreachId, outreachStatus, siz
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [sameCompany, setSameCompany] = useState<string | null>(null);
+  const [elapsed, setElapsed] = useState(0);
+
+  useEffect(() => {
+    if (!busy) return;
+    setElapsed(0);
+    const t = setInterval(() => setElapsed((s) => s + 1), 1000);
+    return () => clearInterval(t);
+  }, [busy]);
+  // Honest stage labels: the server builds the fact sheet, calls the model, then fact-checks.
+  const stage = elapsed < 2 ? "Building fact sheet…" : elapsed < 8 ? `Writing… ${elapsed}s` : `Fact-checking… ${elapsed}s`;
 
   if (outreachId) {
     return (
@@ -43,7 +53,7 @@ export function GenerateEmailButton({ founderId, outreachId, outreachStatus, siz
   return (
     <>
       <Button size={size} variant={variant} onClick={() => go()} loading={busy}>
-        {!busy && <Sparkles />}{busy ? "Writing…" : "Generate email"}
+        {!busy && <Sparkles />}{busy ? stage : "Generate email"}
       </Button>
       <Modal open={!!sameCompany} onClose={() => setSameCompany(null)} title="Same startup, different founder"
         footer={<>

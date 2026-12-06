@@ -27,6 +27,9 @@ class Startup(Base):
     verification_status: Mapped[str] = mapped_column(String(30), default="unverified")
     last_verified: Mapped[date | None] = mapped_column(Date, nullable=True)
 
+    # Company email FORMAT evidence from public sources: {pattern, share, agreement, detail, sources}
+    email_pattern: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
+
     # Result of the live DNS MX lookup for the company domain (email-finding pipeline)
     mx_status: Mapped[str | None] = mapped_column(String(30), nullable=True)
     mx_records: Mapped[list] = mapped_column(JSONB, default=list)
@@ -48,6 +51,9 @@ class Founder(Base):
     education: Mapped[list] = mapped_column(JSONB, default=list)
     previous_companies: Mapped[list] = mapped_column(JSONB, default=list)
     expertise: Mapped[list] = mapped_column(JSONB, default=list)
+    # Personal-background facts that create real connections (only when a cited source states them)
+    hometown: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    activities: Mapped[list] = mapped_column(JSONB, default=list, server_default="[]")
 
     # Email: only ever a publicly listed address. Never a guess.
     public_email: Mapped[str | None] = mapped_column(String(255), nullable=True)

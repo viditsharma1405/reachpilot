@@ -48,6 +48,8 @@ class ProfileBase(BaseModel):
     linkedin_url: str = Field(default="", max_length=300)
     github_url: str = Field(default="", max_length=300)
     outreach_goal: str = Field(default="", max_length=300)
+    hometown: str = Field(default="", max_length=120)
+    activities: list[str] = Field(default_factory=list)
     education: list[Education] = Field(default_factory=list, max_length=20)
     experience: list[Experience] = Field(default_factory=list, max_length=30)
     skills: list[str] = Field(default_factory=list)
@@ -58,7 +60,7 @@ class ProfileBase(BaseModel):
     preferred_locations: list[str] = Field(default_factory=list)
 
     _clean_lists = field_validator(
-        "skills", "interests", "target_roles", "preferred_industries", "preferred_locations"
+        "skills", "interests", "target_roles", "preferred_industries", "preferred_locations", "activities"
     )(_clean_str_list)
 
 

@@ -83,7 +83,11 @@ def get_founder(founder_id: int, user: User = Depends(current_user), db: Session
             semantic_method=m.semantic_method, computed_at=m.computed_at,
             outreach_id=o.id if o else None, outreach_status=o.status if o else None,
         ).model_dump()
+    from app.models import CandidateProfile
+    from app.services.matching import WEIGHTS, weights_for
+    prof = db.query(CandidateProfile).filter_by(user_id=user.id).one_or_none()
     return {
+        "weights": weights_for(prof) if prof else WEIGHTS,
         "founder": FounderOut.model_validate(f).model_dump(),
         "startup": StartupOut.model_validate(f.startup).model_dump(),
         "cofounders": cofounders,

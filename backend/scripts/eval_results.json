@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-06",
+  "results": {
+    "gemini": {
+      "model": "gemini-3.5-flash-lite",
+      "passed": 30,
+      "attempted": 30,
+      "total": 30,
+      "rate_limited": 0,
+      "repaired": 7,
+      "median_seconds": 1.5,
+      "median_words": 103.0,
+      "per_profile": {
+        "ai_engineer": "10/10",
+        "product_manager": "10/10",
+        "data_engineer": "10/10"
+      },
+      "failure_reasons": []
+    },
+    "groq": {
+      "model": "openai/gpt-oss-120b",
+      "passed": 27,
+      "attempted": 30,
+      "total": 30,
+      "rate_limited": 0,
+      "repaired": 4,
+      "median_seconds": 1.25,
+      "median_words": 102,
+      "per_profile": {
+        "ai_engineer": "10/10",
+        "product_manager": "8/10",
+        "data_engineer": "9/10"
+      },
+      "failure_reasons": [
+        "mentions facts not in the fact sheet: API-driven",
+        "model returned malformed output"
+      ]
+    }
+  }
+}

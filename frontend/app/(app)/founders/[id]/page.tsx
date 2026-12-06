@@ -62,8 +62,21 @@ function EmailDiscoveryPanel({ founderId, publicEmail, emailStatus }: { founderI
                 <Badge tone={data.mx_status === "valid" ? "green" : "amber"}>{data.mx_status === "valid" ? "Accepts email" : data.mx_status.replace("_", " ")}</Badge>
               </div>
               {data.mx_records[0] && <div className="mt-1 truncate text-right text-[11.5px] text-muted-foreground">{data.mx_records[0]}</div>}
+              {data.mail_provider && (
+                <div className="mt-1.5 flex items-center justify-between">
+                  <span className="text-muted-foreground">Mail provider</span><span>{data.mail_provider}</span>
+                </div>
+              )}
               <div className="mt-1.5 flex items-center justify-between">
-                <span className="text-muted-foreground">SMTP mailbox check</span><Badge>Not performed</Badge>
+                <span className="text-muted-foreground">Company email format</span>
+                {data.pattern_evidence
+                  ? <Badge tone={data.pattern_evidence.agreement === "consensus" ? "green" : "amber"} title={data.pattern_evidence.detail}>
+                      {data.pattern_evidence.pattern}@ · {data.pattern_evidence.agreement}</Badge>
+                  : <Badge>No public data</Badge>}
+              </div>
+              <div className="mt-1.5 flex items-center justify-between">
+                <span className="text-muted-foreground">SMTP mailbox check</span>
+                <Badge title="Needs a server with outbound port 25 open; off on this deployment">{data.smtp_verification === "disabled" ? "Off on this server" : data.smtp_verification}</Badge>
               </div>
             </div>
             {data.candidates.length > 0 && (
@@ -73,13 +86,22 @@ function EmailDiscoveryPanel({ founderId, publicEmail, emailStatus }: { founderI
                   {data.candidates.slice(0, 5).map((c) => (
                     <li key={c.address} className="flex items-center justify-between px-3 py-1.5">
                       <span className="font-mono text-[12px]">{c.address}</span>
-                      <span className="text-[11px] text-muted-foreground" title="Heuristic prior — not a measured probability">prior {Math.round(c.prior_confidence * 100)}%</span>
+                      <span className="text-[11px] text-muted-foreground" title={c.basis === "generic prior" ? "Heuristic prior, not a measured probability" : "Ranked by the company's published email format"}>
+                        {c.basis === "generic prior" ? "prior" : "format"} {Math.round(c.prior_confidence * 100)}%
+                      </span>
                     </li>
                   ))}
                 </ul>
               </div>
             )}
             <p className="text-[12px] leading-relaxed text-muted-foreground">{data.note}</p>
+            {data.pattern_evidence?.sources?.length ? (
+              <div className="text-[11.5px] text-muted-foreground">Format sources:{" "}
+                {data.pattern_evidence.sources.map((u, i) => (
+                  <a key={u} href={u} target="_blank" rel="noreferrer" className="text-primary hover:underline">[{i + 1}]</a>
+                ))}
+              </div>
+            ) : null}
           </div>
         )}
         <Alert tone="amber" className="text-[12px]">Test mode: sending never uses these addresses — test emails go only to your own inbox.</Alert>
@@ -142,10 +164,10 @@ export default function FounderPage() {
                     ))}
                   </ul>
                   <div className="mt-5 grid gap-4 border-t pt-4 sm:grid-cols-4">
-                    <ScoreBar label="Skills" value={m.components.skill} weight={0.35} />
-                    <ScoreBar label="Industry" value={m.components.industry} weight={0.25} />
-                    <ScoreBar label="Target role" value={m.components.role} weight={0.2} />
-                    <ScoreBar label="Experience" value={m.components.experience} weight={0.2} />
+                    <ScoreBar label="Skills" value={m.components.skill} weight={data.weights.skill} />
+                    <ScoreBar label="Industry" value={m.components.industry} weight={data.weights.industry} />
+                    <ScoreBar label="Target role" value={m.components.role} weight={data.weights.role} />
+                    <ScoreBar label="Experience" value={m.components.experience} weight={data.weights.experience} />
                   </div>
                   {m.components.commonality_bonus > 0 && <p className="mt-3 text-[12px] text-muted-foreground">+{m.components.commonality_bonus} bonus for shared background / preferred location.</p>}
                 </>
@@ -159,6 +181,9 @@ export default function FounderPage() {
               <Row label="Summary">{f.background || <Missing />}</Row>
               <Row label="Education">{f.education.length ? f.education.join(" · ") : <Missing />}</Row>
               <Row label="Previously at">{f.previous_companies.length ? f.previous_companies.join(" · ") : <Missing />}</Row>
+              {(f.hometown || f.activities.length > 0) && (
+                <Row label="Personal">{[f.hometown && `From ${f.hometown}`, ...f.activities].filter(Boolean).join(" · ")}</Row>
+              )}
               <Row label="Expertise">{f.expertise.length ? <div className="flex flex-wrap gap-1">{f.expertise.map((x) => <Badge key={x}>{x}</Badge>)}</div> : <Missing />}</Row>
             </CardContent>
           </Card>

@@ -80,6 +80,7 @@ class StartupOut(BaseModel):
     mx_status: str | None
     mx_records: list[str]
     mx_checked_at: datetime | None
+    email_pattern: dict | None = None
 
 
 class StartupWithFounders(StartupOut):
@@ -110,6 +111,8 @@ class FounderOut(BaseModel):
     education: list[str]
     previous_companies: list[str]
     expertise: list[str]
+    hometown: str | None = None
+    activities: list[str] = []
     public_email: str | None
     email_status: str
     email_source_url: str | None
@@ -154,7 +157,8 @@ class RecommendationsOut(BaseModel):
 class EmailCandidate(BaseModel):
     address: str
     pattern: str
-    prior_confidence: float  # how common this pattern is among startups (heuristic prior)
+    prior_confidence: float  # ranking score: company format evidence, else heuristic prior
+    basis: str = "generic prior"
 
 
 class EmailDiscoveryOut(BaseModel):
@@ -164,6 +168,8 @@ class EmailDiscoveryOut(BaseModel):
     email_status: str
     mx_status: str
     mx_records: list[str]
+    mail_provider: str | None = None
+    pattern_evidence: dict | None = None
     candidates: list[EmailCandidate]
     smtp_verification: str
     note: str

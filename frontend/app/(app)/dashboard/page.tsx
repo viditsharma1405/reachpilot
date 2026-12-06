@@ -69,7 +69,7 @@ export default function Dashboard() {
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         <Stat icon={<Building2 />} label="Startups in database" value={s.total_startups} />
         <Stat icon={<Users />} label="Founders" value={s.total_founders} hint={`${s.verified_founders} fully verified`} />
-        <Stat icon={<Compass />} label="Recommended for you" value={s.recommended_founders} hint={`score ≥ 50 · ${s.strong_matches} strong (≥ 70)`} />
+        <Stat icon={<Compass />} label="Recommended for you" value={s.recommended_founders} hint={`score ≥ 60 · ${s.strong_matches} strong (≥ 75)`} />
         <Stat icon={<Mail />} label="Emails generated" value={s.emails_generated} />
         <Stat icon={<FileEdit />} label="Drafts" value={s.drafts} />
         <Stat icon={<CheckCheck />} label="Approved" value={s.approved} hint="awaiting test send" />

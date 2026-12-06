@@ -32,7 +32,18 @@ def main() -> None:
             f.setdefault("public_email", None)          # never guessed; only if publicly listed
             f.setdefault("email_status", "not_found")
             f.setdefault("email_source_url", None)
+            f.setdefault("hometown", None)      # only when a cited source states it
+            f.setdefault("activities", [])      # olympiads, teams, communities (cited)
             f["last_verified"] = VERIFIED_ON
+
+    patterns = json.loads((HERE / "research" / "email_patterns.json").read_text())
+    for s in startups:
+        ev = patterns.get(s["slug"])
+        s["email_pattern"] = ev  # company FORMAT evidence only (never an individual's address)
+        if ev:
+            for f in s["founders"]:
+                if f.get("email_status", "not_found") == "not_found":
+                    f["email_status"] = "pattern_evidence"
 
     startups.sort(key=lambda s: s["name"].lower())
     (HERE / "startups.json").write_text(json.dumps(startups, indent=2, ensure_ascii=False) + "\n")
@@ -62,7 +73,8 @@ def main() -> None:
     for s in startups:
         by_ind[s["industry"]] = by_ind.get(s["industry"], 0) + 1
     partial = sum(1 for s in startups for f in s["founders"] if f["verification_status"] != "verified")
-    print(f"{len(startups)} startups, {n_founders} founders ({partial} partially verified)")
+    print(f"{len(startups)} startups, {n_founders} founders ({partial} partially verified); "
+          f"email-format evidence for {sum(1 for s in startups if s.get('email_pattern'))} companies")
     print("by industry:", dict(sorted(by_ind.items(), key=lambda kv: -kv[1])))
 
 

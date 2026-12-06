@@ -214,3 +214,139 @@ def test_profile_urls_typed_in_text_still_work():
     parsed = parse_resume(make_pdf(), 5_000_000, use_llm=False)
     assert parsed.linkedin_url == "https://www.linkedin.com/in/aarav-sample"
     assert parsed.github_url == "https://github.com/aarav-sample"
+
+
+# ---------------------------------------------------------------- email-finding: evidence, verifier, logout
+def test_company_format_evidence_reranks_guesses():
+    from app.services.email_discovery import rank_candidates
+    ev = {"pattern": "{first}.{last}", "share": 0.71, "agreement": "consensus"}
+    top = rank_candidates("Harshil Mathur", "razorpay.com", ev)[0]
+    assert top["address"] == "harshil.mathur@razorpay.com" and top["basis"].startswith("company format")
+    assert rank_candidates("Harshil Mathur", "razorpay.com", None)[0]["address"] == "harshil@razorpay.com"
+
+
+def test_discovery_exposes_evidence(client, auth, monkeypatch):
+    from app.services import email_discovery
+    monkeypatch.setattr(email_discovery, "lookup_mx", lambda d: ("valid", ["aspmx.l.google.com"]))
+    founders = client.get("/api/founders", headers=auth).json()
+    f = next(x for x in founders if x["startup"]["name"] == "Razorpay")
+    d = client.get(f"/api/founders/{f['id']}/email-discovery", headers=auth).json()
+    assert d["pattern_evidence"]["agreement"] == "consensus" and d["candidates"][0]["pattern"] == "{first}.{last}"
+    assert f["email_status"] == "pattern_evidence" and f["public_email"] is None  # evidence, never an address
+
+
+class _FakeSMTP:
+    """Scripted SMTP server: maps RCPT address -> code."""
+    def __init__(self, rcpt_codes, **_):
+        self.rcpt_codes = rcpt_codes
+    def connect(self, host, port): return (220, b"ok")
+    def ehlo(self, name): return (250, b"ok")
+    def mail(self, addr): return (250, b"ok")
+    def rcpt(self, addr):
+        return next(((c, b"x") for k, c in self.rcpt_codes.items() if addr.startswith(k)), (550, b"5.1.1 no such user"))
+    def quit(self): return (221, b"bye")
+
+
+@pytest.mark.parametrize("codes,expected", [
+    ({"rp-": 550, "asha@": 250}, "deliverable"),
+    ({"rp-": 550, "asha@": 550}, "undeliverable"),
+    ({"rp-": 250, "asha@": 250}, "catch_all"),
+    ({"rp-": 550, "asha@": 451}, "unknown"),
+])
+def test_smtp_verifier_outcomes(monkeypatch, codes, expected):
+    from app.services import email_verifier
+    monkeypatch.setattr(get_settings(), "smtp_verify_enabled", True)
+    r = email_verifier.verify("asha@example.com", ["mx.example.com"],
+                              smtp_factory=lambda **kw: _FakeSMTP(codes))
+    assert r.status == expected
+
+
+def test_smtp_verifier_disabled_by_default():
+    from app.services import email_verifier
+    assert email_verifier.verify("a@example.com", ["mx"]).status == "disabled"
+
+
+def test_logout_revokes_token(client, auth):
+    assert client.get("/api/auth/me", headers=auth).status_code == 200
+    assert client.post("/api/auth/logout", headers=auth).status_code == 204
+    assert client.get("/api/auth/me", headers=auth).status_code == 401
+
+
+# ---------------------------------------------------------------- matching depth + email quality
+def test_alumni_network_tie_is_weaker_than_same_campus():
+    from types import SimpleNamespace as N
+
+    from app.services.matching import find_ties
+    cand = N(education=[{"institution": "Indian Institute of Technology Madras"}], experience=[])
+    other_iit = N(education=["IIT Bombay"], previous_companies=[], startup=N(name="X"), full_name="A B")
+    same_iit = N(education=["IIT Madras"], previous_companies=[], startup=N(name="X"), full_name="A B")
+    assert find_ties(cand, other_iit) == [("You're both IIT alumni (IIT Madras and IIT Bombay)", 2.0)]
+    assert find_ties(cand, same_iit) == [("You both studied at IIT Madras", 6.0)]
+
+
+def test_non_tech_candidates_get_role_aware_weights(client, auth):
+    from app.services.matching import WEIGHTS, WEIGHTS_NON_TECH
+    client.put("/api/profile", headers=auth, json={"name": "P", "skills": ["Product Management"],
+                                                   "target_roles": ["Product Manager"]})
+    assert client.post("/api/matching/recommendations", headers=auth).json()["weights"] == WEIGHTS_NON_TECH
+    client.put("/api/profile", headers=auth, json={"name": "P", "skills": ["Python"], "target_roles": ["Backend Engineer"]})
+    assert client.post("/api/matching/recommendations", headers=auth).json()["weights"] == WEIGHTS
+
+
+def test_unverifiable_claims_are_rejected():
+    from app.services.email_generator import EmailDraft, FactSheet, validate_draft
+    fs = FactSheet(candidate={}, founder={"first_name": "Asha"}, commonalities=[], matched_skills=[], reasons=[],
+                   objective="", lines=["Candidate name: Ravi", "Recipient: Asha"])
+    d = EmailDraft(subject="Hello", body="Hi Asha, I've been following your work for years. " + "word " * 70)
+    assert any("unverifiable" in p for p in validate_draft(d, fs))
+
+
+def test_templates_vary_across_cofounders(client, auth):
+    _setup_profile(client, auth)
+    recs = client.post("/api/matching/recommendations", headers=auth).json()["results"]
+    bodies = set()
+    for m in recs[:8]:
+        e = client.post("/api/emails/generate", headers=auth,
+                        json={"founder_id": m["founder"]["id"], "confirm_same_company": True}).json()
+        bodies.add(e["body"].split("\n\n")[1].split(". ", 1)[1][:40])  # the 'why' sentence opening
+        assert " a AI" not in e["body"] and " a ML" not in e["body"]
+    assert len(bodies) >= 2
+
+
+def test_typographic_quotes_and_hyphens_are_not_flagged():
+    from app.services.email_generator import EmailDraft, FactSheet, validate_draft
+    fs = FactSheet(candidate={}, founder={"first_name": "Asha"}, commonalities=[], matched_skills=[], reasons=[],
+                   objective="", lines=["Candidate name: Ravi", "Recipient: Asha"])
+    d = EmailDraft(subject="Hello", body="Hi Asha, I’m Ravi. " + "word " * 70 + "Could we do a 15‑minute call?")
+    assert validate_draft(d, fs) == []
+
+
+def test_hometown_and_activity_ties():
+    from types import SimpleNamespace as N
+
+    from app.services.matching import find_ties
+    f = N(education=[], previous_companies=[], startup=N(name="Juspay"), full_name="Vimal Kumar",
+          hometown="Tiruchirappalli (Trichy), Tamil Nadu", activities=["Physics Olympiad"])
+    cand = N(education=[], experience=[], hometown="Trichy", activities=["Indian Physics Olympiad (INPhO) 2019"])
+    ties = [t for t, _ in find_ties(cand, f)]
+    assert "You're both from Tiruchirappalli (Trichy)" in ties
+    assert "You both have Physics Olympiad in your background" in ties
+    other = N(education=[], experience=[], hometown="Chennai", activities=["Math Olympiad"])
+    assert find_ties(other, f) == []  # different city, different olympiad: no false tie
+
+
+def test_repair_deletes_only_the_unsupported_sentence():
+    from app.services.email_generator import EmailDraft, FactSheet, repair_by_deletion, validate_draft
+    fs = FactSheet(candidate={"target_role": "Backend Engineer"}, founder={"first_name": "Asha", "company": "Acme"},
+                   commonalities=[], matched_skills=[], reasons=[], objective="",
+                   lines=["Candidate name: Ravi", "Recipient: Asha, CEO of Acme", "Candidate project: Ledger"])
+    good = "I built Ledger, a small double entry tool, and I enjoy backend work. " * 6
+    d = EmailDraft(subject="Backend role at Acme",
+                   body=f"Hi Asha,\n\nI have been following Acme for years. {good}\n\nThanks,\nRavi")
+    problems = validate_draft(d, fs)
+    assert problems and "unverifiable" in problems[0]
+    fixed, n = repair_by_deletion(d, fs, problems)
+    assert n == 1 and "following" not in fixed.body and "Ledger" in fixed.body and validate_draft(fixed, fs) == []
+    # an invented fact spread across many sentences is not "repaired": caller falls back to the template
+    spread = EmailDraft(subject="Hello there", body="Hi Asha,\n\n" + "We met at Davos. " * 5 + good)
+    assert repair_by_deletion(spread, fs, validate_draft(spread, fs)) is None

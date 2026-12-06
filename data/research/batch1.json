@@ -1,138 +1,486 @@
 [
   {
-    "slug": "sarvam-ai", "name": "Sarvam AI", "website": "https://www.sarvam.ai", "domain": "sarvam.ai",
+    "slug": "sarvam-ai",
+    "name": "Sarvam AI",
+    "website": "https://www.sarvam.ai",
+    "domain": "sarvam.ai",
     "description": "Builds full-stack generative AI for India: large language models and speech models for Indian languages, plus APIs and products for enterprises and government.",
-    "industry": "AI / ML", "tags": ["LLMs", "speech AI", "Indian languages", "generative AI"],
-    "headquarters": "Bengaluru, Karnataka", "founded_year": 2023, "funding_stage": "Series A",
-    "technologies": ["LLMs", "Speech AI", "NLP", "Machine Learning", "REST APIs"],
-    "source_urls": ["https://www.sarvam.ai/about-us", "https://techcrunch.com/2023/12/06/indias-sarvam-ai-raises-41-million-from-lightspeed-khosla-peak-xv", "https://www.businesstoday.in/technology/news/story/meet-the-minds-behind-sarvam-ai-how-pratyush-kumar-and-vivek-raghavan-are-building-indias-sovereign-ai-stack-515472-2026-02-10"],
+    "industry": "AI / ML",
+    "tags": [
+      "LLMs",
+      "speech AI",
+      "Indian languages",
+      "generative AI"
+    ],
+    "headquarters": "Bengaluru, Karnataka",
+    "founded_year": 2023,
+    "funding_stage": "Series A",
+    "technologies": [
+      "LLMs",
+      "Speech AI",
+      "NLP",
+      "Machine Learning",
+      "REST APIs"
+    ],
+    "source_urls": [
+      "https://www.sarvam.ai/about-us",
+      "https://techcrunch.com/2023/12/06/indias-sarvam-ai-raises-41-million-from-lightspeed-khosla-peak-xv",
+      "https://www.businesstoday.in/technology/news/story/meet-the-minds-behind-sarvam-ai-how-pratyush-kumar-and-vivek-raghavan-are-building-indias-sovereign-ai-stack-515472-2026-02-10"
+    ],
     "why_selected": "Frontier Indian-language LLM work; rare chance to do foundation-model research from India.",
     "founders": [
-      {"full_name": "Pratyush Kumar", "designation": "Co-founder & CEO",
-       "background": "IIT Bombay graduate with a PhD from ETH Zurich. Previously at Microsoft Research and IBM Research; co-founded AI4Bharat at IIT Madras, where he is adjunct faculty.",
-       "education": ["IIT Bombay", "ETH Zurich"], "previous_companies": ["Microsoft Research", "IBM Research", "AI4Bharat"],
-       "expertise": ["LLMs", "NLP", "Machine Learning", "Speech AI"],
-       "source_urls": ["https://www.businesstoday.in/technology/news/story/meet-the-minds-behind-sarvam-ai-how-pratyush-kumar-and-vivek-raghavan-are-building-indias-sovereign-ai-stack-515472-2026-02-10", "https://www.digit.in/news/general/who-is-pratyush-kumar-how-sarvam-ai-is-outpacing-google-gemini-and-chatgpt-in-india-under-his-leadership.html"]},
-      {"full_name": "Vivek Raghavan", "designation": "Co-founder",
-       "background": "IIT Delhi graduate with a PhD in electrical and computer engineering from Carnegie Mellon. Known for his work on Aadhaar; advised on AI for public digital infrastructure; previously at AI4Bharat.",
-       "education": ["IIT Delhi", "Carnegie Mellon University"], "previous_companies": ["UIDAI (Aadhaar)", "AI4Bharat"],
-       "expertise": ["Machine Learning", "Speech AI", "Public digital infrastructure"],
-       "source_urls": ["https://www.businesstoday.in/technology/news/story/meet-the-minds-behind-sarvam-ai-how-pratyush-kumar-and-vivek-raghavan-are-building-indias-sovereign-ai-stack-515472-2026-02-10", "https://www.crunchbase.com/person/vivek-raghavan-cd51"]}
+      {
+        "full_name": "Pratyush Kumar",
+        "designation": "Co-founder & CEO",
+        "background": "IIT Bombay graduate with a PhD from ETH Zurich. Previously at Microsoft Research and IBM Research; co-founded AI4Bharat at IIT Madras, where he is adjunct faculty.",
+        "education": [
+          "IIT Bombay",
+          "ETH Zurich"
+        ],
+        "previous_companies": [
+          "Microsoft Research",
+          "IBM Research",
+          "AI4Bharat"
+        ],
+        "expertise": [
+          "LLMs",
+          "NLP",
+          "Machine Learning",
+          "Speech AI"
+        ],
+        "source_urls": [
+          "https://www.businesstoday.in/technology/news/story/meet-the-minds-behind-sarvam-ai-how-pratyush-kumar-and-vivek-raghavan-are-building-indias-sovereign-ai-stack-515472-2026-02-10",
+          "https://www.digit.in/news/general/who-is-pratyush-kumar-how-sarvam-ai-is-outpacing-google-gemini-and-chatgpt-in-india-under-his-leadership.html"
+        ]
+      },
+      {
+        "full_name": "Vivek Raghavan",
+        "designation": "Co-founder",
+        "background": "IIT Delhi graduate with a PhD in electrical and computer engineering from Carnegie Mellon. Known for his work on Aadhaar; advised on AI for public digital infrastructure; previously at AI4Bharat.",
+        "education": [
+          "IIT Delhi",
+          "Carnegie Mellon University"
+        ],
+        "previous_companies": [
+          "UIDAI (Aadhaar)",
+          "AI4Bharat"
+        ],
+        "expertise": [
+          "Machine Learning",
+          "Speech AI",
+          "Public digital infrastructure"
+        ],
+        "source_urls": [
+          "https://www.businesstoday.in/technology/news/story/meet-the-minds-behind-sarvam-ai-how-pratyush-kumar-and-vivek-raghavan-are-building-indias-sovereign-ai-stack-515472-2026-02-10",
+          "https://www.crunchbase.com/person/vivek-raghavan-cd51"
+        ]
+      }
     ]
   },
   {
-    "slug": "postman", "name": "Postman", "website": "https://www.postman.com", "domain": "postman.com",
+    "slug": "postman",
+    "name": "Postman",
+    "website": "https://www.postman.com",
+    "domain": "postman.com",
     "description": "API platform used by millions of developers to design, test, document and collaborate on APIs. Started in Bengaluru; large engineering presence in India.",
-    "industry": "Developer Tools", "tags": ["APIs", "developer tools", "B2B SaaS", "collaboration"],
-    "headquarters": "Bengaluru, Karnataka / San Francisco", "founded_year": 2014, "funding_stage": "Series D",
-    "technologies": ["REST APIs", "GraphQL", "JavaScript", "Node.js", "Developer Tools", "Testing"],
-    "source_urls": ["https://yourstory.com/2020/07/postman-ceo-abhinav-asthana-untold-story", "https://yourstory.com/2019/11/abhijit-kane-startup-postman-vmware-walmart-labs-adobe", "https://www.bits-pilani.ac.in/BITSology/assets/images/events/built-by-BITSians.pdf"],
+    "industry": "Developer Tools",
+    "tags": [
+      "APIs",
+      "developer tools",
+      "B2B SaaS",
+      "collaboration"
+    ],
+    "headquarters": "Bengaluru, Karnataka / San Francisco",
+    "founded_year": 2014,
+    "funding_stage": "Series D",
+    "technologies": [
+      "REST APIs",
+      "GraphQL",
+      "JavaScript",
+      "Node.js",
+      "Developer Tools",
+      "Testing"
+    ],
+    "source_urls": [
+      "https://yourstory.com/2020/07/postman-ceo-abhinav-asthana-untold-story",
+      "https://yourstory.com/2019/11/abhijit-kane-startup-postman-vmware-walmart-labs-adobe",
+      "https://www.bits-pilani.ac.in/BITSology/assets/images/events/built-by-BITSians.pdf"
+    ],
     "why_selected": "India's best-known developer-tools company; scale problems in API tooling.",
     "founders": [
-      {"full_name": "Abhinav Asthana", "designation": "Co-founder & CEO",
-       "background": "Studied at BITS Pilani (Goa campus), graduating in 2010; interned at Yahoo and ISRO's Vikram Sarabhai Space Centre. Started Postman as a side project while working at Yahoo.",
-       "education": ["BITS Pilani"], "previous_companies": ["Yahoo"],
-       "expertise": ["REST APIs", "Developer Tools", "Product Management"],
-       "source_urls": ["https://yourstory.com/2020/07/postman-ceo-abhinav-asthana-untold-story", "https://yourstory.com/2017/07/techie-tuesdays-abhinav-asthana-postman"]},
-      {"full_name": "Ankit Sobti", "designation": "Co-founder & CTO",
-       "background": "Met Abhinav while both worked at Yahoo, and worked with Abhijit at TeliportMe before co-founding Postman.",
-       "education": [], "previous_companies": ["Yahoo", "TeliportMe"],
-       "expertise": ["Developer Tools", "REST APIs", "Distributed Systems"],
-       "source_urls": ["https://yourstory.com/2020/01/turning-point-postman-api-developers", "https://india.entrepreneur.com/en-in/technology/meet-the-postman-who-built-a-unicorn-with-api/362023"]},
-      {"full_name": "Abhijit Kane", "designation": "Co-founder",
-       "background": "BITS Pilani graduate who worked at Walmart Labs before co-founding Postman.",
-       "education": ["BITS Pilani"], "previous_companies": ["Walmart Labs", "TeliportMe"],
-       "expertise": ["Developer Tools", "Product Management"],
-       "source_urls": ["https://yourstory.com/2019/11/abhijit-kane-startup-postman-vmware-walmart-labs-adobe", "https://www.bits-pilani.ac.in/BITSology/assets/images/events/built-by-BITSians.pdf"]}
+      {
+        "full_name": "Abhinav Asthana",
+        "designation": "Co-founder & CEO",
+        "background": "Studied at BITS Pilani (Goa campus), graduating in 2010; interned at Yahoo and ISRO's Vikram Sarabhai Space Centre. Started Postman as a side project while working at Yahoo.",
+        "education": [
+          "BITS Pilani"
+        ],
+        "previous_companies": [
+          "Yahoo"
+        ],
+        "expertise": [
+          "REST APIs",
+          "Developer Tools",
+          "Product Management"
+        ],
+        "source_urls": [
+          "https://yourstory.com/2020/07/postman-ceo-abhinav-asthana-untold-story",
+          "https://yourstory.com/2017/07/techie-tuesdays-abhinav-asthana-postman"
+        ],
+        "hometown": "Basti, Uttar Pradesh"
+      },
+      {
+        "full_name": "Ankit Sobti",
+        "designation": "Co-founder & CTO",
+        "background": "Met Abhinav while both worked at Yahoo, and worked with Abhijit at TeliportMe before co-founding Postman.",
+        "education": [],
+        "previous_companies": [
+          "Yahoo",
+          "TeliportMe"
+        ],
+        "expertise": [
+          "Developer Tools",
+          "REST APIs",
+          "Distributed Systems"
+        ],
+        "source_urls": [
+          "https://yourstory.com/2020/01/turning-point-postman-api-developers",
+          "https://india.entrepreneur.com/en-in/technology/meet-the-postman-who-built-a-unicorn-with-api/362023"
+        ]
+      },
+      {
+        "full_name": "Abhijit Kane",
+        "designation": "Co-founder",
+        "background": "BITS Pilani graduate who worked at Walmart Labs before co-founding Postman.",
+        "education": [
+          "BITS Pilani"
+        ],
+        "previous_companies": [
+          "Walmart Labs",
+          "TeliportMe"
+        ],
+        "expertise": [
+          "Developer Tools",
+          "Product Management"
+        ],
+        "source_urls": [
+          "https://yourstory.com/2019/11/abhijit-kane-startup-postman-vmware-walmart-labs-adobe",
+          "https://www.bits-pilani.ac.in/BITSology/assets/images/events/built-by-BITSians.pdf"
+        ]
+      }
     ]
   },
   {
-    "slug": "razorpay", "name": "Razorpay", "website": "https://razorpay.com", "domain": "razorpay.com",
+    "slug": "razorpay",
+    "name": "Razorpay",
+    "website": "https://razorpay.com",
+    "domain": "razorpay.com",
     "description": "Full-stack payments and banking platform for Indian businesses: payment gateway, payouts, business banking and payroll. Y Combinator alumnus.",
-    "industry": "Fintech", "tags": ["payments", "UPI", "B2B", "banking"],
-    "headquarters": "Bengaluru, Karnataka", "founded_year": 2014, "funding_stage": "Series F",
-    "technologies": ["Payments", "Go", "Java", "Distributed Systems", "REST APIs", "Kubernetes"],
-    "source_urls": ["https://ycombinator.com/companies/razorpay", "https://yourstory.com/2019/07/techie-tuesday-razorpay-shashank-kumar-payments-startups", "https://www.ey.com/en_in/entrepreneur-of-the-year/winners-2021/harshil-mathur-and-shashank-kumar"],
+    "industry": "Fintech",
+    "tags": [
+      "payments",
+      "UPI",
+      "B2B",
+      "banking"
+    ],
+    "headquarters": "Bengaluru, Karnataka",
+    "founded_year": 2014,
+    "funding_stage": "Series F",
+    "technologies": [
+      "Payments",
+      "Go",
+      "Java",
+      "Distributed Systems",
+      "REST APIs",
+      "Kubernetes"
+    ],
+    "source_urls": [
+      "https://ycombinator.com/companies/razorpay",
+      "https://yourstory.com/2019/07/techie-tuesday-razorpay-shashank-kumar-payments-startups",
+      "https://www.ey.com/en_in/entrepreneur-of-the-year/winners-2021/harshil-mathur-and-shashank-kumar"
+    ],
     "why_selected": "Core payments infrastructure at Indian scale; strong engineering culture.",
     "founders": [
-      {"full_name": "Harshil Mathur", "designation": "Co-founder & CEO",
-       "background": "B.Tech in Metallurgical Engineering from IIT Roorkee (2013). Worked at Schlumberger before co-founding Razorpay with his batchmate Shashank Kumar.",
-       "education": ["IIT Roorkee"], "previous_companies": ["Schlumberger"],
-       "expertise": ["Payments", "Product Management", "Fintech"],
-       "source_urls": ["https://yourstory.com/2019/07/mavericks-harshil-mathur-startup-razorpay", "https://business-standard.com/article/companies/spin-off-or-pivot-what-lies-beneath-razorpay-s-foray-into-lending-119070700629_1.html"]},
-      {"full_name": "Shashank Kumar", "designation": "Co-founder & MD",
-       "background": "Studied computer science at IIT Roorkee and worked as a software developer at Microsoft in the US. Built Razorpay's original payment gateway as CTO.",
-       "education": ["IIT Roorkee"], "previous_companies": ["Microsoft"],
-       "expertise": ["Payments", "Distributed Systems", "Software Engineering"],
-       "source_urls": ["https://yourstory.com/2019/07/techie-tuesday-razorpay-shashank-kumar-payments-startups"]}
+      {
+        "full_name": "Harshil Mathur",
+        "designation": "Co-founder & CEO",
+        "background": "B.Tech in Metallurgical Engineering from IIT Roorkee (2013). Worked at Schlumberger before co-founding Razorpay with his batchmate Shashank Kumar.",
+        "education": [
+          "IIT Roorkee"
+        ],
+        "previous_companies": [
+          "Schlumberger"
+        ],
+        "expertise": [
+          "Payments",
+          "Product Management",
+          "Fintech"
+        ],
+        "source_urls": [
+          "https://yourstory.com/2019/07/mavericks-harshil-mathur-startup-razorpay",
+          "https://business-standard.com/article/companies/spin-off-or-pivot-what-lies-beneath-razorpay-s-foray-into-lending-119070700629_1.html"
+        ]
+      },
+      {
+        "full_name": "Shashank Kumar",
+        "designation": "Co-founder & MD",
+        "background": "Studied computer science at IIT Roorkee and worked as a software developer at Microsoft in the US. Built Razorpay's original payment gateway as CTO.",
+        "education": [
+          "IIT Roorkee"
+        ],
+        "previous_companies": [
+          "Microsoft"
+        ],
+        "expertise": [
+          "Payments",
+          "Distributed Systems",
+          "Software Engineering"
+        ],
+        "source_urls": [
+          "https://yourstory.com/2019/07/techie-tuesday-razorpay-shashank-kumar-payments-startups"
+        ],
+        "hometown": "Patna, Bihar"
+      }
     ]
   },
   {
-    "slug": "hasura", "name": "Hasura", "website": "https://hasura.io", "domain": "hasura.io",
+    "slug": "hasura",
+    "name": "Hasura",
+    "website": "https://hasura.io",
+    "domain": "hasura.io",
     "description": "Open-source engine that gives instant GraphQL and REST APIs over Postgres and other databases, and data access for AI agents (PromptQL). Engineering largely in Bengaluru.",
-    "industry": "Developer Tools", "tags": ["GraphQL", "open source", "APIs", "data access", "AI agents"],
-    "headquarters": "Bengaluru, Karnataka / San Francisco", "founded_year": 2017, "funding_stage": "Series C",
-    "technologies": ["GraphQL", "PostgreSQL", "Haskell", "Rust", "Open Source", "AI Agents"],
-    "source_urls": ["https://acr.iitm.ac.in/iitm_in_news/iit-madras-alumnus-and-techie-tanmai-gopal-on-launching-hasura-as-an-open-source-engine-reaching-100m-downloads-in-two-years", "https://yourstory.com/2021/08/techie-tanmai-gopal-on-launching-hasura-100xvc-podcast", "https://analyticsindiamag.com/ai-features/why-hasuras-entry-into-the-unicorn-is-a-major-milestone-for-indias-open-source-ecosystem"],
+    "industry": "Developer Tools",
+    "tags": [
+      "GraphQL",
+      "open source",
+      "APIs",
+      "data access",
+      "AI agents"
+    ],
+    "headquarters": "Bengaluru, Karnataka / San Francisco",
+    "founded_year": 2017,
+    "funding_stage": "Series C",
+    "technologies": [
+      "GraphQL",
+      "PostgreSQL",
+      "Haskell",
+      "Rust",
+      "Open Source",
+      "AI Agents"
+    ],
+    "source_urls": [
+      "https://acr.iitm.ac.in/iitm_in_news/iit-madras-alumnus-and-techie-tanmai-gopal-on-launching-hasura-as-an-open-source-engine-reaching-100m-downloads-in-two-years",
+      "https://yourstory.com/2021/08/techie-tanmai-gopal-on-launching-hasura-100xvc-podcast",
+      "https://analyticsindiamag.com/ai-features/why-hasuras-entry-into-the-unicorn-is-a-major-milestone-for-indias-open-source-ecosystem"
+    ],
     "why_selected": "Indian open-source unicorn; deep systems work (Haskell/Rust, query compilers).",
     "founders": [
-      {"full_name": "Tanmai Gopal", "designation": "Co-founder & CEO",
-       "background": "Dual degree (B.Tech + M.Tech) in Computer Science from IIT Madras (2012). Started the consulting/product lab 34 Cross before Hasura; served as CTO, later CEO.",
-       "education": ["IIT Madras"], "previous_companies": ["34 Cross"],
-       "expertise": ["GraphQL", "Developer Tools", "Open Source", "Distributed Systems"],
-       "source_urls": ["https://acr.iitm.ac.in/shri-tanmai-gopal-dd-cs-12-head-engineering-co-founder-hasura-core-tech-startup/", "https://graphql.org/conf/speakers/tanmaig"]},
-      {"full_name": "Rajoshi Ghosh", "designation": "Co-founder",
-       "background": "Co-founded a consulting firm and product lab with Tanmai Gopal that became Hasura. Further public background details not verified.",
-       "education": [], "previous_companies": [],
-       "expertise": ["Developer Tools", "Open Source"],
-       "source_urls": ["https://india.entrepreneur.com/en-in/technology/revolutionising-access-to-instant-and-secure-data/363824"], "verification_status": "partially_verified"}
+      {
+        "full_name": "Tanmai Gopal",
+        "designation": "Co-founder & CEO",
+        "background": "Dual degree (B.Tech + M.Tech) in Computer Science from IIT Madras (2012). Started the consulting/product lab 34 Cross before Hasura; served as CTO, later CEO.",
+        "education": [
+          "IIT Madras"
+        ],
+        "previous_companies": [
+          "34 Cross"
+        ],
+        "expertise": [
+          "GraphQL",
+          "Developer Tools",
+          "Open Source",
+          "Distributed Systems"
+        ],
+        "source_urls": [
+          "https://acr.iitm.ac.in/shri-tanmai-gopal-dd-cs-12-head-engineering-co-founder-hasura-core-tech-startup/",
+          "https://graphql.org/conf/speakers/tanmaig"
+        ]
+      },
+      {
+        "full_name": "Rajoshi Ghosh",
+        "designation": "Co-founder",
+        "background": "Co-founded a consulting firm and product lab with Tanmai Gopal that became Hasura. Further public background details not verified.",
+        "education": [],
+        "previous_companies": [],
+        "expertise": [
+          "Developer Tools",
+          "Open Source"
+        ],
+        "source_urls": [
+          "https://india.entrepreneur.com/en-in/technology/revolutionising-access-to-instant-and-secure-data/363824"
+        ],
+        "verification_status": "partially_verified"
+      }
     ]
   },
   {
-    "slug": "signoz", "name": "SigNoz", "website": "https://signoz.io", "domain": "signoz.io",
+    "slug": "signoz",
+    "name": "SigNoz",
+    "website": "https://signoz.io",
+    "domain": "signoz.io",
     "description": "Open-source, OpenTelemetry-native observability platform (logs, metrics, traces) positioned as an alternative to Datadog. Y Combinator W21.",
-    "industry": "Developer Tools", "tags": ["observability", "open source", "DevOps", "infrastructure"],
-    "headquarters": "Bengaluru, Karnataka / San Francisco", "founded_year": 2021, "funding_stage": "Seed",
-    "technologies": ["Go", "ClickHouse", "React", "TypeScript", "Observability", "Kubernetes", "Open Source"],
-    "source_urls": ["https://ycombinator.com/companies/signoz", "https://techcrunch.com/2023/09/28/open-source-datadog-rival-signoz-lands-on-the-cloud-with-6-5m-investment", "https://signoz.io/about-us/"],
+    "industry": "Developer Tools",
+    "tags": [
+      "observability",
+      "open source",
+      "DevOps",
+      "infrastructure"
+    ],
+    "headquarters": "Bengaluru, Karnataka / San Francisco",
+    "founded_year": 2021,
+    "funding_stage": "Seed",
+    "technologies": [
+      "Go",
+      "ClickHouse",
+      "React",
+      "TypeScript",
+      "Observability",
+      "Kubernetes",
+      "Open Source"
+    ],
+    "source_urls": [
+      "https://ycombinator.com/companies/signoz",
+      "https://techcrunch.com/2023/09/28/open-source-datadog-rival-signoz-lands-on-the-cloud-with-6-5m-investment",
+      "https://signoz.io/about-us/"
+    ],
     "why_selected": "Small, technical, open-source team hiring remotely in India; real infra problems.",
     "founders": [
-      {"full_name": "Pranay Prateek", "designation": "Co-founder & CEO",
-       "background": "IIT Madras alumnus; previously at Microsoft.",
-       "education": ["IIT Madras"], "previous_companies": ["Microsoft"],
-       "expertise": ["Observability", "Product Management", "Open Source"],
-       "source_urls": ["https://ycombinator.com/companies/signoz", "https://techcrunch.com/2023/09/28/open-source-datadog-rival-signoz-lands-on-the-cloud-with-6-5m-investment"]},
-      {"full_name": "Ankit Nayan", "designation": "Co-founder & CTO",
-       "background": "IIT Delhi alumnus; previously at Citi.",
-       "education": ["IIT Delhi"], "previous_companies": ["Citi"],
-       "expertise": ["Go", "Distributed Systems", "Observability"],
-       "source_urls": ["https://ycombinator.com/companies/signoz"]}
+      {
+        "full_name": "Pranay Prateek",
+        "designation": "Co-founder & CEO",
+        "background": "IIT Madras alumnus; previously at Microsoft.",
+        "education": [
+          "IIT Madras"
+        ],
+        "previous_companies": [
+          "Microsoft"
+        ],
+        "expertise": [
+          "Observability",
+          "Product Management",
+          "Open Source"
+        ],
+        "source_urls": [
+          "https://ycombinator.com/companies/signoz",
+          "https://techcrunch.com/2023/09/28/open-source-datadog-rival-signoz-lands-on-the-cloud-with-6-5m-investment"
+        ]
+      },
+      {
+        "full_name": "Ankit Nayan",
+        "designation": "Co-founder & CTO",
+        "background": "IIT Delhi alumnus; previously at Citi.",
+        "education": [
+          "IIT Delhi"
+        ],
+        "previous_companies": [
+          "Citi"
+        ],
+        "expertise": [
+          "Go",
+          "Distributed Systems",
+          "Observability"
+        ],
+        "source_urls": [
+          "https://ycombinator.com/companies/signoz"
+        ]
+      }
     ]
   },
   {
-    "slug": "appsmith", "name": "Appsmith", "website": "https://www.appsmith.com", "domain": "appsmith.com",
+    "slug": "appsmith",
+    "name": "Appsmith",
+    "website": "https://www.appsmith.com",
+    "domain": "appsmith.com",
     "description": "Open-source low-code platform for building internal tools, admin panels and dashboards on top of databases and APIs.",
-    "industry": "Developer Tools", "tags": ["low-code", "open source", "internal tools", "B2B SaaS"],
-    "headquarters": "Bengaluru, Karnataka / San Francisco", "founded_year": 2019, "funding_stage": "Series B",
-    "technologies": ["React", "TypeScript", "Java", "Spring Boot", "MongoDB", "Open Source"],
-    "source_urls": ["https://accel.com/news/supporting-engineers-app-development-our-investment-in-appsmith", "https://www.insightpartners.com/blog/behind-the-investment-appsmith-enabling-the-next-billion-internal-tools/", "https://morganperry.substack.com/p/devtools-brew-66-building-appsmith"],
+    "industry": "Developer Tools",
+    "tags": [
+      "low-code",
+      "open source",
+      "internal tools",
+      "B2B SaaS"
+    ],
+    "headquarters": "Bengaluru, Karnataka / San Francisco",
+    "founded_year": 2019,
+    "funding_stage": "Series B",
+    "technologies": [
+      "React",
+      "TypeScript",
+      "Java",
+      "Spring Boot",
+      "MongoDB",
+      "Open Source"
+    ],
+    "source_urls": [
+      "https://accel.com/news/supporting-engineers-app-development-our-investment-in-appsmith",
+      "https://www.insightpartners.com/blog/behind-the-investment-appsmith-enabling-the-next-billion-internal-tools/",
+      "https://morganperry.substack.com/p/devtools-brew-66-building-appsmith"
+    ],
     "why_selected": "Popular open-source product built from Bengaluru; full-stack engineering surface.",
     "founders": [
-      {"full_name": "Abhishek Nayak", "designation": "Co-founder & CEO",
-       "background": "Serial entrepreneur: previously founded Clink (acquired by Ezetap) and Gharpay; entrepreneur-in-residence at Accel (2018-19). Studied at BITS Pilani.",
-       "education": ["BITS Pilani"], "previous_companies": ["Clink", "Gharpay", "Ezetap", "Accel"],
-       "expertise": ["Product Management", "Developer Tools"],
-       "source_urls": ["https://www.sacra.com/research/abhishek-nayak-appsmith-open-source-internal-tools", "https://yespress.io/abhishek-nayak"], "verification_status": "partially_verified"},
-      {"full_name": "Arpit Mohan", "designation": "Co-founder & CTO",
-       "background": "Backend engineer and BITS Pilani graduate; co-founded Gharpay. The idea for Appsmith came from his experiments building UIs on top of databases quickly.",
-       "education": ["BITS Pilani"], "previous_companies": ["Gharpay"],
-       "expertise": ["Java", "Distributed Systems", "Developer Tools"],
-       "source_urls": ["https://sacra.com/q/what-was-the-thesis-behind-starting-appsmith-and-what-inspired-the-founders-to-create-the-platform/"]},
-      {"full_name": "Nikhil Nandagopal", "designation": "Co-founder & CPO",
-       "background": "Front-end engineer who built products at Exotel, Ezetap, Flipkart and Cure.fit before Appsmith.",
-       "education": [], "previous_companies": ["Exotel", "Ezetap", "Flipkart", "Cure.fit"],
-       "expertise": ["React", "UI/UX Design", "Product Management"],
-       "source_urls": ["https://www.heavybit.com/library/podcasts/jamstack-radio/ep-104-internal-tools-with-nikhil-nandagopal-of-appsmith", "https://parsers.vc/startup/appsmith.com"], "verification_status": "partially_verified"}
+      {
+        "full_name": "Abhishek Nayak",
+        "designation": "Co-founder & CEO",
+        "background": "Serial entrepreneur: previously founded Clink (acquired by Ezetap) and Gharpay; entrepreneur-in-residence at Accel (2018-19). Studied at BITS Pilani.",
+        "education": [
+          "BITS Pilani"
+        ],
+        "previous_companies": [
+          "Clink",
+          "Gharpay",
+          "Ezetap",
+          "Accel"
+        ],
+        "expertise": [
+          "Product Management",
+          "Developer Tools"
+        ],
+        "source_urls": [
+          "https://www.sacra.com/research/abhishek-nayak-appsmith-open-source-internal-tools",
+          "https://yespress.io/abhishek-nayak"
+        ],
+        "verification_status": "partially_verified"
+      },
+      {
+        "full_name": "Arpit Mohan",
+        "designation": "Co-founder & CTO",
+        "background": "Backend engineer and BITS Pilani graduate; co-founded Gharpay. The idea for Appsmith came from his experiments building UIs on top of databases quickly.",
+        "education": [
+          "BITS Pilani"
+        ],
+        "previous_companies": [
+          "Gharpay"
+        ],
+        "expertise": [
+          "Java",
+          "Distributed Systems",
+          "Developer Tools"
+        ],
+        "source_urls": [
+          "https://sacra.com/q/what-was-the-thesis-behind-starting-appsmith-and-what-inspired-the-founders-to-create-the-platform/"
+        ]
+      },
+      {
+        "full_name": "Nikhil Nandagopal",
+        "designation": "Co-founder & CPO",
+        "background": "Front-end engineer who built products at Exotel, Ezetap, Flipkart and Cure.fit before Appsmith.",
+        "education": [],
+        "previous_companies": [
+          "Exotel",
+          "Ezetap",
+          "Flipkart",
+          "Cure.fit"
+        ],
+        "expertise": [
+          "React",
+          "UI/UX Design",
+          "Product Management"
+        ],
+        "source_urls": [
+          "https://www.heavybit.com/library/podcasts/jamstack-radio/ep-104-internal-tools-with-nikhil-nandagopal-of-appsmith",
+          "https://parsers.vc/startup/appsmith.com"
+        ],
+        "verification_status": "partially_verified"
+      }
     ]
   }
 ]

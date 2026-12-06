@@ -14,6 +14,8 @@ class User(Base):
     email: Mapped[str] = mapped_column(String(255), unique=True, index=True)
     password_hash: Mapped[str] = mapped_column(String(255))
     full_name: Mapped[str] = mapped_column(String(120))
+    # Bumped on logout: every token carrying an older version stops working (server-side revocation).
+    token_version: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
     profile: Mapped["CandidateProfile | None"] = relationship(
@@ -40,6 +42,9 @@ class CandidateProfile(Base):
     linkedin_url: Mapped[str] = mapped_column(String(300), default="")
     github_url: Mapped[str] = mapped_column(String(300), default="")
     outreach_goal: Mapped[str] = mapped_column(String(300), default="")
+    # Mapped-style personal answers: where you grew up, what you do outside work/study
+    hometown: Mapped[str] = mapped_column(String(120), default="", server_default="")
+    activities: Mapped[list] = mapped_column(JSONB, default=list, server_default="[]")
 
     education: Mapped[list] = mapped_column(JSONB, default=list)
     experience: Mapped[list] = mapped_column(JSONB, default=list)

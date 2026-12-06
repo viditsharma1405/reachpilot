@@ -82,7 +82,7 @@ function MatchCard({ m, weights }: { m: Match; weights: Record<string, number> }
             <div className="font-medium">+{m.components.commonality_bonus}</div>
           </div>
           <p className="text-[11.5px] text-muted-foreground sm:col-span-5">
-            Score = 0.35·Skills + 0.25·Industry + 0.20·Role + 0.20·Experience + bonus (max +10). Semantic similarity via {m.semantic_method.startsWith("embeddings") ? "local embeddings (nomic-embed-text)" : "TF-IDF"}.
+            Score = {weights.skill}·Skills + {weights.industry}·Industry + {weights.role}·Role + {weights.experience}·Experience + shared-background bonus (max +10). Semantic similarity via {m.semantic_method.startsWith("embeddings") ? "local embeddings (nomic-embed-text)" : "TF-IDF"}.
           </p>
         </div>
       )}

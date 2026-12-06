@@ -1,133 +1,442 @@
 [
   {
-    "slug": "juspay", "name": "Juspay", "website": "https://juspay.io", "domain": "juspay.in",
+    "slug": "juspay",
+    "name": "Juspay",
+    "website": "https://juspay.io",
+    "domain": "juspay.in",
     "description": "Payments infrastructure for merchants and banks: payment orchestration, UPI stacks and the open-source payments switch Hyperswitch.",
-    "industry": "Fintech", "tags": ["payments", "UPI", "open source", "infrastructure"],
-    "headquarters": "Bengaluru, Karnataka", "founded_year": 2012, "funding_stage": "Series D",
-    "technologies": ["Payments", "Haskell", "Rust", "Distributed Systems", "Open Source"],
-    "source_urls": ["https://yourstory.com/2022/01/fintech-startup-juspay-building-credit-rails-vimal-kumar", "https://startuptalky.com/juspay-success-story/", "https://inc42.com/company/juspay/people/"],
+    "industry": "Fintech",
+    "tags": [
+      "payments",
+      "UPI",
+      "open source",
+      "infrastructure"
+    ],
+    "headquarters": "Bengaluru, Karnataka",
+    "founded_year": 2012,
+    "funding_stage": "Series D",
+    "technologies": [
+      "Payments",
+      "Haskell",
+      "Rust",
+      "Distributed Systems",
+      "Open Source"
+    ],
+    "source_urls": [
+      "https://yourstory.com/2022/01/fintech-startup-juspay-building-credit-rails-vimal-kumar",
+      "https://startuptalky.com/juspay-success-story/",
+      "https://inc42.com/company/juspay/people/"
+    ],
     "why_selected": "Functional-programming-heavy engineering (Haskell, Rust) on India's payment rails.",
     "founders": [
-      {"full_name": "Vimal Kumar", "designation": "Founder & CEO",
-       "background": "Undergraduate degree from College of Engineering, Guindy. Reported to have been a tech lead at Amazon before founding Juspay in 2012.",
-       "education": ["College of Engineering Guindy"], "previous_companies": ["Amazon"],
-       "expertise": ["Payments", "Distributed Systems", "Product Management"],
-       "source_urls": ["https://yourstory.com/2022/01/fintech-startup-juspay-building-credit-rails-vimal-kumar", "https://siliconvalleyinvestclub.com/companies/juspay/team/vimal-kumar/"], "verification_status": "partially_verified"},
-      {"full_name": "Sheetal Lalwani", "designation": "Co-founder & COO",
-       "background": "Listed as co-founder and COO of Juspay in company profiles. Further public background not verified.",
-       "education": [], "previous_companies": [], "expertise": ["Payments", "Operations"],
-       "source_urls": ["https://inc42.com/company/juspay/people/"], "verification_status": "partially_verified"}
+      {
+        "full_name": "Vimal Kumar",
+        "designation": "Founder & CEO",
+        "background": "Undergraduate degree from College of Engineering, Guindy. Reported to have been a tech lead at Amazon before founding Juspay in 2012.",
+        "education": [
+          "College of Engineering Guindy"
+        ],
+        "previous_companies": [
+          "Amazon"
+        ],
+        "expertise": [
+          "Payments",
+          "Distributed Systems",
+          "Product Management"
+        ],
+        "source_urls": [
+          "https://yourstory.com/2022/01/fintech-startup-juspay-building-credit-rails-vimal-kumar",
+          "https://siliconvalleyinvestclub.com/companies/juspay/team/vimal-kumar/",
+          "https://startuptalky.com/juspay-success-story/"
+        ],
+        "verification_status": "partially_verified",
+        "hometown": "Tiruchirappalli (Trichy), Tamil Nadu"
+      },
+      {
+        "full_name": "Sheetal Lalwani",
+        "designation": "Co-founder & COO",
+        "background": "Listed as co-founder and COO of Juspay in company profiles. Further public background not verified.",
+        "education": [],
+        "previous_companies": [],
+        "expertise": [
+          "Payments",
+          "Operations"
+        ],
+        "source_urls": [
+          "https://inc42.com/company/juspay/people/"
+        ],
+        "verification_status": "partially_verified"
+      }
     ]
   },
   {
-    "slug": "browserstack", "name": "BrowserStack", "website": "https://www.browserstack.com", "domain": "browserstack.com",
+    "slug": "browserstack",
+    "name": "BrowserStack",
+    "website": "https://www.browserstack.com",
+    "domain": "browserstack.com",
     "description": "Cloud testing platform that lets teams test websites and mobile apps on thousands of real browsers and devices. Bootstrapped for six years before raising from Accel.",
-    "industry": "Developer Tools", "tags": ["testing", "developer tools", "B2B SaaS", "cloud infrastructure"],
-    "headquarters": "Mumbai, Maharashtra / Dublin", "founded_year": 2011, "funding_stage": "Series B",
-    "technologies": ["Testing", "Developer Tools", "Distributed Systems", "Android", "iOS", "JavaScript"],
-    "source_urls": ["https://www.browserstack.com/company/fact-sheet", "https://en.wikipedia.org/wiki/BrowserStack", "https://accel.com/noteworthy/secrets-to-scaling-with-browserstacks-nakul-aggarwal"],
+    "industry": "Developer Tools",
+    "tags": [
+      "testing",
+      "developer tools",
+      "B2B SaaS",
+      "cloud infrastructure"
+    ],
+    "headquarters": "Mumbai, Maharashtra / Dublin",
+    "founded_year": 2011,
+    "funding_stage": "Series B",
+    "technologies": [
+      "Testing",
+      "Developer Tools",
+      "Distributed Systems",
+      "Android",
+      "iOS",
+      "JavaScript"
+    ],
+    "source_urls": [
+      "https://www.browserstack.com/company/fact-sheet",
+      "https://en.wikipedia.org/wiki/BrowserStack",
+      "https://accel.com/noteworthy/secrets-to-scaling-with-browserstacks-nakul-aggarwal"
+    ],
     "why_selected": "Profitable, global SaaS built from Mumbai; hard infra problems running real devices at scale.",
     "founders": [
-      {"full_name": "Ritesh Arora", "designation": "Co-founder & CEO",
-       "background": "Graduated from IIT Bombay in 2006 in computer science. Co-founded BrowserStack in 2011 after a consulting project (Downcase) surfaced the cross-browser testing problem.",
-       "education": ["IIT Bombay"], "previous_companies": ["Downcase"],
-       "expertise": ["Testing", "Developer Tools", "Product Management"],
-       "source_urls": ["https://www.browserstack.com/company/leadership/ritesh-arora", "https://en.wikipedia.org/wiki/Ritesh_Arora"]},
-      {"full_name": "Nakul Aggarwal", "designation": "Co-founder & CTO",
-       "background": "IIT Bombay computer science graduate (2006). Leads technology at BrowserStack.",
-       "education": ["IIT Bombay"], "previous_companies": ["Downcase"],
-       "expertise": ["Distributed Systems", "Testing", "Developer Tools"],
-       "source_urls": ["https://accel.com/noteworthy/secrets-to-scaling-with-browserstacks-nakul-aggarwal", "https://www.dnaindia.com/business/report-meet-ritesh-arora-nakul-aggarwal-iit-bombay-graduates-who-built-rs-33000-crore-company-profitable-browserstack-3024877"]}
+      {
+        "full_name": "Ritesh Arora",
+        "designation": "Co-founder & CEO",
+        "background": "Graduated from IIT Bombay in 2006 in computer science. Co-founded BrowserStack in 2011 after a consulting project (Downcase) surfaced the cross-browser testing problem.",
+        "education": [
+          "IIT Bombay"
+        ],
+        "previous_companies": [
+          "Downcase"
+        ],
+        "expertise": [
+          "Testing",
+          "Developer Tools",
+          "Product Management"
+        ],
+        "source_urls": [
+          "https://www.browserstack.com/company/leadership/ritesh-arora",
+          "https://en.wikipedia.org/wiki/Ritesh_Arora"
+        ]
+      },
+      {
+        "full_name": "Nakul Aggarwal",
+        "designation": "Co-founder & CTO",
+        "background": "IIT Bombay computer science graduate (2006). Leads technology at BrowserStack.",
+        "education": [
+          "IIT Bombay"
+        ],
+        "previous_companies": [
+          "Downcase"
+        ],
+        "expertise": [
+          "Distributed Systems",
+          "Testing",
+          "Developer Tools"
+        ],
+        "source_urls": [
+          "https://accel.com/noteworthy/secrets-to-scaling-with-browserstacks-nakul-aggarwal",
+          "https://www.dnaindia.com/business/report-meet-ritesh-arora-nakul-aggarwal-iit-bombay-graduates-who-built-rs-33000-crore-company-profitable-browserstack-3024877"
+        ]
+      }
     ]
   },
   {
-    "slug": "qure-ai", "name": "Qure.ai", "website": "https://www.qure.ai", "domain": "qure.ai",
+    "slug": "qure-ai",
+    "name": "Qure.ai",
+    "website": "https://www.qure.ai",
+    "domain": "qure.ai",
     "description": "Deep-learning software that reads medical images (chest X-rays, CT scans) to speed up diagnosis, used in hospitals and public-health programmes worldwide.",
-    "industry": "HealthTech", "tags": ["AI", "medical imaging", "radiology", "computer vision"],
-    "headquarters": "Mumbai, Maharashtra", "founded_year": 2016, "funding_stage": "Series D",
-    "technologies": ["Deep Learning", "Computer Vision", "Machine Learning", "Python", "PyTorch"],
-    "source_urls": ["https://indiaai.gov.in/startup/qure-ai", "https://yourstory.com/2020/04/techie-tuesday-prashant-warier-qureai-healthcare-tech-startup", "https://inc42.com/startups/qure-ai-in-healthcare"],
+    "industry": "HealthTech",
+    "tags": [
+      "AI",
+      "medical imaging",
+      "radiology",
+      "computer vision"
+    ],
+    "headquarters": "Mumbai, Maharashtra",
+    "founded_year": 2016,
+    "funding_stage": "Series D",
+    "technologies": [
+      "Deep Learning",
+      "Computer Vision",
+      "Machine Learning",
+      "Python",
+      "PyTorch"
+    ],
+    "source_urls": [
+      "https://indiaai.gov.in/startup/qure-ai",
+      "https://yourstory.com/2020/04/techie-tuesday-prashant-warier-qureai-healthcare-tech-startup",
+      "https://inc42.com/startups/qure-ai-in-healthcare"
+    ],
     "why_selected": "Applied AI with measurable real-world health impact; strong ML research team.",
     "founders": [
-      {"full_name": "Prashant Warier", "designation": "Co-founder & CEO",
-       "background": "B.Tech from IIT Delhi; MS and PhD in Operations Research from Georgia Tech. Built Qure.ai as a startup within Fractal Analytics, which incubated it.",
-       "education": ["IIT Delhi", "Georgia Institute of Technology"], "previous_companies": ["Fractal Analytics"],
-       "expertise": ["Machine Learning", "Data Science", "Computer Vision"],
-       "source_urls": ["https://www.businesstoday.in/specials/coolest-start-ups-2018/story/tech-healing-151801-2018-10-15", "https://yourstory.com/2020/04/techie-tuesday-prashant-warier-qureai-healthcare-tech-startup"]},
-      {"full_name": "Pooja Rao", "designation": "Co-founder & Head of R&D",
-       "background": "Holds a PhD from the International Max Planck Research School for Neuroscience; worked as a data scientist and researcher in the Netherlands and Germany before returning to India.",
-       "education": ["International Max Planck Research School for Neuroscience"], "previous_companies": [],
-       "expertise": ["Machine Learning", "Deep Learning", "Healthcare"],
-       "source_urls": ["https://indiaai.gov.in/people/pooja-rao", "https://inc42.com/startups/qure-ai-in-healthcare"], "verification_status": "partially_verified"}
+      {
+        "full_name": "Prashant Warier",
+        "designation": "Co-founder & CEO",
+        "background": "B.Tech from IIT Delhi; MS and PhD in Operations Research from Georgia Tech. Built Qure.ai as a startup within Fractal Analytics, which incubated it.",
+        "education": [
+          "IIT Delhi",
+          "Georgia Institute of Technology"
+        ],
+        "previous_companies": [
+          "Fractal Analytics"
+        ],
+        "expertise": [
+          "Machine Learning",
+          "Data Science",
+          "Computer Vision"
+        ],
+        "source_urls": [
+          "https://www.businesstoday.in/specials/coolest-start-ups-2018/story/tech-healing-151801-2018-10-15",
+          "https://yourstory.com/2020/04/techie-tuesday-prashant-warier-qureai-healthcare-tech-startup"
+        ]
+      },
+      {
+        "full_name": "Pooja Rao",
+        "designation": "Co-founder & Head of R&D",
+        "background": "Holds a PhD from the International Max Planck Research School for Neuroscience; worked as a data scientist and researcher in the Netherlands and Germany before returning to India.",
+        "education": [
+          "International Max Planck Research School for Neuroscience"
+        ],
+        "previous_companies": [],
+        "expertise": [
+          "Machine Learning",
+          "Deep Learning",
+          "Healthcare"
+        ],
+        "source_urls": [
+          "https://indiaai.gov.in/people/pooja-rao",
+          "https://inc42.com/startups/qure-ai-in-healthcare"
+        ],
+        "verification_status": "partially_verified"
+      }
     ]
   },
   {
-    "slug": "darwinbox", "name": "Darwinbox", "website": "https://darwinbox.com", "domain": "darwinbox.com",
+    "slug": "darwinbox",
+    "name": "Darwinbox",
+    "website": "https://darwinbox.com",
+    "domain": "darwinbox.com",
     "description": "Cloud HR platform (HRMS) covering hiring to retirement for large enterprises across Asia, with AI features across HR workflows.",
-    "industry": "SaaS", "tags": ["HR tech", "enterprise software", "B2B SaaS"],
-    "headquarters": "Hyderabad, Telangana", "founded_year": 2015, "funding_stage": "Series D",
-    "technologies": ["Machine Learning", "Product Management", "REST APIs"],
-    "source_urls": ["https://yourstory.com/2016/09/darwinbox/", "https://businesstoday.in/magazine/corporate/story/indias-coolest-start-ups-heres-how-darwinbox-became-a-leading-hrtech-platform-412651-2024-01-10", "https://darwinbox.com/author/jayant-paleti"],
+    "industry": "SaaS",
+    "tags": [
+      "HR tech",
+      "enterprise software",
+      "B2B SaaS"
+    ],
+    "headquarters": "Hyderabad, Telangana",
+    "founded_year": 2015,
+    "funding_stage": "Series D",
+    "technologies": [
+      "Machine Learning",
+      "Product Management",
+      "REST APIs"
+    ],
+    "source_urls": [
+      "https://yourstory.com/2016/09/darwinbox/",
+      "https://businesstoday.in/magazine/corporate/story/indias-coolest-start-ups-heres-how-darwinbox-became-a-leading-hrtech-platform-412651-2024-01-10",
+      "https://darwinbox.com/author/jayant-paleti"
+    ],
     "why_selected": "Hyderabad-born enterprise SaaS competing globally against legacy HR vendors.",
     "founders": [
-      {"full_name": "Jayant Paleti", "designation": "Co-founder",
-       "background": "IIT Madras graduate (company bio also lists IIM Lucknow). Came from corporate advisory and investment banking at EY; leads sales and marketing.",
-       "education": ["IIT Madras", "IIM Lucknow"], "previous_companies": ["EY"],
-       "expertise": ["Sales", "Growth Marketing", "HR tech"],
-       "source_urls": ["https://darwinbox.com/author/jayant-paleti"]},
-      {"full_name": "Chaitanya Peddi", "designation": "Co-founder",
-       "background": "Leads product at Darwinbox. One profile lists an MBA in HR from XLRI Jamshedpur (single source).",
-       "education": [], "previous_companies": [],
-       "expertise": ["Product Management", "HR tech"],
-       "source_urls": ["https://yourstory.com/2016/09/darwinbox/"], "verification_status": "partially_verified"},
-      {"full_name": "Rohit Chennamaneni", "designation": "Co-founder",
-       "background": "Reported to have worked at McKinsey and Google before Darwinbox.",
-       "education": [], "previous_companies": ["McKinsey", "Google"],
-       "expertise": ["Product Management", "Strategy"],
-       "source_urls": ["https://inc42.com/company/darwinbox/people/", "https://www.businesstoday.in/amp/magazine/features/story/all-up-in-the-cloud-84680-2017-08-04"], "verification_status": "partially_verified"}
+      {
+        "full_name": "Jayant Paleti",
+        "designation": "Co-founder",
+        "background": "IIT Madras graduate (company bio also lists IIM Lucknow). Came from corporate advisory and investment banking at EY; leads sales and marketing.",
+        "education": [
+          "IIT Madras",
+          "IIM Lucknow"
+        ],
+        "previous_companies": [
+          "EY"
+        ],
+        "expertise": [
+          "Sales",
+          "Growth Marketing",
+          "HR tech"
+        ],
+        "source_urls": [
+          "https://darwinbox.com/author/jayant-paleti"
+        ]
+      },
+      {
+        "full_name": "Chaitanya Peddi",
+        "designation": "Co-founder",
+        "background": "Leads product at Darwinbox. One profile lists an MBA in HR from XLRI Jamshedpur (single source).",
+        "education": [],
+        "previous_companies": [],
+        "expertise": [
+          "Product Management",
+          "HR tech"
+        ],
+        "source_urls": [
+          "https://yourstory.com/2016/09/darwinbox/"
+        ],
+        "verification_status": "partially_verified"
+      },
+      {
+        "full_name": "Rohit Chennamaneni",
+        "designation": "Co-founder",
+        "background": "Reported to have worked at McKinsey and Google before Darwinbox.",
+        "education": [],
+        "previous_companies": [
+          "McKinsey",
+          "Google"
+        ],
+        "expertise": [
+          "Product Management",
+          "Strategy"
+        ],
+        "source_urls": [
+          "https://inc42.com/company/darwinbox/people/",
+          "https://www.businesstoday.in/amp/magazine/features/story/all-up-in-the-cloud-84680-2017-08-04"
+        ],
+        "verification_status": "partially_verified"
+      }
     ]
   },
   {
-    "slug": "zerodha", "name": "Zerodha", "website": "https://zerodha.com", "domain": "zerodha.com",
+    "slug": "zerodha",
+    "name": "Zerodha",
+    "website": "https://zerodha.com",
+    "domain": "zerodha.com",
     "description": "India's largest retail stockbroker by active clients; pioneered zero-brokerage investing. Bootstrapped and profitable, with a small in-house tech team and many open-source projects.",
-    "industry": "Fintech", "tags": ["investing", "trading", "open source", "consumer fintech"],
-    "headquarters": "Bengaluru, Karnataka", "founded_year": 2010, "funding_stage": "Bootstrapped",
-    "technologies": ["Go", "Python", "PostgreSQL", "Open Source", "Distributed Systems"],
-    "source_urls": ["https://zerodha.com/about", "https://en.wikipedia.org/wiki/Nithin_Kamath", "https://india.entrepreneur.com/leadership/entrepreneur-indias-digital-cover-dons-the-kamath-brothers/332400"],
+    "industry": "Fintech",
+    "tags": [
+      "investing",
+      "trading",
+      "open source",
+      "consumer fintech"
+    ],
+    "headquarters": "Bengaluru, Karnataka",
+    "founded_year": 2010,
+    "funding_stage": "Bootstrapped",
+    "technologies": [
+      "Go",
+      "Python",
+      "PostgreSQL",
+      "Open Source",
+      "Distributed Systems"
+    ],
+    "source_urls": [
+      "https://zerodha.com/about",
+      "https://en.wikipedia.org/wiki/Nithin_Kamath",
+      "https://india.entrepreneur.com/leadership/entrepreneur-indias-digital-cover-dons-the-kamath-brothers/332400"
+    ],
     "why_selected": "Famously lean engineering team building high-scale systems; strong open-source culture.",
     "founders": [
-      {"full_name": "Nithin Kamath", "designation": "Founder & CEO",
-       "background": "Self-taught trader who started trading as a teenager and worked as a sub-broker before launching Zerodha in 2010.",
-       "education": [], "previous_companies": ["Reliance Securities"],
-       "expertise": ["Fintech", "Trading", "Product Management"],
-       "source_urls": ["https://zerodha.com/about", "https://en.wikipedia.org/wiki/Nithin_Kamath"]},
-      {"full_name": "Nikhil Kamath", "designation": "Co-founder",
-       "background": "Joined his brother Nithin in 2007 and co-founded Zerodha; also co-founded True Beacon.",
-       "education": [], "previous_companies": ["True Beacon"],
-       "expertise": ["Trading", "Investing"],
-       "source_urls": ["https://zerodha.com/about", "https://india.entrepreneur.com/finance/new-money-multipliers/424424"]}
+      {
+        "full_name": "Nithin Kamath",
+        "designation": "Founder & CEO",
+        "background": "Self-taught trader who started trading as a teenager and worked as a sub-broker before launching Zerodha in 2010.",
+        "education": [],
+        "previous_companies": [
+          "Reliance Securities"
+        ],
+        "expertise": [
+          "Fintech",
+          "Trading",
+          "Product Management"
+        ],
+        "source_urls": [
+          "https://zerodha.com/about",
+          "https://en.wikipedia.org/wiki/Nithin_Kamath"
+        ]
+      },
+      {
+        "full_name": "Nikhil Kamath",
+        "designation": "Co-founder",
+        "background": "Joined his brother Nithin in 2007 and co-founded Zerodha; also co-founded True Beacon.",
+        "education": [],
+        "previous_companies": [
+          "True Beacon"
+        ],
+        "expertise": [
+          "Trading",
+          "Investing"
+        ],
+        "source_urls": [
+          "https://zerodha.com/about",
+          "https://india.entrepreneur.com/finance/new-money-multipliers/424424"
+        ]
+      }
     ]
   },
   {
-    "slug": "composio", "name": "Composio", "website": "https://composio.dev", "domain": "composio.dev",
+    "slug": "composio",
+    "name": "Composio",
+    "website": "https://composio.dev",
+    "domain": "composio.dev",
     "description": "Integration and learning infrastructure for AI agents: lets agents connect to hundreds of tools/apps with managed auth, and improve from experience.",
-    "industry": "AI / ML", "tags": ["AI agents", "developer tools", "LLMs", "integrations"],
-    "headquarters": "Bengaluru, Karnataka / San Francisco", "founded_year": 2023, "funding_stage": "Series A",
-    "technologies": ["AI Agents", "LLMs", "Python", "TypeScript", "Developer Tools", "REST APIs"],
-    "source_urls": ["https://lsvp.com/stories/investing-in-composio-building-the-backbone-of-ai-agent-intelligence/", "https://yourstory.com/ai-story/composio-funding-round-raises-29m-led-by-lightspeed-venture-partners", "https://analyticsindiamag.com/it-services/iit-bombay-duo-builds-platform-to-create-devin-like-ai-agents-effortlessly/"],
+    "industry": "AI / ML",
+    "tags": [
+      "AI agents",
+      "developer tools",
+      "LLMs",
+      "integrations"
+    ],
+    "headquarters": "Bengaluru, Karnataka / San Francisco",
+    "founded_year": 2023,
+    "funding_stage": "Series A",
+    "technologies": [
+      "AI Agents",
+      "LLMs",
+      "Python",
+      "TypeScript",
+      "Developer Tools",
+      "REST APIs"
+    ],
+    "source_urls": [
+      "https://lsvp.com/stories/investing-in-composio-building-the-backbone-of-ai-agent-intelligence/",
+      "https://yourstory.com/ai-story/composio-funding-round-raises-29m-led-by-lightspeed-venture-partners",
+      "https://analyticsindiamag.com/it-services/iit-bombay-duo-builds-platform-to-create-devin-like-ai-agents-effortlessly/"
+    ],
     "why_selected": "Early-stage, fast-moving AI-agent infrastructure; ideal for agent/LLM engineers.",
     "verification_status": "partially_verified",
     "founders": [
-      {"full_name": "Soham Ganatra", "designation": "Co-founder & CEO",
-       "background": "B.Tech in Computer Science from IIT Bombay (2017). Met co-founder Karan Vaidya at a Physics Olympiad camp; they were roommates at IIT Bombay.",
-       "education": ["IIT Bombay"], "previous_companies": [],
-       "expertise": ["AI Agents", "LLMs", "Developer Tools"],
-       "source_urls": ["https://analyticsindiamag.com/it-services/iit-bombay-duo-builds-platform-to-create-devin-like-ai-agents-effortlessly/", "https://www.newsbytesapp.com/news/business/iit-bombay-grads-ai-startup-composio-raises-25-million/tldr"]},
-      {"full_name": "Karan Vaidya", "designation": "Co-founder",
-       "background": "B.Tech in Computer Science from IIT Bombay (2017).",
-       "education": ["IIT Bombay"], "previous_companies": [],
-       "expertise": ["AI Agents", "LLMs", "Software Engineering"],
-       "source_urls": ["https://analyticsindiamag.com/it-services/iit-bombay-duo-builds-platform-to-create-devin-like-ai-agents-effortlessly/"]}
+      {
+        "full_name": "Soham Ganatra",
+        "designation": "Co-founder & CEO",
+        "background": "B.Tech in Computer Science from IIT Bombay (2017). Met co-founder Karan Vaidya at a Physics Olympiad camp; they were roommates at IIT Bombay.",
+        "education": [
+          "IIT Bombay"
+        ],
+        "previous_companies": [],
+        "expertise": [
+          "AI Agents",
+          "LLMs",
+          "Developer Tools"
+        ],
+        "source_urls": [
+          "https://analyticsindiamag.com/it-services/iit-bombay-duo-builds-platform-to-create-devin-like-ai-agents-effortlessly/",
+          "https://www.newsbytesapp.com/news/business/iit-bombay-grads-ai-startup-composio-raises-25-million/tldr"
+        ],
+        "activities": [
+          "Physics Olympiad"
+        ]
+      },
+      {
+        "full_name": "Karan Vaidya",
+        "designation": "Co-founder",
+        "background": "B.Tech in Computer Science from IIT Bombay (2017).",
+        "education": [
+          "IIT Bombay"
+        ],
+        "previous_companies": [],
+        "expertise": [
+          "AI Agents",
+          "LLMs",
+          "Software Engineering"
+        ],
+        "source_urls": [
+          "https://analyticsindiamag.com/it-services/iit-bombay-duo-builds-platform-to-create-devin-like-ai-agents-effortlessly/"
+        ],
+        "activities": [
+          "Physics Olympiad"
+        ]
+      }
     ]
   }
 ]

@@ -20,10 +20,11 @@ def current_user(
     )
     if creds is None or creds.scheme.lower() != "bearer":
         raise unauthorized
-    user_id = decode_access_token(creds.credentials)
-    if user_id is None:
+    decoded = decode_access_token(creds.credentials)
+    if decoded is None:
         raise unauthorized
+    user_id, version = decoded
     user = db.get(User, user_id)
-    if user is None:
+    if user is None or version != (user.token_version or 0):  # revoked by logout
         raise unauthorized
     return user
