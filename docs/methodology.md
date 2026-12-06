@@ -28,7 +28,7 @@
 
 - **The data has to be trustworthy.** A cold-email tool that invents facts is worse than none. So the database cites a source URL for every record, marks *partially verified* data, and stores **zero guessed emails**. The email generator can only use facts it is handed.
 - **AI where it adds value, determinism where it matters.** Ranking is a transparent formula, not an LLM opinion. The LLM handles two jobs: structuring messy resumes, and writing natural prose from facts. Both have deterministic fallbacks, so the app is fully usable with no model running.
-- **Frugal by default.** Everything runs on free tiers and local open-source models (Ollama). No API keys exist anywhere in the system.
+- **Frugal by default, and AI is optional.** Everything runs on free tiers. Writing and extraction use a provider chain: **Google Gemini (free tier) first, Groq (free tier, open-weight `gpt-oss-120b`) as fallback, local Ollama last**. Keys live only in server environment variables. The app needs **no keys to run**: with none set, deterministic parsing, templates and TF-IDF take over, which keeps the brief's "no API keys needed" true for anyone running the repo.
 - **Safe by construction.** The send endpoint never reads a founder's address. The server holds a single `TEST_RECIPIENT`, and it refuses to send if that address is on any startup's domain.
 
 **User journey.** Sign up → upload a CV (or try the bundled sample) → review the extracted profile and pick target roles, industries and cities → see ranked founders → open a profile and see *why* they match → generate an email → edit and approve → preview and send a test to yourself → record replies and follow-ups → the dashboard tracks the funnel.
@@ -164,12 +164,12 @@ Each component is on a 0–100 scale:
 ### Keeping each email true and personal
 
 1. **Fact sheet.** Before writing, the backend assembles a numbered list of the *only* facts allowed. From the candidate: name, education, latest role, the project that best matches *this* startup, skills, interests, and the target role best suited to this startup. From the founder and company: designation, description, focus, public technology and public background. Plus the overlapping skills and any verified commonality.
-2. **Constrained generation.** The local LLM (`llama3.2`, 3B) gets that fact sheet with explicit rules: use only these facts, never invent achievements or relationships, imply no connection unless one is listed, 80–130 words, one clear ask, no clichés. The output must be JSON (subject, body) and is validated with Pydantic.
+2. **Constrained generation.** The first available model in the chain (Gemini → Groq → local `llama3.2`) gets that fact sheet with explicit rules: use only these facts, never invent achievements or relationships, imply no connection unless one is listed, 80–130 words, one clear ask, no clichés. The output must be JSON (subject, body) and is validated with Pydantic.
 3. **Hallucination check.** Every capitalised term and number in the draft must appear in the fact sheet (with safe aliases such as "IIT Madras"). A list of clichés is rejected ("I hope this email finds you well", "passionate about", "synergy"…). Length and greeting are also checked. A failed draft is retried once with the specific violations as feedback. If it fails again, it is **discarded**.
 4. **Deterministic fallback.** A template composer builds the email from the same facts: the shared background if real, why this company (tied to the candidate's own stated interest), the most relevant project, overlapping skills, and the ask. A good, true draft always exists. The UI states which path produced it, lists the personalisation decisions, and shows the full fact sheet.
 5. **Honesty when there's nothing in common.** If no shared school or employer exists, the email doesn't pretend. It makes a relevance-based introduction, and the UI says so.
 
-Measured on the sample profile's top 10 founders: **8 drafts passed the fact check and were used; 2 were rejected and replaced by the template.** In testing, the validator also caught real model errors: a made-up word ("Experthip"), and in an adversarial test, an invented "we met at Davos" plus fake metrics. Both were rejected and replaced by the template. These cases are covered by automated tests.
+Measured with local `llama3.2` on the sample profile's top 10 founders: **8 drafts passed the fact check and were used; 2 were rejected and replaced by the template.** In testing, the validator also caught real model errors: a made-up word ("Experthip"), and in an adversarial test, an invented "we met at Davos" plus fake metrics. Both were rejected and replaced by the template. These cases are covered by automated tests.
 
 ---
 
@@ -178,7 +178,9 @@ Measured on the sample profile's top 10 founders: **8 drafts passed the fact che
 | Tool / model | Used for | Why |
 |---|---|---|
 | **Claude Code** (Anthropic, agentic coding tool) | Pair-programming: scaffolding, writing and refactoring code, the web research that sourced the database, writing tests, browser-testing the UI, drafting docs | Moving fast on a 2-day deadline while keeping control of decisions. I directed the architecture and product choices, reviewed the code, and verified every data record against its cited sources. |
-| **Ollama** + **Llama 3.2 (3B)** | Resume structuring; email drafting | Open-source, runs locally on a laptop, no API key. 3B is small enough for CPU. The validator compensates for its occasional mistakes. |
+| **Google Gemini API** (`gemini-3.5-flash-lite`, free tier) | Primary model for resume structuring and email drafting | Much more fluent than a 3B local model, fast, native JSON output (`responseMimeType`), and a free tier with no end date (I avoided `gemini-3.8-flash`, whose free tier ends 31 Dec 2026). |
+| **Groq** (`openai/gpt-oss-120b`, free tier) | Automatic fallback when Gemini is rate-limited, down or returns bad JSON | An open-weight model on very fast inference with an OpenAI-compatible JSON mode. A different vendor gives real redundancy. (Groq retired `llama-3.3-70b-versatile` in Aug 2026, so I didn't use it.) |
+| **Ollama** + **Llama 3.2 (3B)** | Last-resort local fallback; fully offline development | Open-source, runs on a laptop CPU, no key. |
 | **nomic-embed-text** (via Ollama) | Semantic similarity for matching | Open embedding model, ~270 MB, fast on CPU. Replaces Sentence Transformers without pulling in ~1 GB of PyTorch, which doesn't fit free hosting tiers. |
 | **scikit-learn** (TF-IDF) | Fallback semantic similarity | Zero-download fallback that works on any host. |
 | **PyMuPDF** | PDF text extraction | Fast and robust. Lets us detect scanned or encrypted PDFs and fail clearly. |
@@ -186,7 +188,11 @@ Measured on the sample profile's top 10 founders: **8 drafts passed the fact che
 | **Web search** (via Claude Code) | Finding and cross-checking sources for each startup and founder | Each claim has a cited URL. Conflicting claims were downgraded to *partially verified*. |
 | **Postgres**, **FastAPI**, **Next.js**, **Tailwind**, **Recharts**, **lucide** | The product itself | See section 6. |
 
-No paid APIs, no API keys, no telemetry.
+No paid APIs and no telemetry. API keys are optional: they live only in the server's environment, are never sent to the browser or logged (a test checks this), and are never committed.
+
+**Why the chain is safe to swap:** every provider is called through the same `generate_json(prompt, system)` interface and its output goes through the same Pydantic validation and fact check. A different model can change fluency, never the facts. A provider that errors or rate-limits is skipped for 60 seconds.
+
+**Privacy trade-off:** with cloud providers on, resume text and fact sheets leave our server. Google may use free-tier Gemini prompts to improve its products. That's acceptable for a demo with a sample resume. For real users I would use a paid tier with data-use protection, or the local-only mode (`LLM_PROVIDERS=ollama`).
 
 ---
 
@@ -207,9 +213,9 @@ No paid APIs, no API keys, no telemetry.
 └───┬──────────────────┬──────────────────────┬────────────────┬───────┘
     │ SQLAlchemy       │ HTTP (optional)      │ DNS            │ SMTP / file
 ┌───▼─────────┐  ┌─────▼───────────────┐  ┌───▼────────┐  ┌────▼──────────────┐
-│ PostgreSQL  │  │ Ollama (local)      │  │ MX lookups │  │ TEST_RECIPIENT    │
-│ (Neon/local)│  │ llama3.2 · nomic-   │  │            │  │ only (Gmail SMTP  │
-│ Alembic     │  │ embed · fallback:   │  │            │  │ or .eml outbox)   │
+│ PostgreSQL  │  │ LLM chain           │  │ MX lookups │  │ TEST_RECIPIENT    │
+│ (Neon/local)│  │ Gemini → Groq →     │  │            │  │ only (Gmail SMTP  │
+│ Alembic     │  │ Ollama · fallback:  │  │            │  │ or .eml outbox)   │
 └─────────────┘  │ template + TF-IDF   │  └────────────┘  └───────────────────┘
                  └─────────────────────┘
 ```
@@ -246,7 +252,7 @@ GET /api/dashboard/stats · GET /api/system/status · GET /api/health
 
 **Data flow:** upload PDF → PyMuPDF text → heuristic parse plus (optionally) LLM parse → grounding filter → merge into the profile (fill empty fields only, never overwrite edits) → matching computes and stores scores → generate builds the fact sheet → LLM draft and validator (or template) → `outreach` row in draft → edit, approve → send-test resolves the server-side `TEST_RECIPIENT`, refuses startup domains, delivers via SMTP or writes an `.eml`, and records the result and events → the dashboard aggregates the tables.
 
-**Quality:** 19 API-level tests cover the full flow and the brief's edge cases:
+**Quality:** 26 API-level tests (no network; providers mocked) cover the full flow and the brief's edge cases:
 
 - invalid, empty, corrupted, scanned and non-PDF uploads
 - an empty profile
@@ -271,7 +277,8 @@ The frontend type-checks, lints and builds cleanly. I also ran the whole flow in
 | Frontend | Vercel Hobby | $0 |
 | Backend | Render free web service (512 MB; sleeps when idle, ~30–50s cold start) | $0 |
 | Database | Neon free Postgres (0.5 GB; our data is <5 MB) | $0 |
-| LLM and embeddings | Local Ollama on the developer machine. The hosted demo uses the deterministic template + TF-IDF fallbacks. | $0 |
+| LLM | Gemini free tier (primary) + Groq free tier (fallback); local Ollama in development | $0 within free-tier rate limits |
+| Embeddings | Ollama `nomic-embed-text` locally; TF-IDF on the hosted demo | $0 |
 | Email | Gmail SMTP with an app password, test sends only (personal Gmail allows ~500/day) | $0 |
 | Email discovery | DNS lookups | $0 |
 
@@ -279,8 +286,8 @@ The frontend type-checks, lints and builds cleanly. I also ran the whole flow in
 
 | Scale | Infra | LLM inference | Sending | Data / emails | ≈ Monthly |
 |---|---|---|---|---|---|
-| 100 users | Render Starter $7 + Neon Launch ~$19 | 1 CPU VPS running a 3B model (~€8–15) — ~3k emails at ~20–40s each fits | Users send from their own Gmail/Outlook via OAuth: $0 | 1k founders ≈ $5–30 one-off, ~$5/mo refresh | **~$40–75** |
-| 10,000 users | 2–3 API instances + managed Postgres ~$150 | ~300k emails/mo. A small GPU (L4-class, ~$0.4–0.8/hr, ~$300–550/mo) running a 3–8B model at ~1–2s/email, or a hosted open-model API at ~$0.0002–0.001 per email (~$60–300) | OAuth sending $0; Amazon SES fallback $0.10 per 1,000 | 20k founders ≈ $100–600 one-off + refresh | **~$600–1,500** |
+| 100 users | Render Starter $7 + Neon Launch ~$19 | Free tiers likely suffice for ~3k emails/month (≈ 1.5k input + 300 output tokens each) — $0; if limits bite, paid Flash-Lite at ~$0.0012/email ≈ $4 | Users send from their own Gmail/Outlook via OAuth: $0 | 1k founders ≈ $5–30 one-off, ~$5/mo refresh | **~$40–75** |
+| 10,000 users | 2–3 API instances + managed Postgres ~$150 | ~300k emails/mo. Paid Gemini Flash-Lite at ~$0.30/M input and $2.50/M output tokens ≈ $0.0012/email ≈ $360/mo; Groq as overflow; or self-host an open model on a GPU (~$300–550/mo) to remove per-token cost and keep data in-house | OAuth sending $0; Amazon SES fallback $0.10 per 1,000 | 20k founders ≈ $100–600 one-off + refresh | **~$600–1,500** |
 
 **Unit economics:** the marginal cost per generated email is a fraction of a cent. Per verified founder contact it's about $0.005–0.03. The dominant long-run costs are **data freshness** (founders move, companies pivot) and **inference**, not hosting.
 
@@ -297,8 +304,9 @@ The frontend type-checks, lints and builds cleanly. I also ran the whole flow in
 
 - **Database size: 33 startups / 74 founders.** The brief said a working approach on a real sample beats a big database, so I spent the time verifying rather than scaling. Growing it is a pipeline problem (section 9).
 - **No verified founder emails.** Deliberate. I implemented the free, safe steps (domain + MX + patterns) and designed, but didn't run, SMTP probing. It needs a port-25 VPS, and probing real founders' mailboxes during an assignment that says "don't contact real founders" felt wrong.
-- **The hosted demo uses template + TF-IDF**, because free hosts can't run Ollama. The local setup uses the full AI path. Both are honest about which path ran.
-- **The 3B model still fails the strict fact check sometimes.** On the sample profile's top 10 founders, 8 drafts passed and 2 fell back to the template. My first validator was too strict (it flagged ordinary title-case words like "Exploring" and passed 0/10); fixing it to check only real names, acronyms and numbers raised the pass rate without weakening the hallucination tests. A 7–8B model would be more fluent. I chose strictness over fluency.
+- **The hosted demo uses Gemini/Groq for writing, but TF-IDF for semantic matching**, because embeddings run on local Ollama. Gemini embeddings would be the next step. Every email shows which model wrote it.
+- **Free-tier rate limits.** Under heavy use, Gemini and then Groq can return 429. The chain cools them down and continues, ending at templates if needed.
+- **Drafts still fail the strict fact check sometimes.** With local `llama3.2` (3B), 8 of the sample profile's top 10 drafts passed and 2 fell back to the template. I haven't measured Gemini or Groq pass rates, because I had no keys while building; measure them once keys are set. My first validator was too strict (it flagged ordinary title-case words like "Exploring" and passed 0/10); fixing it to check only real names, acronyms and numbers raised the pass rate without weakening the hallucination tests. A 7–8B model would be more fluent. I chose strictness over fluency.
 - **The resume parser is tuned for typical one-column Indian tech resumes.** Unusual layouts degrade to fewer extracted fields (there's a warning), and the user can fix everything by hand. Scanned PDFs are rejected with a clear message; OCR isn't implemented.
 - **Replies are tracked manually.** There's no inbox integration, and the UI says so.
 - **No email verification on sign-up, no password reset, JWT stored in localStorage** (simpler than httpOnly cookies across two hosts). Fine for a demo; I'd change these before real users.

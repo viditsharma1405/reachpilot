@@ -15,7 +15,7 @@ const PRINCIPLES = [
   { icon: BadgeCheck, title: "Sourced, not scraped", body: "Every startup and founder links back to public sources, with a verification label and a date." },
   { icon: Gauge, title: "Explainable matching", body: "No black-box scores. See exactly how each match was computed and why a founder is relevant." },
   { icon: ShieldCheck, title: "No invented facts", body: "Shared schools, past employers, projects — only if they're real. Otherwise we say so honestly." },
-  { icon: Lock, title: "Open-source & frugal", body: "Runs on local open-source models via Ollama with a deterministic fallback. No paid AI APIs." },
+  { icon: Lock, title: "Frugal & resilient", body: "Free-tier AI (Gemini, with Groq and local Ollama as fallbacks) plus a deterministic fact-only fallback. Works even with no AI at all." },
 ];
 
 export default function Landing() {

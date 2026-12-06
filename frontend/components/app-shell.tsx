@@ -97,9 +97,9 @@ export function AppShell({ children }: { children: ReactNode }) {
           {status && (
             <span className={cn("hidden items-center gap-1.5 rounded-full border px-2.5 py-1 lg:inline-flex",
               status.llm_available ? "border-emerald-200 bg-emerald-50 text-emerald-800" : "border-slate-200 bg-slate-50 text-slate-600")}
-              title={status.llm_available ? "Local open-source model is running" : "No local model — using fact-only templates and TF-IDF"}>
+              title={status.llm_available ? `Provider chain: ${status.llm_chain.join(" → ")}` : "No AI provider — using fact-only templates and TF-IDF"}>
               <span className={cn("size-1.5 rounded-full", status.llm_available ? "bg-emerald-500" : "bg-slate-400")} />
-              {status.llm_available ? `AI: ${status.llm_model} (local)` : "AI: template mode"}
+              {status.llm_available ? `AI: ${status.llm_model.split(":").slice(1).join(":")}${status.llm_chain.length > 1 ? ` +${status.llm_chain.length - 1} fallback` : ""}` : "AI: template mode"}
             </span>
           )}
         </div>

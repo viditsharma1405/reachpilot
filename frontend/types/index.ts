@@ -212,6 +212,7 @@ export interface SystemStatus {
   test_recipient_masked: string | null;
   llm_available: boolean;
   llm_model: string;
+  llm_chain: string[];
   embeddings: string;
   database: string;
 }

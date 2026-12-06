@@ -83,7 +83,7 @@ export default function Onboarding() {
         <div className="space-y-5">
           {method && (
             <Alert tone="green" title="We extracted your profile — please review it">
-              {method === "heuristic" ? "Rule-based extraction was used (no local AI model running)." : "A local open-source model structured your resume; anything it suggested that isn't in your PDF was discarded."}
+              {method === "heuristic" ? "Rule-based extraction was used (no AI provider available)." : `${method.replace(/^llm:/, "").replace("+grounding", "")} structured your resume; anything it suggested that isn't in your PDF was discarded.`}
             </Alert>
           )}
           {warnings.map((w) => <Alert key={w} tone="amber">{w}</Alert>)}

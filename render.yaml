@@ -15,7 +15,13 @@ services:
       - key: ENVIRONMENT
         value: production
       - key: LLM_ENABLED
-        value: "false"
+        value: "true"
+      - key: LLM_PROVIDERS
+        value: gemini,groq
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
       - key: EMAIL_BACKEND
         value: smtp
       - key: DATABASE_URL

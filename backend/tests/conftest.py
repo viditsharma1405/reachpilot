@@ -4,6 +4,8 @@ import tempfile
 # Configure BEFORE the app is imported.
 os.environ["DATABASE_URL"] = os.environ.get("TEST_DATABASE_URL", "postgresql+psycopg://localhost:5432/reachpilot_test")
 os.environ["LLM_ENABLED"] = "false"  # deterministic: template + TF-IDF paths
+os.environ["GEMINI_API_KEY"] = ""     # never use a developer's real keys in tests
+os.environ["GROQ_API_KEY"] = ""
 os.environ["EMAIL_BACKEND"] = "file"
 os.environ["TEST_RECIPIENT"] = "me.tester@example.org"
 os.environ["OUTBOX_DIR"] = tempfile.mkdtemp(prefix="rp-outbox-")

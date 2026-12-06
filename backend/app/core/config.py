@@ -25,8 +25,14 @@ class Settings(BaseSettings):
     # CORS: comma separated list of allowed frontend origins
     cors_origins: str = "http://localhost:3000"
 
-    # Local LLM (Ollama). If unreachable, the app falls back to deterministic logic.
+    # LLM provider chain, tried in order. Cloud providers join only when their key is set.
+    # If every provider fails, the app falls back to deterministic logic (templates, TF-IDF).
     llm_enabled: bool = True
+    llm_providers: str = "gemini,groq,ollama"
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-3.5-flash-lite"
+    groq_api_key: str = ""
+    groq_model: str = "openai/gpt-oss-120b"
     ollama_base_url: str = "http://localhost:11434"
     ollama_model: str = "llama3.2"
     ollama_embed_model: str = "nomic-embed-text"

@@ -165,7 +165,7 @@ export default function EmailPage() {
         <div className="space-y-4">
           <Card>
             <CardHeader><div><CardTitle>Why this email</CardTitle><CardDescription>
-              {o.generation_method.startsWith("llm") ? `Written by ${o.generation_method.replace("llm:", "")} (local) from your fact sheet, then fact-checked.` : "Assembled from your fact sheet (template mode)."}
+              {o.generation_method.startsWith("llm") ? `Written by ${o.generation_method.replace("llm:", "")} from your fact sheet, then fact-checked.` : "Assembled from your fact sheet (template mode)."}
             </CardDescription></div></CardHeader>
             <CardContent className="space-y-3">
               <ul className="space-y-1.5">

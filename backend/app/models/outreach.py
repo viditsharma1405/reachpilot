@@ -45,7 +45,7 @@ class Outreach(Base):
     body: Mapped[str] = mapped_column(Text)
     personalization: Mapped[list] = mapped_column(JSONB, default=list)
     facts_used: Mapped[list] = mapped_column(JSONB, default=list)
-    generation_method: Mapped[str] = mapped_column(String(30), default="template")
+    generation_method: Mapped[str] = mapped_column(String(100), default="template")
     generation_warnings: Mapped[list] = mapped_column(JSONB, default=list)
     status: Mapped[str] = mapped_column(String(20), default="draft", index=True)
     notes: Mapped[str] = mapped_column(Text, default="")

@@ -352,10 +352,10 @@ def parse_resume(data: bytes, max_bytes: int, use_llm: bool = True) -> ParsedRes
         parsed, dropped = llm_parse(text)
     except llm.LLMUnavailable as exc:
         log.info("LLM extraction skipped: %s", exc)
-        result.warnings.append("Local AI model unavailable — used rule-based extraction. Please review the fields.")
+        result.warnings.append("No AI provider available — used rule-based extraction. Please review the fields.")
         return result
 
-    result.method = "llm+grounding"
+    result.method = f"llm:{llm.last_label() or 'unknown'}+grounding"
     result.name = parsed.name or result.name
     result.location = parsed.location
     if parsed.education:

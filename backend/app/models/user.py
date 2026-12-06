@@ -52,7 +52,7 @@ class CandidateProfile(Base):
 
     resume_filename: Mapped[str | None] = mapped_column(String(255), nullable=True)
     resume_text: Mapped[str | None] = mapped_column(Text, nullable=True)
-    extraction_method: Mapped[str | None] = mapped_column(String(30), nullable=True)
+    extraction_method: Mapped[str | None] = mapped_column(String(100), nullable=True)
 
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()

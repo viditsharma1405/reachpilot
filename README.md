@@ -4,7 +4,7 @@
 
 ReachPilot is an AI-assisted cold-outreach tool for reaching founders of **Indian startups**. You add your background (PDF resume or manual entry). It ranks founders from a hand-researched database by how relevant they are to you, explains every match, and drafts a short, **fact-checked** email you can edit, approve, send as a test to yourself, and track.
 
-Built for the Proofr Founding Full-Stack Tech Internship assignment, using [mpped.com](https://mpped.com) as a reference. It's an original implementation: no code or UI copied, no paid APIs, no API keys.
+Built for the Proofr Founding Full-Stack Tech Internship assignment, using [mpped.com](https://mpped.com) as a reference. It's an original implementation: no code or UI copied, no paid APIs. AI uses free tiers (Gemini, with Groq as fallback) and is optional: with no keys set, the app still runs end to end.
 
 > **Test mode only.** Emails are delivered *only* to the server-configured `TEST_RECIPIENT`. The send path never reads a founder's address and refuses any recipient on a startup's domain.
 
@@ -19,11 +19,11 @@ Built for the Proofr Founding Full-Stack Tech Internship assignment, using [mppe
 | | |
 |---|---|
 | **Auth** | Register, log in, log out. bcrypt password hashing, JWT bearer tokens, protected routes. |
-| **Profile & resume parsing** | PDF upload (validated: type, size, magic bytes, encryption, text layer). PyMuPDF extraction → rule-based parser → optional local LLM structuring → **grounding filter** that drops anything not present in the PDF. Everything is editable. A sample resume is bundled for demos. |
+| **Profile & resume parsing** | PDF upload (validated: type, size, magic bytes, encryption, text layer). PyMuPDF extraction → rule-based parser → optional LLM structuring → **grounding filter** that drops anything not present in the PDF. Everything is editable. A sample resume is bundled for demos. |
 | **Indian startup database** | **33 startups, 74 founders, 227 cited sources**, verification status and date on every record, live MX status per domain. Zero guessed emails. |
 | **Matching engine** | `0.35·Skill + 0.25·Industry + 0.20·Role + 0.20·Experience + bonus(≤10)`. Keyword and taxonomy overlap + semantic similarity (local `nomic-embed-text` embeddings, TF-IDF fallback) + verified shared-background bonus. Score breakdown and factual reasons for every match. Filters: industry, city, stage, target role, minimum score. |
 | **Founder profiles** | Background, education, past companies, company details, sources, verification badges, "not publicly available" labels, co-founders, and a live **email-discovery** panel (MX lookup + clearly-labelled pattern guesses). |
-| **Email generation** | Fact sheet → local LLM (`llama3.2`) → validator (proper nouns and numbers must come from the fact sheet, no clichés, 60–170 words) → retry → deterministic template fallback. Shows which path ran, the personalisation choices, and the exact fact sheet. Edit, regenerate (warm/direct/formal), copy, save, approve. |
+| **Email generation** | Fact sheet → LLM provider chain (Gemini → Groq → Ollama) → validator (proper nouns and numbers must come from the fact sheet, no clichés, 60–170 words) → retry → deterministic template fallback. Shows which path ran, the personalisation choices, and the exact fact sheet. Edit, regenerate (warm/direct/formal), copy, save, approve. |
 | **Test sending** | Preview + confirmation → SMTP (e.g. Gmail app password) or a local `.eml` outbox. Errors recorded; attempts counted. |
 | **Outreach tracking** | Draft → Approved → Sent (test) → Replied / Follow-up / Rejected, with enforced transitions, duplicate prevention (one outreach per founder), notes, and a full event timeline. |
 | **Dashboard** | Live counts (startups, founders, recommendations, drafts, approved, sent, follow-ups, replies), funnel chart, top matches, recent activity, database coverage. |
@@ -37,7 +37,7 @@ Run the app locally (below) and open `http://localhost:3000`. To add screenshots
 - **Frontend:** Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS, shadcn-style components, lucide-react, Recharts, sonner
 - **Backend:** Python 3.12, FastAPI, Pydantic v2, SQLAlchemy 2, Alembic, PyMuPDF, scikit-learn, dnspython, bcrypt, PyJWT
 - **Database:** PostgreSQL (local, or Neon free tier)
-- **AI (optional, local, open-source):** Ollama with `llama3.2` (3B) and `nomic-embed-text`
+- **AI (optional, free tiers):** Google Gemini (`gemini-3.5-flash-lite`) as primary, Groq (`openai/gpt-oss-120b`, open-weight) as fallback, local Ollama (`llama3.2`) as last resort; `nomic-embed-text` via Ollama for embeddings
 - **Tooling:** uv, pytest, ESLint
 
 ## Architecture
@@ -48,7 +48,7 @@ Next.js (Vercel) ──JWT/REST──▶ FastAPI modular monolith (Render)
                                  ├─ services: resume_parser · matching · email_generator · email_sender(test-only)
                                  │            email_discovery · outreach · profile
                                  ├─▶ PostgreSQL (Neon) via SQLAlchemy + Alembic
-                                 ├─▶ Ollama (optional; falls back to templates + TF-IDF)
+                                 ├─▶ LLM chain: Gemini → Groq → Ollama (optional; falls back to templates + TF-IDF)
                                  ├─▶ DNS (MX lookups)
                                  └─▶ SMTP / .eml outbox → TEST_RECIPIENT only
 ```
@@ -63,7 +63,7 @@ reachpilot/
 │   ├── app/{api,core,models,schemas,services,utils}
 │   ├── migrations/          # Alembic
 │   ├── seed/seed.py         # loads data/startups.json (+ --check-mx)
-│   └── tests/               # 19 API tests + sample resume generator
+│   └── tests/               # 26 API tests + sample resume generator
 ├── frontend/
 │   ├── app/                 # routes: (auth), (app)/dashboard, discover, founders/[id], emails/[id], outreach, ...
 │   ├── components/ lib/ types/
@@ -113,15 +113,24 @@ npm run dev
 
 Open <http://localhost:3000>, create an account, and click **"Try it with a sample resume"** on onboarding.
 
-### 4. Optional: local AI
+### 4. Optional: AI providers
+
+Add free API keys to `backend/.env` (they stay on the server and are git-ignored):
 
 ```bash
-ollama pull llama3.2
-ollama pull nomic-embed-text
-ollama serve
+GEMINI_API_KEY=...   # https://aistudio.google.com/apikey
+GROQ_API_KEY=...     # https://console.groq.com/keys
 ```
 
-With Ollama running, resume structuring and email drafting use the local model, and matching uses embeddings. Without it, the app falls back automatically: rule-based parsing, template emails, TF-IDF. The header badge shows which mode is active.
+The backend tries **Gemini first, then Groq, then local Ollama** (if running). A provider that errors or rate-limits is skipped for 60 seconds. If all of them fail, the app falls back to rule-based parsing, fact-only template emails and TF-IDF matching. The header badge and Settings page show the active chain, and each email shows which model wrote it.
+
+For local embeddings (semantic matching) and an offline fallback:
+
+```bash
+ollama pull llama3.2 && ollama pull nomic-embed-text && ollama serve
+```
+
+**Privacy note:** with cloud providers enabled, resume text and fact sheets are sent to Google/Groq. Google may use free-tier Gemini prompts to improve its products. For real users, use paid tiers with data-use protections, or keep `LLM_PROVIDERS=ollama`.
 
 ## Environment variables
 
@@ -130,7 +139,10 @@ With Ollama running, resume structuring and email drafting use the local model, 
 | `DATABASE_URL` | Postgres URL (`postgres://` and `postgresql://` are both accepted) | `postgresql+psycopg://localhost:5432/reachpilot` |
 | `JWT_SECRET` | Token signing secret (**set a long random value**) | dev-only placeholder |
 | `CORS_ORIGINS` | Comma-separated allowed frontend origins | `http://localhost:3000` |
-| `LLM_ENABLED` / `OLLAMA_BASE_URL` / `OLLAMA_MODEL` / `OLLAMA_EMBED_MODEL` | Local model config | `true` / `http://localhost:11434` / `llama3.2` / `nomic-embed-text` |
+| `LLM_ENABLED` / `LLM_PROVIDERS` | Turn AI on/off; provider order | `true` / `gemini,groq,ollama` |
+| `GEMINI_API_KEY` / `GEMINI_MODEL` | Primary provider (free tier) | — / `gemini-3.5-flash-lite` |
+| `GROQ_API_KEY` / `GROQ_MODEL` | Fallback provider (free tier) | — / `openai/gpt-oss-120b` |
+| `OLLAMA_BASE_URL` / `OLLAMA_MODEL` / `OLLAMA_EMBED_MODEL` | Local fallback + embeddings | `http://localhost:11434` / `llama3.2` / `nomic-embed-text` |
 | `EMAIL_BACKEND` | `file` (writes `.eml` to `OUTBOX_DIR`) or `smtp` | `file` |
 | `TEST_RECIPIENT` | **The only address mail can go to** | — (sending disabled if empty) |
 | `SMTP_HOST` / `SMTP_PORT` / `SMTP_USERNAME` / `SMTP_PASSWORD` / `SMTP_FROM` | SMTP settings (Gmail: use an **App Password**) | `smtp.gmail.com` / `587` |
@@ -148,11 +160,11 @@ Secrets live only in `backend/.env` and `frontend/.env.local`, both git-ignored.
 
 ```bash
 createdb reachpilot_test
-cd backend && uv run pytest -q          # 19 tests
+cd backend && uv run pytest -q          # 26 tests (no network; providers mocked)
 cd frontend && npx tsc --noEmit && npm run lint && npm run build
 ```
 
-The tests cover registration and login; resume extraction (and that no skill is invented); invalid, empty, corrupted, scanned and non-PDF uploads; empty profiles; ranking order and that each score equals the documented formula; filters; commonality detection; founder profiles and email discovery; generation, duplicate prevention, edit/approve/re-approve, test send, status transitions, and that sent emails are immutable; cross-user access; SMTP failure; a missing or unsafe test recipient; model unavailable, hallucinating and malformed-JSON paths; and database outage → 503.
+The tests cover registration and login; resume extraction (and that no skill is invented); invalid, empty, corrupted, scanned and non-PDF uploads; empty profiles; ranking order and that each score equals the documented formula; filters; commonality detection; founder profiles and email discovery; generation, duplicate prevention, edit/approve/re-approve, test send, status transitions, and that sent emails are immutable; cross-user access; SMTP failure; a missing or unsafe test recipient; model unavailable, hallucinating and malformed-JSON paths; database outage → 503; and the provider chain (Gemini primary, Groq fallback on 429/5xx/timeouts, cool-down, malformed JSON salvage, keys never logged).
 
 ## Deployment (free tiers)
 
@@ -161,17 +173,18 @@ The tests cover registration and login; resume extraction (and that no skill is 
    - root directory `backend`
    - build: `pip install uv && uv sync --frozen`
    - start: `uv run alembic upgrade head && uv run python -m seed.seed && uv run uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-   - env: `DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGINS=https://<your-app>.vercel.app`, `LLM_ENABLED=false`, `EMAIL_BACKEND=smtp` + SMTP vars + `TEST_RECIPIENT`
+   - env: `DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGINS=https://<your-app>.vercel.app`, `GEMINI_API_KEY`, `GROQ_API_KEY`, `LLM_PROVIDERS=gemini,groq`, `EMAIL_BACKEND=smtp` + SMTP vars + `TEST_RECIPIENT`
 3. **Frontend — Vercel:** import the repo, root directory `frontend`, env `NEXT_PUBLIC_API_URL=https://<your-backend>.onrender.com`.
 
-The hosted demo runs without a model (template + TF-IDF). The full AI path is available locally.
+The hosted demo uses Gemini/Groq for writing and extraction. Semantic matching there uses TF-IDF, because Ollama embeddings only run locally.
 
 ## Known limitations
 
 - **Small, deep database:** 33 startups / 74 founders, prioritising verification over volume.
 - **No verified founder emails:** MX checks and pattern generation are implemented; SMTP probing and paid verifiers are designed but not run (see methodology §3).
-- **The 3B local model sometimes fails the strict fact check** (8/10 drafts passed on the sample profile); failures fall back to the fact-only template. Safety over fluency.
+- **Drafts that fail the strict fact check fall back to the template.** With local `llama3.2` (3B), 8/10 sample drafts passed. Gemini/Groq pass rates depend on your keys and quotas, and I didn't measure them, because I had no keys. Safety over fluency.
+- **Free-tier rate limits** (Gemini, Groq) can push requests down the chain to Ollama or templates during heavy use.
 - **Resume parser** is tuned for one-column tech resumes. No OCR for scanned PDFs.
 - **Replies are tracked manually.** No inbox integration.
 - **Demo-grade auth:** no email verification or password reset; JWT in localStorage.
-- **LLM calls block the request** (5–40s locally). A job queue would fix this.
+- **LLM calls block the request** (~2–10s with cloud providers, 5–40s locally). A job queue would fix this.

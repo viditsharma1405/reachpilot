@@ -46,9 +46,11 @@ export default function SettingsPage() {
               </CardContent>
             </Card>
             <Card>
-              <CardHeader><div className="flex gap-3"><Cpu className="mt-0.5 size-5 text-muted-foreground" /><div><CardTitle>AI models</CardTitle><CardDescription>Open-source, running locally through Ollama. No paid APIs.</CardDescription></div></div></CardHeader>
+              <CardHeader><div className="flex gap-3"><Cpu className="mt-0.5 size-5 text-muted-foreground" /><div><CardTitle>AI models</CardTitle><CardDescription>Free-tier providers tried in order; keys stay on the server. If all fail, fact-only templates are used.</CardDescription></div></div></CardHeader>
               <CardContent className="divide-y pt-2">
-                <Row label="Writing & extraction">{s.llm_available ? <Badge tone="green">{s.llm_model}</Badge> : <Badge>Fact-only templates (model offline)</Badge>}</Row>
+                <Row label="Writing & extraction">{s.llm_available
+                  ? <span className="flex flex-wrap justify-end gap-1">{s.llm_chain.map((p, i) => <Badge key={p} tone={i === 0 ? "green" : "neutral"}>{i === 0 ? "Primary" : "Fallback"} · {p}</Badge>)}</span>
+                  : <Badge>Fact-only templates (no provider)</Badge>}</Row>
                 <Row label="Semantic similarity">{s.embeddings}</Row>
               </CardContent>
             </Card>

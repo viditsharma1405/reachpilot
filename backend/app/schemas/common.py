@@ -240,5 +240,6 @@ class SystemStatus(BaseModel):
     test_recipient_masked: str | None
     llm_available: bool
     llm_model: str
+    llm_chain: list[str] = []
     embeddings: str
     database: str

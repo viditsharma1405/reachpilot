@@ -404,7 +404,7 @@ def generate(profile: CandidateProfile, founder: Founder, match: MatchResult | N
     warnings: list[str] = []
     try:
         draft, _ = _llm_draft(fs, tone)
-        method = f"llm:{llm.get_settings().ollama_model}"
+        method = f"llm:{llm.last_label() or 'unknown'}"
         # The model's self-reported notes are unreliable; derive them from the facts we supplied.
         draft.personalization = template_draft(fs, tone).personalization
     except llm.LLMUnavailable as exc:
@@ -415,7 +415,7 @@ def generate(profile: CandidateProfile, founder: Founder, match: MatchResult | N
         if "validation" in msg or "malformed" in msg:
             warnings.append("The AI draft failed our fact check, so a fact-only template was used instead.")
         else:
-            warnings.append("Local AI model unavailable — generated from a fact-only template.")
+            warnings.append("No AI provider was available — generated from a fact-only template.")
         residual = [p for p in validate_draft(draft, fs) if "too" in p]
         warnings += [f"Template {p}" for p in residual]
     if not fs.commonalities:

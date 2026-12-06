@@ -27,7 +27,7 @@ export function ResumeUpload({ onParsed, compact, currentFile }: { onParsed: (r:
     setBusy(true);
     try {
       const r = await api<ResumeParseResult>("/api/profile/resume", { method: "POST", form });
-      toast.success(`Extracted your profile (${r.extraction_method === "heuristic" ? "rule-based" : "local AI + fact check"})`);
+      toast.success(`Extracted your profile (${r.extraction_method === "heuristic" ? "rule-based" : "AI + fact check"})`);
       onParsed(r);
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Upload failed.");

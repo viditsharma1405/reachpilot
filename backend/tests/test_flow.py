@@ -253,7 +253,7 @@ def test_model_unavailable_still_generates(client, auth, monkeypatch):
     monkeypatch.setattr(llm, "generate_json", down)
     r = client.post("/api/emails/generate", headers=auth, json={"founder_id": founder["id"]})
     assert r.status_code == 200 and r.json()["generation_method"] == "template"
-    assert any("unavailable" in w for w in r.json()["generation_warnings"])
+    assert any("available" in w for w in r.json()["generation_warnings"])
 
 
 def test_regenerate_replaces_draft(client, auth):

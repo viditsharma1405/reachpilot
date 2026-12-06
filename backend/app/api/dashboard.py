@@ -65,7 +65,8 @@ def system_status(_: User = Depends(current_user), db: Session = Depends(get_db)
         test_recipient_configured=bool(s.test_recipient),
         test_recipient_masked=email_sender.mask(s.test_recipient),
         llm_available=llm_ok,
-        llm_model=s.ollama_model if llm_ok else "template fallback",
+        llm_model=(llm.active_providers()[0] + ":" + llm._model_for(llm.active_providers()[0])) if llm_ok else "template fallback",
+        llm_chain=[f"{p}:{llm._model_for(p)}" for p in llm.active_providers()],
         embeddings=f"{s.ollama_embed_model} (local)" if emb_ok else "TF-IDF fallback",
         database=db_state,
     )
