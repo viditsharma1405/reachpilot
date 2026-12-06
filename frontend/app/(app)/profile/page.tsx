@@ -1,6 +1,6 @@
 "use client";
 
-import { RefreshCw, Save } from "lucide-react";
+import { RefreshCw, Save, Undo2 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -10,7 +10,7 @@ import { ResumeUpload } from "@/components/resume-upload";
 import { Alert, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Progress, Skeleton } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
 import { useApi } from "@/lib/hooks";
-import type { Profile } from "@/types";
+import type { Profile, ResumeParseResult } from "@/types";
 
 const FIELD_LABEL: Record<string, string> = {
   name: "name", skills: "skills", education: "education", experience: "experience", projects: "projects",
@@ -22,6 +22,30 @@ export default function ProfilePage() {
   const [saving, setSaving] = useState(false);
   const [dirty, setDirty] = useState(false);
   const [warnings, setWarnings] = useState<string[]>([]);
+  const [lastUpload, setLastUpload] = useState<ResumeParseResult | null>(null);
+
+  function onResumeParsed(r: ResumeParseResult) {
+    setData(r.profile);
+    setDirty(false);
+    setWarnings(r.warnings);
+    setLastUpload(r);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  async function undoUpload() {
+    if (!lastUpload?.previous_profile) return;
+    setSaving(true);
+    try {
+      const p = await api<Profile>("/api/profile", { method: "PUT", body: toUpdatePayload(lastUpload.previous_profile) });
+      setData(p);
+      setLastUpload(null);
+      toast.success("Restored your previous profile");
+    } catch (e) {
+      toast.error(e instanceof ApiError ? e.message : "Undo failed");
+    } finally {
+      setSaving(false);
+    }
+  }
 
   async function save(rematch: boolean) {
     if (!profile) return;
@@ -53,6 +77,24 @@ export default function ProfilePage() {
       {profile && (
         <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
           <div>
+            {lastUpload && (
+              <Alert tone="green" className="mb-3" title={`Profile updated from ${lastUpload.profile.resume_filename ?? "your new resume"}`}>
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="space-y-0.5">
+                    <div>{lastUpload.replaced_sections.length
+                      ? <>Replaced: {lastUpload.replaced_sections.join(", ")}.</>
+                      : "Nothing changed: the new resume matches your current profile."}</div>
+                    {lastUpload.kept_sections.length > 0 && (
+                      <div className="opacity-80">Kept (not found in the new resume): {lastUpload.kept_sections.join(", ")}.</div>
+                    )}
+                    <div className="opacity-80">Your target roles, industries, cities and goal were not changed. Review below, then re-match.</div>
+                  </div>
+                  {lastUpload.previous_profile && lastUpload.replaced_sections.length > 0 && (
+                    <Button size="sm" variant="secondary" onClick={undoUpload} loading={saving}><Undo2 />Undo</Button>
+                  )}
+                </div>
+              </Alert>
+            )}
             {warnings.map((w) => <Alert key={w} tone="amber" className="mb-3">{w}</Alert>)}
             <ProfileEditor value={profile} onChange={(p) => { setData(p); setDirty(true); }} />
           </div>
@@ -68,9 +110,9 @@ export default function ProfilePage() {
               </CardContent>
             </Card>
             <Card>
-              <CardHeader><div><CardTitle>Resume</CardTitle><CardDescription>Re-uploading fills empty fields and adds new skills; it never overwrites your edits.</CardDescription></div></CardHeader>
+              <CardHeader><div><CardTitle>Resume</CardTitle><CardDescription>A new resume replaces your education, experience, projects and skills (you can undo). Your preferences are kept.</CardDescription></div></CardHeader>
               <CardContent>
-                <ResumeUpload compact currentFile={profile.resume_filename} onParsed={(r) => { setData(r.profile); setWarnings(r.warnings); }} />
+                <ResumeUpload compact currentFile={profile.resume_filename} onParsed={onResumeParsed} />
               </CardContent>
             </Card>
           </div>

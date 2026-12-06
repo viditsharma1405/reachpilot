@@ -112,3 +112,63 @@ def test_ex_employee_tie_is_a_commonality(client, auth):
     assert all(m["components"]["commonality_bonus"] >= 6 for m in rz)
     e = client.post("/api/emails/generate", headers=auth, json={"founder_id": rz[0]["founder"]["id"]}).json()
     assert "I've already worked at Razorpay" in e["body"], e["body"]
+
+
+# ---------------------------------------------------------------- re-uploading a different resume
+SECOND_RESUME = """Aarav Sharma
+Pune, India | github.com/aarav-two
+
+EDUCATION
+National Institute of Technology Trichy | M.Tech in Data Science | 2026 - 2028
+
+EXPERIENCE
+Data Engineer | Zeta Labs | Jan 2026 - Present
+- Built Kafka and Spark pipelines feeding a ClickHouse warehouse.
+
+PROJECTS
+StreamGuard - fraud alerts on payment streams
+- Real-time anomaly detection on UPI events using Kafka and Python.
+
+SKILLS
+Python, Kafka, Spark, ClickHouse, SQL
+"""
+
+
+def test_new_resume_replaces_resume_sections_and_keeps_preferences(client, auth):
+    from tests.sample_resume import make_pdf
+    prof = _setup_profile(client, auth)  # first resume + target roles / industries / cities
+    assert any(p["name"].startswith("AgentDesk") for p in prof["projects"])
+
+    r = client.post("/api/profile/resume", headers=auth,
+                    files={"file": ("new.pdf", make_pdf(SECOND_RESUME), "application/pdf")})
+    assert r.status_code == 200, r.text
+    d = r.json()
+    p = d["profile"]
+    # resume-derived sections now come from the NEW resume
+    assert [e["company"] for e in p["experience"]] == ["Zeta Labs"]
+    assert [x["name"] for x in p["projects"]] == ["StreamGuard"]
+    assert "Trichy" in p["education"][0]["institution"]
+    assert "Kafka" in p["skills"] and "FastAPI" not in p["skills"]
+    assert p["resume_filename"] == "new.pdf"
+    assert {"experience", "projects", "education", "skills"} <= set(d["replaced_sections"])
+    # preferences untouched
+    assert p["target_roles"] == prof["target_roles"]
+    assert p["preferred_industries"] == prof["preferred_industries"]
+    assert p["preferred_locations"] == prof["preferred_locations"]
+    # undo snapshot is the old profile and can be restored
+    prev = d["previous_profile"]
+    assert any(x["name"].startswith("AgentDesk") for x in prev["projects"])
+    for k in ("resume_filename", "extraction_method", "updated_at", "completeness", "missing_fields"):
+        prev.pop(k, None)
+    restored = client.put("/api/profile", headers=auth, json=prev).json()
+    assert any(x["name"].startswith("AgentDesk") for x in restored["projects"])
+
+
+def test_resume_without_a_section_keeps_existing_section(client, auth):
+    from tests.sample_resume import make_pdf
+    _setup_profile(client, auth)
+    no_projects = SECOND_RESUME.split("PROJECTS")[0] + "SKILLS\nPython, Kafka\n"
+    d = client.post("/api/profile/resume", headers=auth,
+                    files={"file": ("np.pdf", make_pdf(no_projects), "application/pdf")}).json()
+    assert any(x["name"].startswith("AgentDesk") for x in d["profile"]["projects"])  # kept, not wiped
+    assert "projects" in d["kept_sections"]

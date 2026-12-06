@@ -52,6 +52,9 @@ export interface ResumeParseResult {
   extraction_method: string;
   warnings: string[];
   characters_extracted: number;
+  replaced_sections: string[];
+  kept_sections: string[];
+  previous_profile: Profile | null;
 }
 
 export interface StartupBrief {

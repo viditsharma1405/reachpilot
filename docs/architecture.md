@@ -140,7 +140,7 @@ erDiagram
 
 ### Resume → profile
 
-`PDF bytes` → validate (≤5 MB, `%PDF` magic, opens, not encrypted, ≤10 pages, has a text layer) → PyMuPDF text → **heuristic parser** (section headings, date ranges, degree and institution patterns, bullet grouping, taxonomy skill scan) → **optional LLM** (`format: json`, temperature 0, Pydantic-validated) → **grounding filter** (institutions, companies, projects and skills must appear in the text) → merge (fill empty fields, union skills, never overwrite user edits) → invalidate cached matches.
+`PDF bytes` → validate (≤5 MB, `%PDF` magic, opens, not encrypted, ≤10 pages, has a text layer) → PyMuPDF text → **heuristic parser** (section headings, date ranges, degree and institution patterns, bullet grouping, taxonomy skill scan) → **optional LLM** (`format: json`, temperature 0, Pydantic-validated) → **grounding filter** (institutions, companies, projects and skills must appear in the text) → apply to the profile (replace name, links, education, experience, projects and skills when the new resume has them; keep target roles, industries, cities, headline and goal; return the previous profile for Undo) → matches marked stale.
 
 ### Matching
 

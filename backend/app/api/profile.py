@@ -44,9 +44,13 @@ async def upload_resume(
     except ResumeError as exc:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from exc
     profile = profile_service.get_or_create(db, user)
-    profile = profile_service.merge_parsed(db, profile, parsed, name)
-    log.info("Parsed resume for user %s via %s (%d chars)", user.id, parsed.method, len(parsed.text))
+    had_data = bool(profile.education or profile.experience or profile.projects or profile.skills)
+    previous = profile_service.to_out(profile) if had_data else None
+    profile, replaced, kept = profile_service.apply_resume(db, profile, parsed, name)
+    log.info("Parsed resume for user %s via %s (%d chars); replaced %s", user.id, parsed.method,
+             len(parsed.text), replaced)
     return ResumeParseResult(
         profile=profile_service.to_out(profile), extraction_method=parsed.method,
         warnings=parsed.warnings, characters_extracted=len(parsed.text),
+        replaced_sections=replaced, kept_sections=kept, previous_profile=previous,
     )

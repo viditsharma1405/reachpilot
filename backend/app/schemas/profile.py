@@ -95,3 +95,6 @@ class ResumeParseResult(BaseModel):
     extraction_method: str
     warnings: list[str] = Field(default_factory=list)
     characters_extracted: int
+    replaced_sections: list[str] = Field(default_factory=list)
+    kept_sections: list[str] = Field(default_factory=list)
+    previous_profile: ProfileOut | None = None  # snapshot for "Undo"

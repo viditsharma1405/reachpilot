@@ -258,7 +258,7 @@ GET /api/outreach · PUT /api/outreach/{id}/status · DELETE /api/outreach/{id}
 GET /api/dashboard/stats · GET /api/system/status · GET /api/health
 ```
 
-**Data flow:** upload PDF → PyMuPDF text → heuristic parse plus (optionally) LLM parse → grounding filter → merge into the profile (fill empty fields only, never overwrite edits) → matching computes and stores scores → generate builds the fact sheet → LLM draft and validator (or template) → `outreach` row in draft → edit, approve → send-test resolves the server-side `TEST_RECIPIENT`, refuses startup domains, delivers via SMTP or writes an `.eml`, and records the result and events → the dashboard aggregates the tables.
+**Data flow:** upload PDF → PyMuPDF text → heuristic parse plus (optionally) LLM parse → grounding filter → apply to the profile (a new resume replaces the resume-derived sections it contains, preferences are kept, and the previous profile is returned for one-click Undo) → matching computes and stores scores → generate builds the fact sheet → LLM draft and validator (or template) → `outreach` row in draft → edit, approve → send-test resolves the server-side `TEST_RECIPIENT`, refuses startup domains, delivers via SMTP or writes an `.eml`, and records the result and events → the dashboard aggregates the tables.
 
 **Quality:** 41 API-level tests (no network; providers mocked) cover the full flow and the brief's edge cases:
 
