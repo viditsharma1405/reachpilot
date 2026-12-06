@@ -1,0 +1,65 @@
+[
+  {
+    "slug": "pixxel", "name": "Pixxel", "website": "https://www.pixxel.space", "domain": "pixxel.space",
+    "description": "Builds and operates hyperspectral Earth-imaging satellites (Firefly constellation) and an analysis platform (Aurora) for agriculture, mining, climate and defence use cases.",
+    "industry": "Deep Tech", "tags": ["space tech", "satellites", "hyperspectral imaging", "climate"],
+    "headquarters": "Bengaluru, Karnataka", "founded_year": 2019, "funding_stage": "Series B",
+    "technologies": ["Embedded Systems", "Computer Vision", "Machine Learning", "Python", "Data Engineering"],
+    "source_urls": ["https://en.wikipedia.org/wiki/Pixxel", "https://lsvp.com/stories/pixxel-earths-honest-mirror/", "https://yourstory.com/2022/12/space-journey-how-this-small-startup-creating-history-pixxel"],
+    "why_selected": "Student-founded space company with in-house satellite manufacturing in Bengaluru.",
+    "founders": [
+      {"full_name": "Awais Ahmed", "designation": "Co-founder & CEO",
+       "background": "Founded Pixxel while studying at BITS Pilani, where he was on Team Anant (the student nanosatellite team). Founding member and engineering lead at Hyperloop India.",
+       "education": ["BITS Pilani"], "previous_companies": ["Hyperloop India"],
+       "expertise": ["Space tech", "Embedded Systems", "Product Management"],
+       "source_urls": ["https://en.wikipedia.org/wiki/Pixxel", "https://india.entrepreneur.com/en-in/entrepreneurs/the-satellite-heroes/469719"]},
+      {"full_name": "Kshitij Khandelwal", "designation": "Co-founder & CTO",
+       "background": "Co-founded Pixxel while studying at BITS Pilani; part of Team Anant and the Hyperloop India effort with Awais Ahmed.",
+       "education": ["BITS Pilani"], "previous_companies": ["Hyperloop India"],
+       "expertise": ["Embedded Systems", "Space tech", "Computer Vision"],
+       "source_urls": ["https://en.wikipedia.org/wiki/Pixxel", "https://india.entrepreneur.com/en-in/entrepreneurs/the-satellite-heroes/469719"]}
+    ]
+  },
+  {
+    "slug": "skyroot-aerospace", "name": "Skyroot Aerospace", "website": "https://skyroot.in", "domain": "skyroot.in",
+    "description": "Private launch-vehicle company building the Vikram series of rockets for small-satellite launches; India's first private space-sector unicorn.",
+    "industry": "Deep Tech", "tags": ["space tech", "rockets", "aerospace", "hardware"],
+    "headquarters": "Hyderabad, Telangana", "founded_year": 2018, "funding_stage": "Series C",
+    "technologies": ["Embedded Systems", "C++", "Python", "Robotics"],
+    "source_urls": ["https://skyroot.in/about.html", "https://en.wikipedia.com/wiki/Skyroot_Aerospace", "https://yourstory.com/2019/07/space-tech-startup-skyroot-aerospace-isro-launch-vehicle"],
+    "why_selected": "Rocket engineering in India outside ISRO; avionics and flight software at the frontier.",
+    "founders": [
+      {"full_name": "Pawan Kumar Chandana", "designation": "Co-founder & CEO",
+       "background": "Dual degree in Mechanical Engineering from IIT Kharagpur. Scientist at ISRO (2012-2018) specialising in launch-vehicle propulsion.",
+       "education": ["IIT Kharagpur"], "previous_companies": ["ISRO"],
+       "expertise": ["Aerospace", "Propulsion", "Hardware"],
+       "source_urls": ["https://www.outlookbusiness.com/news/pawan-chandana-the-iit-graduate-who-left-isro-to-build-indias-first-private-orbital-rocket", "https://india.entrepreneur.com/entrepreneurs/the-cosmic-trailblazer-pawan-kumar-chandana-co-founder/487573"]},
+      {"full_name": "Naga Bharath Daka", "designation": "Co-founder & COO",
+       "background": "B.Tech and M.Tech in Electrical Engineering from IIT Madras. Avionics/flight-computer engineer at ISRO's VSSC, then at Xilinx, before co-founding Skyroot.",
+       "education": ["IIT Madras"], "previous_companies": ["ISRO", "Xilinx"],
+       "expertise": ["Embedded Systems", "Avionics", "Hardware"],
+       "source_urls": ["https://www.ibtimes.co.in/pawan-chandana-bharath-daka-duo-behind-indias-historic-vikram-1-mission-903977", "https://www.globalindian.com/story/cover-story/skyroot-founders-vikram-1-india-first-private-orbital-rocket/"]}
+    ]
+  },
+  {
+    "slug": "eka-care", "name": "Eka Care", "website": "https://www.eka.care", "domain": "eka.care",
+    "description": "Connected-health platform: personal health records for patients, an EMR for doctors, and AI tools to standardise medical records; first private platform approved by ABDM to create ABHA IDs.",
+    "industry": "HealthTech", "tags": ["health records", "ABDM", "AI", "doctor tools"],
+    "headquarters": "Bengaluru, Karnataka", "founded_year": 2020, "funding_stage": "Series A",
+    "technologies": ["LLMs", "NLP", "Android", "iOS", "Python", "REST APIs"],
+    "source_urls": ["https://yourstory.com/2021/05/startups-fight-covid-19-aarogya-setu-vikalp-sahni-healthcare-eka-care", "https://yourstory.com/2022/07/healthtech-startup-eka-care-funding-hummingbird-ventures/amp", "https://yourstory.com/2025/11/healthtech-startup-eka-care-ai-standardise-medical-records-doctor-patient"],
+    "why_selected": "Public digital health infrastructure (ABDM) plus applied AI on medical records.",
+    "founders": [
+      {"full_name": "Vikalp Sahni", "designation": "Founder & CEO",
+       "background": "Founding member and former CTO of Goibibo; later at MakeMyTrip. Worked on the hackathon project that became Aarogya Setu before founding Eka Care in 2020.",
+       "education": [], "previous_companies": ["Goibibo", "MakeMyTrip"],
+       "expertise": ["Software Engineering", "Distributed Systems", "HealthTech"],
+       "source_urls": ["https://yourstory.com/2021/05/startups-fight-covid-19-aarogya-setu-vikalp-sahni-healthcare-eka-care", "https://india.entrepreneur.com/en-in/entrepreneurs/lost-your-health-records-again-dont-fret-theyre-one/434004"]},
+      {"full_name": "Deepak Tuli", "designation": "Co-founder & COO",
+       "background": "Co-founded Goibibo with Vikalp Sahni and later worked at MakeMyTrip.",
+       "education": [], "previous_companies": ["Goibibo", "MakeMyTrip"],
+       "expertise": ["Operations", "Product Management"],
+       "source_urls": ["https://india.entrepreneur.com/en-in/entrepreneurs/lost-your-health-records-again-dont-fret-theyre-one/434004"]}
+    ]
+  }
+]

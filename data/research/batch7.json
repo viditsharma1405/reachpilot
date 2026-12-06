@@ -1,0 +1,123 @@
+[
+  {
+    "slug": "chargebee", "name": "Chargebee", "website": "https://www.chargebee.com", "domain": "chargebee.com",
+    "description": "Subscription billing and revenue-management platform for SaaS and subscription businesses worldwide. Started in a Chennai apartment in 2011.",
+    "industry": "SaaS", "tags": ["B2B SaaS", "billing", "payments", "revenue operations"],
+    "headquarters": "Chennai, Tamil Nadu / San Francisco", "founded_year": 2011, "funding_stage": "Series H",
+    "technologies": ["Java", "Payments", "REST APIs", "MySQL", "AWS", "Distributed Systems"],
+    "source_urls": ["https://www.insightpartners.com/ideas/how-krish-subramanian-built-global-saas-unicorn-chargebee-out-of-india/", "https://research.contrary.com/company/chargebee", "https://india.entrepreneur.com/news-and-trends/how-1-ex-cognizant-and-3-former-zoho-employees-went-on-to/371734"],
+    "why_selected": "Chennai SaaS unicorn with Zoho DNA; billing systems are a deep engineering domain.",
+    "founders": [
+      {"full_name": "Krish Subramanian", "designation": "Co-founder & CEO",
+       "background": "Started his career at TCS, then Cognizant, before co-founding Chargebee in Chennai in 2011.",
+       "education": [], "previous_companies": ["TCS", "Cognizant"],
+       "expertise": ["B2B SaaS", "Product Management", "Sales"],
+       "source_urls": ["https://www.insightpartners.com/ideas/how-krish-subramanian-built-global-saas-unicorn-chargebee-out-of-india/"]},
+      {"full_name": "Rajaraman Santhanam", "designation": "Co-founder & COO",
+       "background": "Worked at Zoho before co-founding Chargebee.",
+       "education": [], "previous_companies": ["Zoho"],
+       "expertise": ["Operations", "Software Engineering"],
+       "source_urls": ["https://india.entrepreneur.com/news-and-trends/how-1-ex-cognizant-and-3-former-zoho-employees-went-on-to/371734", "https://research.contrary.com/company/chargebee"]},
+      {"full_name": "Saravanan KP", "designation": "Co-founder & CTO",
+       "background": "Former Zoho engineer who mentored Rajaraman and Thiyagarajan there; left Zoho to join as the fourth co-founder.",
+       "education": [], "previous_companies": ["Zoho"],
+       "expertise": ["Software Engineering", "Distributed Systems", "Java"],
+       "source_urls": ["https://www.stacksync.com/blog/fourteen-months-of-zero-customers-the-origin-story-of-chargebee", "https://research.contrary.com/company/chargebee"]},
+      {"full_name": "Thiyagarajan T", "designation": "Co-founder & Architect",
+       "background": "Worked at Zoho before co-founding Chargebee; serves as architect.",
+       "education": [], "previous_companies": ["Zoho"],
+       "expertise": ["Software Engineering", "System Design"],
+       "source_urls": ["https://research.contrary.com/company/chargebee"]}
+    ]
+  },
+  {
+    "slug": "physicswallah", "name": "PhysicsWallah", "website": "https://www.pw.live", "domain": "pw.live",
+    "description": "Affordable test-prep and education platform that grew from a YouTube channel into online courses, offline centres and AI learning tools for JEE, NEET and more.",
+    "industry": "EdTech", "tags": ["education", "test prep", "online learning", "video"],
+    "headquarters": "Noida, Uttar Pradesh", "founded_year": 2020, "funding_stage": "Late stage",
+    "technologies": ["Android", "React", "Node.js", "LLMs", "Data Analysis"],
+    "source_urls": ["https://www.pw.live/faqs", "https://yourstory.com/2022/03/bootstrapped-edtech-startup-physicswallah-unicorn-youtube-channel", "https://www.businesstoday.in/amp/magazine/interview/story/how-prateek-maheshwari-built-one-of-indias-most-prominent-education-companies-547730-2026-08-06"],
+    "why_selected": "Massive-scale consumer edtech (video, live classes) with a mission of affordability.",
+    "founders": [
+      {"full_name": "Alakh Pandey", "designation": "Founder & CEO",
+       "background": "Dropped out of mechanical engineering at HBTI Kanpur; started PhysicsWallah as a YouTube channel in 2016 and leads academics.",
+       "education": ["HBTI Kanpur"], "previous_companies": [],
+       "expertise": ["Education", "Content", "Teaching"],
+       "source_urls": ["https://www.pw.live/faqs", "https://yourstory.com/2022/03/bootstrapped-edtech-startup-physicswallah-unicorn-youtube-channel"]},
+      {"full_name": "Prateek Maheshwari", "designation": "Co-founder",
+       "background": "Engineering graduate from IIT-BHU; joined Alakh Pandey and took charge of business operations and technology.",
+       "education": ["IIT BHU"], "previous_companies": [],
+       "expertise": ["Operations", "Product Management", "EdTech"],
+       "source_urls": ["https://yourstory.com/2022/03/bootstrapped-edtech-startup-physicswallah-unicorn-youtube-channel", "https://www.businesstoday.in/amp/magazine/interview/story/how-prateek-maheshwari-built-one-of-indias-most-prominent-education-companies-547730-2026-08-06"]}
+    ]
+  },
+  {
+    "slug": "niramai", "name": "NIRAMAI Health Analytix", "website": "https://www.niramai.com", "domain": "niramai.com",
+    "description": "Thermalytix: AI applied to thermal imaging for low-cost, radiation-free, privacy-aware early breast-cancer screening.",
+    "industry": "HealthTech", "tags": ["AI", "medical imaging", "cancer screening", "deep tech"],
+    "headquarters": "Bengaluru, Karnataka", "founded_year": 2016, "funding_stage": "Series A",
+    "technologies": ["Machine Learning", "Deep Learning", "Computer Vision", "Python"],
+    "source_urls": ["https://en.wikipedia.org/wiki/Geetha_Manjunath", "https://inc42.com/startups/how-niramai-is-helping-india-women-battle-deadly-breast-cancer-with-ai-driven-early-detection/", "https://frontiertech.niti.gov.in/story/harnessing-ai-and-thermal-imaging-for-early-breast-cancer-detection/"],
+    "why_selected": "Women-led applied-AI health startup with patented technology and real screening impact.",
+    "founders": [
+      {"full_name": "Geetha Manjunath", "designation": "Founder & CEO",
+       "background": "Computer scientist from IISc Bengaluru; senior director at Xerox Research before founding NIRAMAI in 2016.",
+       "education": ["IISc Bengaluru"], "previous_companies": ["Xerox Research", "HP"],
+       "expertise": ["Machine Learning", "Computer Vision", "Healthcare"],
+       "source_urls": ["https://en.wikipedia.org/wiki/Geetha_Manjunath", "https://www.outlookbusiness.com/enterprise/big-idea/early-warning-system-5709"]},
+      {"full_name": "Nidhi Mathur", "designation": "Co-founder & COO",
+       "background": "IIM Bangalore alumna and former HP colleague of Geetha Manjunath; was at Xerox India when the two conceived NIRAMAI.",
+       "education": ["IIM Bangalore"], "previous_companies": ["HP", "Xerox"],
+       "expertise": ["Operations", "Healthcare", "Strategy"],
+       "source_urls": ["https://www.outlookbusiness.com/enterprise/big-idea/early-warning-system-5709", "https://radiologybusiness.com/topics/medical-imaging/diagnostic-screening/breast-cancer-screening-startup-india-uses-ai-thermal-imaging-technology"]}
+    ]
+  },
+  {
+    "slug": "keploy", "name": "Keploy", "website": "https://keploy.io", "domain": "keploy.io",
+    "description": "Open-source, AI-native testing platform that records real API traffic and turns it into tests and data mocks automatically (uses eBPF).",
+    "industry": "Developer Tools", "tags": ["testing", "open source", "developer tools", "AI"],
+    "headquarters": "Bengaluru, Karnataka", "founded_year": 2021, "funding_stage": "Seed",
+    "technologies": ["Go", "Testing", "Open Source", "Kubernetes", "LLMs", "Developer Tools"],
+    "source_urls": ["https://keploy.io/about/", "https://inc42.com/company/keploy/people/", "https://osseu2024.sched.com/speaker/neha65"],
+    "why_selected": "Small open-source devtools team; great for contributors who want to work on Go and testing infra.",
+    "verification_status": "partially_verified",
+    "founders": [
+      {"full_name": "Neha Gupta", "designation": "Co-founder & CEO",
+       "background": "Worked as an engineer and product manager at Indian startups including Lenskart and FarEye before co-founding Keploy.",
+       "education": [], "previous_companies": ["Lenskart", "FarEye"],
+       "expertise": ["Product Management", "Testing", "Open Source"],
+       "source_urls": ["https://osseu2024.sched.com/speaker/neha65", "https://inc42.com/company/keploy/people/"]},
+      {"full_name": "Shubham Jain", "designation": "Co-founder",
+       "background": "Past roles reported at FarEye, Lenskart, XWiki, Amazon Web Services and IBM.",
+       "education": [], "previous_companies": ["FarEye", "Lenskart", "Amazon Web Services", "IBM"],
+       "expertise": ["Go", "Distributed Systems", "Testing"],
+       "source_urls": ["https://inc42.com/company/keploy/people/"], "verification_status": "partially_verified"}
+    ]
+  },
+  {
+    "slug": "clevertap", "name": "CleverTap", "website": "https://clevertap.com", "domain": "clevertap.com",
+    "description": "Customer engagement and retention platform: real-time analytics, segmentation and AI-driven messaging across push, SMS, email and in-app for consumer apps.",
+    "industry": "SaaS", "tags": ["B2B SaaS", "customer engagement", "analytics", "AI"],
+    "headquarters": "Mumbai, Maharashtra / Mountain View", "founded_year": 2013, "funding_stage": "Series D",
+    "technologies": ["Java", "Distributed Systems", "Data Engineering", "Machine Learning", "Kafka", "AWS"],
+    "source_urls": ["https://clevertap.com/about-us", "https://www.wikipedia.com/wiki/CleverTap", "https://yourstory.com/2021/06/product-roadmap-how-clevertap-used-ai-and-ml-to-he"],
+    "why_selected": "Real-time data systems at billions-of-events scale, engineering-led from Mumbai.",
+    "founders": [
+      {"full_name": "Sunil Thomas", "designation": "Co-founder & Executive Chairman",
+       "background": "Former CTO at InfoSpace and Network18; CEO of CleverTap for eight years before becoming Executive Chairman.",
+       "education": [], "previous_companies": ["InfoSpace", "Network18"],
+       "expertise": ["Distributed Systems", "Product Management", "B2B SaaS"],
+       "source_urls": ["https://clevertap.com/about-us", "https://wellfound.com/company/clevertap"], "verification_status": "partially_verified"},
+      {"full_name": "Suresh Kondamudi", "designation": "Co-founder & CTO",
+       "background": "IIT Madras alumnus; senior manager at Network18 before co-founding CleverTap.",
+       "education": ["IIT Madras"], "previous_companies": ["Network18"],
+       "expertise": ["Distributed Systems", "Data Engineering", "Java"],
+       "source_urls": ["https://clevertap.com/about-us", "https://wellfound.com/company/clevertap"], "verification_status": "partially_verified"},
+      {"full_name": "Anand Jain", "designation": "Co-founder & CMO",
+       "background": "Worked at Network18, Motorola and AT&T Wireless before co-founding CleverTap.",
+       "education": [], "previous_companies": ["Network18", "Motorola", "AT&T Wireless"],
+       "expertise": ["Growth Marketing", "Product Management"],
+       "source_urls": ["https://india.entrepreneur.com/en-in/technology/the-texting-tapper/334679", "https://wellfound.com/company/clevertap"], "verification_status": "partially_verified"}
+    ]
+  }
+]

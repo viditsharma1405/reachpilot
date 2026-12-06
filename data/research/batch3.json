@@ -1,0 +1,89 @@
+[
+  {
+    "slug": "rocketlane", "name": "Rocketlane", "website": "https://www.rocketlane.com", "domain": "rocketlane.com",
+    "description": "Professional services automation platform for customer onboarding and implementation projects, with AI features for project delivery.",
+    "industry": "SaaS", "tags": ["B2B SaaS", "customer onboarding", "workflow automation", "AI"],
+    "headquarters": "Chennai, Tamil Nadu", "founded_year": 2020, "funding_stage": "Series C",
+    "technologies": ["React", "TypeScript", "Java", "LLMs", "REST APIs"],
+    "source_urls": ["https://techcrunch.com/2024/06/25/rocketlane-snags-24m-to-bring-ai-led-experiences-for-professional-services-teams", "https://rocketlane.com/press/rocketlane-raises-24-million-in-series-b-funding", "https://yourstory.com/2022/02/rocketlane-saas-startup-unified-workspace-brands-slack-gogle-docs"],
+    "why_selected": "Second-time founders (ex-Freshworks) building global SaaS from Chennai.",
+    "founders": [
+      {"full_name": "Srikrishnan Ganesan", "designation": "Co-founder & CEO",
+       "background": "Previously co-founded Konotor (in-app messaging), acquired by Freshworks and run as Freshchat; executive at Freshworks before starting Rocketlane in 2020.",
+       "education": [], "previous_companies": ["Konotor", "Freshworks"],
+       "expertise": ["Product Management", "B2B SaaS", "Sales"],
+       "source_urls": ["https://techcrunch.com/2024/06/25/rocketlane-snags-24m-to-bring-ai-led-experiences-for-professional-services-teams", "https://yourstory.com/2022/02/rocketlane-saas-startup-unified-workspace-brands-slack-gogle-docs"]},
+      {"full_name": "Vignesh Girishankar", "designation": "Co-founder",
+       "background": "Co-founder of Konotor (acquired by Freshworks) and ex-Freshworks before co-founding Rocketlane.",
+       "education": [], "previous_companies": ["Konotor", "Freshworks"], "expertise": ["B2B SaaS", "Product Management"],
+       "source_urls": ["https://techcrunch.com/2024/06/25/rocketlane-snags-24m-to-bring-ai-led-experiences-for-professional-services-teams"]},
+      {"full_name": "Deepak Bala", "designation": "Co-founder",
+       "background": "Co-founder of Konotor (acquired by Freshworks) and ex-Freshworks before co-founding Rocketlane.",
+       "education": [], "previous_companies": ["Konotor", "Freshworks"], "expertise": ["Software Engineering", "B2B SaaS"],
+       "source_urls": ["https://techcrunch.com/2024/06/25/rocketlane-snags-24m-to-bring-ai-led-experiences-for-professional-services-teams"]}
+    ]
+  },
+  {
+    "slug": "ultrahuman", "name": "Ultrahuman", "website": "https://www.ultrahuman.com", "domain": "ultrahuman.com",
+    "description": "Consumer health-tech company making the Ultrahuman Ring and metabolic-health wearables, with an app that turns sensor data into health insights.",
+    "industry": "HealthTech", "tags": ["wearables", "health", "consumer hardware", "fitness"],
+    "headquarters": "Bengaluru, Karnataka", "founded_year": 2019, "funding_stage": "Series C",
+    "technologies": ["Embedded Systems", "Data Science", "Machine Learning", "MongoDB", "Android", "iOS"],
+    "source_urls": ["https://www.wikiwand.com/en/articles/Ultrahuman", "https://tryterra.co/blog/startup-spotlight-ultrahuman", "https://mongodb.com/company/blog/innovation/ultrahuman-mongodb-partner-raise-fitness-awareness"],
+    "why_selected": "Hardware + software + data company shipping globally from Bengaluru.",
+    "founders": [
+      {"full_name": "Mohit Kumar", "designation": "Co-founder & CEO",
+       "background": "Co-founded Runnr (Roadrunnr), a hyperlocal logistics startup acquired by Zomato in 2017, where he then led food-delivery operations.",
+       "education": [], "previous_companies": ["Runnr", "Zomato"],
+       "expertise": ["Consumer hardware", "Operations", "Product Management"],
+       "source_urls": ["https://startuptalky.com/ultrahuman-success-story/", "https://bsppd.business-standard.com/article/technology/how-a-brazilian-jiu-jitsu-buff-and-a-biohacker-built-fitness-biz-ultrahuman-122070501358_1.html"]},
+      {"full_name": "Vatsal Singhal", "designation": "Co-founder & CTO",
+       "background": "Co-founded Runnr with Mohit Kumar; after the Zomato acquisition was in charge of product and engineering.",
+       "education": [], "previous_companies": ["Runnr", "Zomato"],
+       "expertise": ["Software Engineering", "Data Science", "Embedded Systems"],
+       "source_urls": ["https://tryterra.co/authors/vatsal-singhal", "https://startuptalky.com/ultrahuman-success-story/"]}
+    ]
+  },
+  {
+    "slug": "scaler", "name": "Scaler", "website": "https://www.scaler.com", "domain": "scaler.com",
+    "description": "Tech upskilling company (Scaler Academy, InterviewBit, Scaler School of Technology) offering structured programmes in software engineering, data science and AI.",
+    "industry": "EdTech", "tags": ["upskilling", "education", "software engineering", "careers"],
+    "headquarters": "Bengaluru, Karnataka", "founded_year": 2015, "funding_stage": "Series C",
+    "technologies": ["Ruby", "React", "Python", "Machine Learning", "Data Science"],
+    "source_urls": ["https://blogs.iiit.ac.in/scaler/", "https://en.wikipedia.org/wiki/Scaler_(company)", "https://india.entrepreneur.com/en-in/entrepreneurs/bridging-the-skilling-gap/468550"],
+    "why_selected": "Engineers building for engineers; strong ties to the Indian developer community.",
+    "founders": [
+      {"full_name": "Abhimanyu Saxena", "designation": "Co-founder",
+       "background": "IIIT Hyderabad alumnus. Led the engineering team that built Fab.com's front end in New York before co-founding InterviewBit and Scaler.",
+       "education": ["IIIT Hyderabad"], "previous_companies": ["Fab.com"],
+       "expertise": ["Software Engineering", "Education", "Product Management"],
+       "source_urls": ["https://blogs.iiit.ac.in/scaler/", "https://yourstory.com/ys-life/rapid-fire-with-abhimanyu-saxena-co-founder-scaler-interviewbit"]},
+      {"full_name": "Anshuman Singh", "designation": "Co-founder",
+       "background": "IIIT Hyderabad alumnus. Technical team lead at Facebook in the US, where he helped build and scale Facebook chat and Messenger.",
+       "education": ["IIIT Hyderabad"], "previous_companies": ["Facebook"],
+       "expertise": ["Distributed Systems", "Software Engineering", "Education"],
+       "source_urls": ["https://blogs.iiit.ac.in/scaler/", "https://en.wikipedia.org/wiki/Scaler_(company)"]}
+    ]
+  },
+  {
+    "slug": "zepto", "name": "Zepto", "website": "https://www.zeptonow.com", "domain": "zeptonow.com",
+    "description": "Quick-commerce app delivering groceries and essentials in about 10 minutes from a network of dark stores. Y Combinator alumnus.",
+    "industry": "Consumer Tech", "tags": ["quick commerce", "e-commerce", "logistics", "consumer"],
+    "headquarters": "Mumbai, Maharashtra", "founded_year": 2021, "funding_stage": "Late stage (pre-IPO)",
+    "technologies": ["Data Science", "Machine Learning", "Android", "iOS", "Distributed Systems", "Kafka"],
+    "source_urls": ["https://research.contrary.com/company/zepto", "https://www.businesstoday.in/amp/magazine/deep-dive/story/zepto-how-two-stanford-dropouts-disrupted-the-quick-commerce-space-taking-on-biggies-like-blinkit-and-bigbasket-412291-2024-01-08", "https://india.entrepreneur.com/en-in/entrepreneurs/teenagers-make-it-quick/416948"],
+    "why_selected": "Extreme-speed consumer logistics; high ownership for young engineers.",
+    "founders": [
+      {"full_name": "Aadit Palicha", "designation": "Co-founder & CEO",
+       "background": "Stanford dropout. Started KiranaKart in 2020 before pivoting to Zepto's dark-store model in 2021; leads operations, finance and growth.",
+       "education": ["Stanford University"], "previous_companies": ["KiranaKart"],
+       "expertise": ["Operations", "Growth Marketing", "E-commerce"],
+       "source_urls": ["https://www.businesstoday.in/amp/magazine/deep-dive/story/zepto-how-two-stanford-dropouts-disrupted-the-quick-commerce-space-taking-on-biggies-like-blinkit-and-bigbasket-412291-2024-01-08"]},
+      {"full_name": "Kaivalya Vohra", "designation": "Co-founder & CTO",
+       "background": "Stanford dropout; leads technology, product and data science at Zepto.",
+       "education": ["Stanford University"], "previous_companies": ["KiranaKart"],
+       "expertise": ["Software Engineering", "Data Science", "Product Management"],
+       "source_urls": ["https://yourstory.com/2022/05/zepto-bets-cafes-better-margins/amp", "https://research.contrary.com/company/zepto"]}
+    ]
+  }
+]

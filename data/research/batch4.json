@@ -1,0 +1,70 @@
+[
+  {
+    "slug": "truefoundry", "name": "TrueFoundry", "website": "https://www.truefoundry.com", "domain": "truefoundry.com",
+    "description": "Platform for deploying and operating ML models, LLMs and AI agents on a company's own cloud or Kubernetes, including an AI gateway and fine-tuning workflows.",
+    "industry": "AI / ML", "tags": ["MLOps", "LLMs", "AI infrastructure", "Kubernetes"],
+    "headquarters": "Bengaluru, Karnataka / San Francisco", "founded_year": 2021, "funding_stage": "Series A",
+    "technologies": ["MLOps", "Kubernetes", "Python", "LLMs", "AWS", "GCP", "Docker"],
+    "source_urls": ["https://www.truefoundry.com/about", "https://techcrunch.com/2022/09/19/meta-alumni-startup-truefoundry-seed-funding-sequoia-surge-machine-learning/", "https://techcrunch.com/2025/02/06/intel-capital-fuels-truefoundrys-19m-funding-to-help-boost-ai-deployments-at-scale/"],
+    "why_selected": "Ex-Meta infra founders; LLM/MLOps infrastructure work with a large Bengaluru team.",
+    "founders": [
+      {"full_name": "Nikunj Bajaj", "designation": "Co-founder & CEO",
+       "background": "IIT Kharagpur alumnus. Worked at Meta, where he and Abhishek Choudhary built AI infrastructure serving over a billion users.",
+       "education": ["IIT Kharagpur"], "previous_companies": ["Meta"],
+       "expertise": ["Machine Learning", "MLOps", "LLMs"],
+       "source_urls": ["https://www.truefoundry.com/about", "https://techcrunch.com/2022/09/19/meta-alumni-startup-truefoundry-seed-funding-sequoia-surge-machine-learning/"]},
+      {"full_name": "Abhishek Choudhary", "designation": "Co-founder & CTO",
+       "background": "IIT Kharagpur alumnus. Software engineer at Facebook/Meta who rose to Senior Staff Engineer in infrastructure and led work in the Videos organisation.",
+       "education": ["IIT Kharagpur"], "previous_companies": ["Meta"],
+       "expertise": ["Distributed Systems", "Kubernetes", "MLOps"],
+       "source_urls": ["https://truefoundry.com/careers", "https://techcrunch.com/2022/09/19/meta-alumni-startup-truefoundry-seed-funding-sequoia-surge-machine-learning/"]},
+      {"full_name": "Anuraag Gutgutia", "designation": "Co-founder & COO",
+       "background": "IIT Kharagpur batchmate of the other founders. Previously in the CEO office and VP of Portfolio Management at WorldQuant.",
+       "education": ["IIT Kharagpur"], "previous_companies": ["WorldQuant"],
+       "expertise": ["Operations", "Data Analysis", "Strategy"],
+       "source_urls": ["https://www.truefoundry.com/about", "https://techcrunch.com/2022/09/19/meta-alumni-startup-truefoundry-seed-funding-sequoia-surge-machine-learning/"]}
+    ]
+  },
+  {
+    "slug": "gnani-ai", "name": "Gnani.ai", "website": "https://www.gnani.ai", "domain": "gnani.ai",
+    "description": "Voice-first generative AI for customer service: speech recognition and voice agents in Indian and global languages, including the Inya VoiceOS voice-to-voice model.",
+    "industry": "AI / ML", "tags": ["speech AI", "voice agents", "Indian languages", "contact centre"],
+    "headquarters": "Bengaluru, Karnataka", "founded_year": 2016, "funding_stage": "Series B",
+    "technologies": ["Speech AI", "NLP", "LLMs", "Deep Learning", "Python"],
+    "source_urls": ["https://business-standard.com/technology/tech-news/gnani-ai-on-a-mission-to-enhance-customer-experience-using-voice-first-ai-124073101094_1.html", "https://analyticsindiamag.com/ai-news/bengaluru-based-gnaniai-announces-10-mn-series-b-funding-to-scale-globally", "https://indiaai.gov.in/startup/gnani-ai"],
+    "why_selected": "Indian-language voice AI built in-house; a selected IndiaAI foundation-model startup.",
+    "founders": [
+      {"full_name": "Ganesh Gopalan", "designation": "Co-founder & CEO",
+       "background": "Spent years scaling tech businesses at companies including Texas Instruments, IBM and Aricent before co-founding Gnani.ai in 2016.",
+       "education": [], "previous_companies": ["Texas Instruments", "IBM", "Aricent"],
+       "expertise": ["Speech AI", "Product Management", "Sales"],
+       "source_urls": ["https://business-standard.com/technology/tech-news/gnani-ai-on-a-mission-to-enhance-customer-experience-using-voice-first-ai-124073101094_1.html"], "verification_status": "partially_verified"},
+      {"full_name": "Ananth Nagaraj", "designation": "Co-founder & CTO",
+       "background": "Co-founded Gnani.ai in 2016 after years in the tech industry (Texas Instruments, IBM and Aricent are cited for the founding team). Detailed individual history not verified.",
+       "education": [], "previous_companies": [],
+       "expertise": ["Speech AI", "Deep Learning"],
+       "source_urls": ["https://business-standard.com/technology/tech-news/gnani-ai-on-a-mission-to-enhance-customer-experience-using-voice-first-ai-124073101094_1.html"], "verification_status": "partially_verified"}
+    ]
+  },
+  {
+    "slug": "plum", "name": "Plum", "website": "https://www.plumhq.com", "domain": "plumhq.com",
+    "description": "Employee health insurance and benefits platform for startups and SMEs, with a digital-first claims and healthcare experience.",
+    "industry": "Fintech", "tags": ["insurtech", "health insurance", "employee benefits", "B2B"],
+    "headquarters": "Bengaluru, Karnataka", "founded_year": 2019, "funding_stage": "Series B",
+    "technologies": ["React", "Node.js", "Python", "Data Analysis", "Android", "iOS"],
+    "source_urls": ["https://yourstory.com/2021/05/google-freshworks-execs-startup-plum-insurance-health-insurance", "https://india.entrepreneur.com/news-and-trends/plum-insurance-raises-inr-193-cr-in-series-b-led-by-peak-xv/503678", "https://dealroom.co/companies/plumhq/"],
+    "why_selected": "Fintech meets health; customer-obsessed product culture with ex-Google/Freshworks founders.",
+    "founders": [
+      {"full_name": "Abhishek Poddar", "designation": "Co-founder & CEO",
+       "background": "IIT Kanpur and Stanford GSB alumnus. Worked at McKinsey and Google (part of Google Pay's NFC payments launch in the US); co-founded HyperTrack and RentZeal.",
+       "education": ["IIT Kanpur", "Stanford University"], "previous_companies": ["McKinsey", "Google", "HyperTrack"],
+       "expertise": ["Payments", "Product Management", "Insurtech"],
+       "source_urls": ["https://dealroom.co/companies/plumhq/", "https://yourstory.com/2021/05/google-freshworks-execs-startup-plum-insurance-health-insurance"]},
+      {"full_name": "Saurabh Arora", "designation": "Co-founder & CTO",
+       "background": "Head of Product at Freshworks after his startup Airwoot was acquired by Freshworks. Studied at the Technical University of Denmark and KTH Royal Institute of Technology; worked at I2R Singapore.",
+       "education": ["Technical University of Denmark", "KTH Royal Institute of Technology"], "previous_companies": ["Airwoot", "Freshworks"],
+       "expertise": ["Product Management", "Machine Learning", "Software Engineering"],
+       "source_urls": ["https://yourstory.com/2021/05/google-freshworks-execs-startup-plum-insurance-health-insurance", "https://wellfound.com/company/plumhq"], "verification_status": "partially_verified"}
+    ]
+  }
+]

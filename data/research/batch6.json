@@ -1,0 +1,55 @@
+[
+  {
+    "slug": "cred", "name": "CRED", "website": "https://cred.club", "domain": "cred.club",
+    "description": "Members-only platform for creditworthy individuals: credit-card bill payments with rewards, plus payments, lending and commerce products built on that trust.",
+    "industry": "Fintech", "tags": ["payments", "consumer fintech", "credit", "UPI"],
+    "headquarters": "Bengaluru, Karnataka", "founded_year": 2018, "funding_stage": "Late stage",
+    "technologies": ["Payments", "Android", "iOS", "Kotlin", "Distributed Systems", "UI/UX Design"],
+    "source_urls": ["https://en.wikipedia.org/wiki/Kunal_Shah", "https://www.wikipedia.com/wiki/CRED", "https://india.entrepreneur.com/entrepreneurs/the-incredibles-behind-the-kunal-shah-you-know/342764"],
+    "why_selected": "Design-led consumer fintech known for product craft and high hiring bar.",
+    "founders": [
+      {"full_name": "Kunal Shah", "designation": "Founder & CEO",
+       "background": "BA in Philosophy from Wilson College, Mumbai; left an MBA at NMIMS. Co-founded Freecharge in 2010 (acquired by Snapdeal in 2015) before founding CRED in 2018.",
+       "education": ["Wilson College, Mumbai", "NMIMS"], "previous_companies": ["Freecharge", "Snapdeal"],
+       "expertise": ["Consumer fintech", "Product Management", "Growth Marketing"],
+       "source_urls": ["https://en.wikipedia.org/wiki/Kunal_Shah", "https://startuptalky.com/kunal-shah-success-story"]}
+    ]
+  },
+  {
+    "slug": "whatfix", "name": "Whatfix", "website": "https://whatfix.com", "domain": "whatfix.com",
+    "description": "AI-native digital adoption platform: in-app guidance, product analytics, simulation training and agents that help employees and customers use enterprise software.",
+    "industry": "SaaS", "tags": ["B2B SaaS", "digital adoption", "enterprise software", "AI agents"],
+    "headquarters": "Bengaluru, Karnataka / San Jose", "founded_year": 2014, "funding_stage": "Series E",
+    "technologies": ["JavaScript", "React", "Java", "Data Analysis", "AI Agents"],
+    "source_urls": ["https://whatfix.com/about-us/", "https://whatfix.com/newsroom/press-releases/whatfix-names-co-founder-vara-kumar-as-chief-executive-officer/", "https://visionfund.com/insights/whatfix-digital-adoption-platform"],
+    "why_selected": "Global enterprise SaaS with most engineering in Bengaluru; SoftBank-backed.",
+    "founders": [
+      {"full_name": "Vara Kumar Namburu", "designation": "Co-founder & CEO",
+       "background": "Met co-founder Khadim Batti while both worked at Huawei in India in the early 2000s; they first built SearchEnabler (2010) before pivoting to Whatfix. Appointed CEO in September 2026.",
+       "education": [], "previous_companies": ["Huawei", "SearchEnabler"],
+       "expertise": ["Software Engineering", "Product Management", "B2B SaaS"],
+       "source_urls": ["https://whatfix.com/newsroom/press-releases/whatfix-names-co-founder-vara-kumar-as-chief-executive-officer/", "https://yourstory.com/2026/09/vara-kumar-appointed-as-ceo-whatfix-khadim-batti"]}
+    ]
+  },
+  {
+    "slug": "simplismart", "name": "Simplismart", "website": "https://simplismart.ai", "domain": "simplismart.ai",
+    "description": "Inference and MLOps platform that runs generative-AI models faster and on fewer GPUs, across cloud and on-premise infrastructure. Backed by Nvidia and Accel.",
+    "industry": "AI / ML", "tags": ["AI inference", "MLOps", "GPU optimisation", "LLMs"],
+    "headquarters": "Bengaluru, Karnataka", "founded_year": 2022, "funding_stage": "Series B",
+    "technologies": ["MLOps", "LLMs", "Kubernetes", "Python", "C++", "PyTorch"],
+    "source_urls": ["https://techcrunch.com/2026/10/27/nvidia-backs-indian-startup-helping-companies-run-ai-models-with-fewer-gpus", "https://analyticsindiamag.com/ai-news/bengaluru-ai-startup-simplismart-raises-14-mn-in-nvidia-backed-round", "https://siliconangle.com/2024/10/17/simplismart-raises-7m-help-enterprises-run-ai-models-rapid-inference-full-control/"],
+    "why_selected": "Low-level performance engineering for LLM inference, built in Bengaluru.",
+    "founders": [
+      {"full_name": "Amritanshu Jain", "designation": "Co-founder & CEO",
+       "background": "Co-founded Simplismart in 2022. The founding team is described as former Oracle and Google engineers (per-founder employer not verified).",
+       "education": [], "previous_companies": [],
+       "expertise": ["MLOps", "LLMs", "Distributed Systems"],
+       "source_urls": ["https://techcrunch.com/2026/10/27/nvidia-backs-indian-startup-helping-companies-run-ai-models-with-fewer-gpus", "https://analyticsindiamag.com/ai-news-updates/ex-oracle-and-google-engineers-ai-startup-raises-7-mn-funding-from-accel/"], "verification_status": "partially_verified"},
+      {"full_name": "Devansh Ghatak", "designation": "Co-founder",
+       "background": "Co-founded Simplismart in 2022. The founding team is described as former Oracle and Google engineers (per-founder employer not verified).",
+       "education": [], "previous_companies": [],
+       "expertise": ["MLOps", "PyTorch", "Machine Learning"],
+       "source_urls": ["https://techcrunch.com/2026/10/27/nvidia-backs-indian-startup-helping-companies-run-ai-models-with-fewer-gpus"], "verification_status": "partially_verified"}
+    ]
+  }
+]

@@ -1,0 +1,75 @@
+[
+  {
+    "slug": "smallcase", "name": "smallcase", "website": "https://www.smallcase.com", "domain": "smallcase.com",
+    "description": "Investment platform and infrastructure for model portfolios of stocks and ETFs (smallcases), distributed through brokers and fintech apps via its Gateway APIs.",
+    "industry": "Fintech", "tags": ["investing", "wealth", "APIs", "B2B2C"],
+    "headquarters": "Bengaluru, Karnataka", "founded_year": 2015, "funding_stage": "Series C",
+    "technologies": ["Node.js", "React", "REST APIs", "Data Analysis", "AWS"],
+    "source_urls": ["https://www.smallcase.com/about", "https://yourstory.com/2021/10/turning-point-smallcase-zerodha-stock-trading", "https://ibsintelligence.com/ibsi-news/transforming-investment-interview-with-vasanth-kamath-ceo-of-smallcase/"],
+    "why_selected": "Investing infrastructure with both consumer and API products; IIT Kharagpur founding team.",
+    "founders": [
+      {"full_name": "Vasanth Kamath", "designation": "Founder & CEO",
+       "background": "IIT Kharagpur graduate; founded smallcase in 2015 with two IIT Kharagpur hostel-mates.",
+       "education": ["IIT Kharagpur"], "previous_companies": [],
+       "expertise": ["Investing", "Product Management", "Fintech"],
+       "source_urls": ["https://www.smallcase.com/about", "https://yourstory.com/2021/10/turning-point-smallcase-zerodha-stock-trading"]},
+      {"full_name": "Anugrah Shrivastava", "designation": "Co-founder",
+       "background": "IIT Kharagpur graduate and co-founder of smallcase.",
+       "education": ["IIT Kharagpur"], "previous_companies": [],
+       "expertise": ["Investing", "Fintech"],
+       "source_urls": ["https://www.smallcase.com/about", "https://india.entrepreneur.com/en-in/entrepreneurs/smallcase-is-a-new-way-of-investing-in-stock-market/345821"]},
+      {"full_name": "Rohan Gupta", "designation": "Co-founder",
+       "background": "IIT Kharagpur graduate and co-founder of smallcase.",
+       "education": ["IIT Kharagpur"], "previous_companies": [],
+       "expertise": ["Investing", "Fintech"],
+       "source_urls": ["https://www.smallcase.com/about", "https://india.entrepreneur.com/en-in/entrepreneurs/smallcase-is-a-new-way-of-investing-in-stock-market/345821"]}
+    ]
+  },
+  {
+    "slug": "rapido", "name": "Rapido", "website": "https://www.rapido.bike", "domain": "rapido.bike",
+    "description": "Ride-hailing platform that pioneered bike taxis in India, now spanning auto-rickshaws, cabs and deliveries, with a subscription (zero-commission) model for drivers.",
+    "industry": "Consumer Tech", "tags": ["mobility", "ride-hailing", "marketplace", "consumer"],
+    "headquarters": "Bengaluru, Karnataka", "founded_year": 2015, "funding_stage": "Series E",
+    "technologies": ["Android", "Go", "Java", "Data Science", "Distributed Systems", "Kafka"],
+    "source_urls": ["https://wikiwand.com/en/articles/Rapido_(company)", "https://www.businesstoday.in/amp/magazine/deep-dive/story/how-rapido-has-disrupted-the-ride-hailing-business-with-its-unique-business-model-and-offerings-412236-2024-01-08", "https://westbridgecap.com/people/founder/pavan-guntupalli"],
+    "why_selected": "Marketplace + real-time dispatch problems at massive scale in Tier-1 and Tier-2 India.",
+    "founders": [
+      {"full_name": "Aravind Sanka", "designation": "Co-founder",
+       "background": "Mechanical engineering graduate (sources conflict between IIT Bhubaneswar and IIT Kharagpur). Co-founded theKarrier, a goods-transport aggregator, before pivoting to Rapido in 2015.",
+       "education": [], "previous_companies": ["theKarrier"],
+       "expertise": ["Operations", "Mobility", "Product Management"],
+       "source_urls": ["https://startuptalky.com/aravind-sanka-success-story/", "https://www.outlookbusiness.com/magazine/we-think-about-the-rider-more-than-any-other-company-rapido-co-founder-aravind-sanka"], "verification_status": "partially_verified"},
+      {"full_name": "Pavan Guntupalli", "designation": "Co-founder",
+       "background": "B.Tech in Electronics and Electrical Communication from IIT Kharagpur; software developer at Samsung and co-founder of Roppen Labs before Rapido.",
+       "education": ["IIT Kharagpur"], "previous_companies": ["Samsung", "Roppen Labs", "theKarrier"],
+       "expertise": ["Software Engineering", "Mobility", "Operations"],
+       "source_urls": ["https://westbridgecap.com/people/founder/pavan-guntupalli", "https://www.dnaindia.com/business/report-meet-man-iitian-who-faced-75-rejections-then-built-rs-93500000000-company-that-competes-with-uber-ola-he-is-3168055"]},
+      {"full_name": "Rishikesh SR", "designation": "Co-founder",
+       "background": "BE in Computer and Information Sciences from PES University; co-founded theKarrier and then Rapido.",
+       "education": ["PES University"], "previous_companies": ["theKarrier"],
+       "expertise": ["Software Engineering", "Product Management"],
+       "source_urls": ["https://startuptalky.com/rapido-success-story/"], "verification_status": "partially_verified"}
+    ]
+  },
+  {
+    "slug": "neysa", "name": "Neysa", "website": "https://neysa.ai", "domain": "neysa.ai",
+    "description": "AI cloud (GPU cloud) company: Velocis platform to train, fine-tune and deploy AI workloads on GPUs hosted in India, plus AI-ops and security tooling.",
+    "industry": "AI / ML", "tags": ["AI infrastructure", "GPU cloud", "MLOps", "sovereign AI"],
+    "headquarters": "Mumbai, Maharashtra", "founded_year": 2023, "funding_stage": "Series A",
+    "technologies": ["Kubernetes", "MLOps", "Linux", "Docker", "LLMs", "Observability"],
+    "source_urls": ["https://techcrunch.com/2024/10/21/indias-neysa-bags-30m-to-compete-with-global-ai-hyperscalers", "https://business-standard.com/companies/start-ups/sharad-sanghi-s-neysa-raises-20mn-in-seed-funding-led-by-matrix-partners-124040901008_1.html", "https://india.entrepreneur.com/technology/architect-of-the-ai-native-future/494416"],
+    "why_selected": "Infrastructure for India's AI compute build-out by a veteran data-centre founder.",
+    "founders": [
+      {"full_name": "Sharad Sanghi", "designation": "Co-founder & CEO",
+       "background": "Founded Netmagic, a pioneering Indian data-centre company, in 1998; co-founded Neysa in 2023.",
+       "education": [], "previous_companies": ["Netmagic", "NTT"],
+       "expertise": ["Cloud infrastructure", "Data centres", "Kubernetes"],
+       "source_urls": ["https://india.entrepreneur.com/technology/architect-of-the-ai-native-future/494416", "https://business-standard.com/companies/start-ups/sharad-sanghi-s-neysa-raises-20mn-in-seed-funding-led-by-matrix-partners-124040901008_1.html"]},
+      {"full_name": "Anindya Das", "designation": "Co-founder & CTO",
+       "background": "Worked with Sharad Sanghi for over two decades, starting at Netmagic, before co-founding Neysa.",
+       "education": [], "previous_companies": ["Netmagic"],
+       "expertise": ["Cloud infrastructure", "Linux", "Distributed Systems"],
+       "source_urls": ["https://india.entrepreneur.com/technology/architect-of-the-ai-native-future/494416"], "verification_status": "partially_verified"}
+    ]
+  }
+]
