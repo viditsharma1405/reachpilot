@@ -48,6 +48,45 @@ class ParsedResume:
 
 
 # ---------------------------------------------------------------- text extraction
+LINKEDIN_RE = re.compile(r"^https?://([a-z]{2,3}\.)?(www\.)?linkedin\.com/in/([A-Za-z0-9_%-]+)", re.I)
+GITHUB_RE = re.compile(r"^https?://(www\.)?github\.com/([A-Za-z0-9-]+)(/|$)", re.I)
+_GITHUB_RESERVED = {"orgs", "features", "about", "topics", "settings", "login", "sponsors", "marketplace"}
+
+
+def extract_link_urls(data: bytes) -> list[str]:
+    """URLs from the PDF's clickable link annotations, ordered by position (page, then top-to-bottom).
+
+    Many resume templates show only an icon or the word "LinkedIn"/"GitHub" and attach the
+    real URL as a hyperlink, so the URL never appears in the text layer."""
+    try:
+        doc = fitz.open(stream=data, filetype="pdf")
+    except Exception:
+        return []
+    found: list[tuple[int, float, str]] = []
+    try:
+        for i, page in enumerate(doc):
+            for link in page.get_links():
+                uri = (link.get("uri") or "").strip()
+                if uri.lower().startswith(("http://", "https://", "www.", "linkedin.com", "github.com")):
+                    rect = link.get("from")
+                    found.append((i, rect.y0 if rect is not None else 0.0, uri))
+    finally:
+        doc.close()
+    return [u for _, _, u in sorted(found)]
+
+
+def profile_links(urls: list[str]) -> tuple[str, str]:
+    """Pick (linkedin_url, github_url) from candidate URLs. Earlier (header) links win."""
+    linkedin = github = ""
+    for raw in urls:
+        u = raw if raw.lower().startswith("http") else "https://" + raw
+        if not linkedin and (m := LINKEDIN_RE.match(u)):
+            linkedin = f"https://www.linkedin.com/in/{m.group(3)}"
+        if not github and (m := GITHUB_RE.match(u)) and m.group(2).lower() not in _GITHUB_RESERVED:
+            github = f"https://github.com/{m.group(2)}"  # profile, even if the link was to a repo
+    return linkedin, github
+
+
 def extract_text(data: bytes, max_bytes: int) -> str:
     if not data:
         raise ResumeError("The uploaded file is empty.")
@@ -245,10 +284,8 @@ def heuristic_parse(text: str) -> ParsedResume:
         if re.fullmatch(r"[A-Za-z][A-Za-z.' -]{2,50}", line) and 1 < len(line.split()) <= 4:
             pr.name = line.title() if line.isupper() else line
             break
-    if m := re.search(r"(https?://)?(www\.)?linkedin\.com/in/[A-Za-z0-9_-]+/?", text):
-        pr.linkedin_url = m.group(0) if m.group(0).startswith("http") else "https://" + m.group(0)
-    if m := re.search(r"(https?://)?(www\.)?github\.com/[A-Za-z0-9_-]+/?", text):
-        pr.github_url = m.group(0) if m.group(0).startswith("http") else "https://" + m.group(0)
+    text_urls = re.findall(r"(?:https?://)?(?:[a-z]{2,3}\.)?(?:www\.)?(?:linkedin\.com/in/[A-Za-z0-9_%-]+|github\.com/[A-Za-z0-9-]+)", text, re.I)
+    pr.linkedin_url, pr.github_url = profile_links(text_urls)
 
     pr.education = _parse_education(sections.get("education", []))
     pr.experience = _parse_experience(sections.get("experience", []))
@@ -346,6 +383,10 @@ def llm_parse(text: str) -> tuple[_LLMResume, list[str]]:
 def parse_resume(data: bytes, max_bytes: int, use_llm: bool = True) -> ParsedResume:
     text = extract_text(data, max_bytes)
     result = heuristic_parse(text)
+    # Hyperlinks behind "LinkedIn"/"GitHub" labels or icons take priority over URLs typed in the text.
+    link_li, link_gh = profile_links(extract_link_urls(data))
+    result.linkedin_url = link_li or result.linkedin_url
+    result.github_url = link_gh or result.github_url
     if not use_llm:
         return result
     try:

@@ -172,3 +172,45 @@ def test_resume_without_a_section_keeps_existing_section(client, auth):
                     files={"file": ("np.pdf", make_pdf(no_projects), "application/pdf")}).json()
     assert any(x["name"].startswith("AgentDesk") for x in d["profile"]["projects"])  # kept, not wiped
     assert "projects" in d["kept_sections"]
+
+
+# ---------------------------------------------------------------- profile links hidden behind labels/icons
+def _linked_resume_pdf() -> bytes:
+    import pymupdf
+    doc = pymupdf.open()
+    page = doc.new_page()
+    page.insert_text((50, 60), "Meera Iyer", fontsize=16)
+    page.insert_text((50, 80), "+91 98xxxxxx10 | meera@example.org | GitHub | LinkedIn", fontsize=9)
+    gh = page.search_for("GitHub")[0]
+    li = page.search_for("LinkedIn")[0]
+    page.insert_link({"kind": pymupdf.LINK_URI, "from": gh, "uri": "https://github.com/meera-iyer"})
+    page.insert_link({"kind": pymupdf.LINK_URI, "from": li, "uri": "https://in.linkedin.com/in/meera-iyer-07/"})
+    body = ("EDUCATION\nIIT Bombay | B.Tech in Computer Science | 2022 - 2026\n\nPROJECTS\n"
+            "Ledgerly - expense tracker\n- Built with Python, FastAPI and PostgreSQL. Code\n\nSKILLS\nPython, FastAPI, PostgreSQL\n")
+    page.insert_textbox(pymupdf.Rect(50, 100, 560, 700), body, fontsize=9)
+    code = page.search_for("Code")[0]  # a project repo link lower down (someone else's org)
+    page.insert_link({"kind": pymupdf.LINK_URI, "from": code, "uri": "https://github.com/some-org/ledgerly"})
+    data = doc.tobytes()
+    doc.close()
+    return data
+
+
+def test_linkedin_and_github_read_from_pdf_hyperlinks(client, auth):
+    from app.services.resume_parser import parse_resume
+    data = _linked_resume_pdf()
+    parsed = parse_resume(data, 5_000_000, use_llm=False)
+    assert "linkedin.com" not in parsed.text and "github.com" not in parsed.text  # only labels in the text
+    assert parsed.linkedin_url == "https://www.linkedin.com/in/meera-iyer-07"
+    assert parsed.github_url == "https://github.com/meera-iyer"  # header link wins over the repo link
+    r = client.post("/api/profile/resume", headers=auth, files={"file": ("cv.pdf", data, "application/pdf")})
+    p = r.json()["profile"]
+    assert p["linkedin_url"] == "https://www.linkedin.com/in/meera-iyer-07"
+    assert p["github_url"] == "https://github.com/meera-iyer"
+
+
+def test_profile_urls_typed_in_text_still_work():
+    from app.services.resume_parser import parse_resume
+    from tests.sample_resume import make_pdf
+    parsed = parse_resume(make_pdf(), 5_000_000, use_llm=False)
+    assert parsed.linkedin_url == "https://www.linkedin.com/in/aarav-sample"
+    assert parsed.github_url == "https://github.com/aarav-sample"
