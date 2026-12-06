@@ -5,7 +5,7 @@ local `.env` file that is git-ignored. Nothing secret has a usable default.
 """
 from functools import lru_cache
 
-from pydantic import Field
+from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -51,6 +51,17 @@ class Settings(BaseSettings):
 
     # Uploads
     max_upload_mb: int = 5
+
+    # Abuse protection (see app/core/rate_limit.py)
+    rate_limit_enabled: bool = True
+
+    @model_validator(mode="after")
+    def _production_safety(self) -> "Settings":
+        # A forgotten JWT_SECRET would let anyone forge login tokens. Refuse to boot.
+        if self.environment == "production":
+            if self.jwt_secret == "dev-only-change-me" or len(self.jwt_secret) < 32:
+                raise ValueError("JWT_SECRET must be set to a random value of at least 32 characters in production.")
+        return self
 
     @property
     def cors_origin_list(self) -> list[str]:

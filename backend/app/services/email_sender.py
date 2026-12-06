@@ -55,7 +55,8 @@ def resolve_test_recipient(db: Session, settings: Settings) -> str:
 
 def build_message(outreach: Outreach, sender: str, recipient: str) -> EmailMessage:
     msg = EmailMessage()
-    msg["Subject"] = f"[ReachPilot TEST] {outreach.subject}"
+    subject = " ".join(outreach.subject.split())  # defence in depth: never put CR/LF in a header
+    msg["Subject"] = f"[ReachPilot TEST] {subject}"
     msg["From"] = formataddr(("ReachPilot (test mode)", sender))
     msg["To"] = recipient
     msg["Message-ID"] = make_msgid(domain="reachpilot.local")

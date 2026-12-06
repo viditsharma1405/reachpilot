@@ -124,6 +124,8 @@ export interface Recommendations {
   semantic_method: string;
   weights: Record<string, number>;
   results: Match[];
+  stale: boolean;
+  computed_at: string | null;
 }
 
 export interface FounderDetail {

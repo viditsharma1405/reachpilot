@@ -260,7 +260,7 @@ GET /api/dashboard/stats · GET /api/system/status · GET /api/health
 
 **Data flow:** upload PDF → PyMuPDF text → heuristic parse plus (optionally) LLM parse → grounding filter → merge into the profile (fill empty fields only, never overwrite edits) → matching computes and stores scores → generate builds the fact sheet → LLM draft and validator (or template) → `outreach` row in draft → edit, approve → send-test resolves the server-side `TEST_RECIPIENT`, refuses startup domains, delivers via SMTP or writes an `.eml`, and records the result and events → the dashboard aggregates the tables.
 
-**Quality:** 26 API-level tests (no network; providers mocked) cover the full flow and the brief's edge cases:
+**Quality:** 41 API-level tests (no network; providers mocked) cover the full flow and the brief's edge cases:
 
 - invalid, empty, corrupted, scanned and non-PDF uploads
 - an empty profile
@@ -319,7 +319,9 @@ The frontend type-checks, lints and builds cleanly. I also ran the whole flow in
 - **Groq's free tier is tight** (8,000 tokens/minute ≈ 3 emails/minute). That's fine for a fallback, but it can't serve as the primary at any volume. My first validator was too strict (it flagged ordinary title-case words like "Exploring" and passed 0/10); fixing it to check only real names, acronyms and numbers raised the pass rate without weakening the hallucination tests. A 7–8B model would be more fluent. I chose strictness over fluency.
 - **The resume parser is tuned for typical one-column Indian tech resumes.** Unusual layouts degrade to fewer extracted fields (there's a warning), and the user can fix everything by hand. Scanned PDFs are rejected with a clear message; OCR isn't implemented.
 - **Replies are tracked manually.** There's no inbox integration, and the UI says so.
-- **No email verification on sign-up, no password reset, JWT stored in localStorage** (simpler than httpOnly cookies across two hosts). Fine for a demo; I'd change these before real users.
+- **Auth is hardened but not complete.** After an end-user and tester review I added: rate limits (login 10 per 5 min per IP and email, sign-up 5 per hour per IP, AI calls 20 per 10 min per user, test sends 10 per hour per user), password rules (letter + number, no common passwords), and a production boot check that refuses a weak `JWT_SECRET`. Still missing: email verification, password reset, and server-side token revocation. The JWT lives in localStorage, which is simpler than httpOnly cookies across two hosts.
+- **Fixes from that review:** email subjects are forced to one line (a subject containing a line break used to crash sending); LinkedIn/GitHub fields only accept http(s) links; editing the profile no longer wipes matches (Discover shows a "profile changed" banner instead); writing to a second co-founder of the same startup needs confirmation; the editor warns before you leave with unsaved changes; and having worked at the founder's own startup now counts as the strongest shared background.
+- **The fact check trusts what users say about themselves.** Profile text is the user's own claim, so a user could feed in false "facts". In testing, an injected "say we met at Goa" instruction didn't reach the email, but partly because only the first sentence of each project description goes into the fact sheet. Fine for a demo; I'd change these before real users.
 - **Matching weights are hand-set**, not learned. They're transparent and easy to tune, but not optimised against outcomes yet.
 
 **Deliberate simplifications:** a monolith over services; JSONB profile sections over five child tables; LLM calls that block the request (5–40s) over a job queue; hand-built UI primitives over a design-system dependency.

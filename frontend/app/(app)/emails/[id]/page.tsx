@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Check, CheckCircle2, ChevronDown, Copy, FlaskConical, Info, RefreshCw, Save, Send, TriangleAlert } from "lucide-react";
+import { ArrowLeft, Check, CheckCircle2, ChevronDown, Copy, ExternalLink, FlaskConical, Info, RefreshCw, Save, Send, TriangleAlert } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -10,6 +10,7 @@ import { Avatar, ErrorState, STATUS_LABEL, StatusBadge } from "@/components/comm
 import { Alert, Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input, Label, Modal, Select, Skeleton, Textarea } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
 import { useApi } from "@/lib/hooks";
+import { useUnsavedWarning } from "@/lib/use-unsaved-warning";
 import { cn, formatDate } from "@/lib/utils";
 import type { Outreach, OutreachStatus, SystemStatus } from "@/types";
 
@@ -47,6 +48,9 @@ export default function EmailPage() {
     if (o) { setSubject(o.subject); setBody(o.body); }
   }, [o]);
 
+  // Hooks must run before any early return.
+  useUnsavedWarning(!!o && (subject !== "" || body !== "") && (subject !== o.subject || body !== o.body));
+
   if (error) return <ErrorState message={error} onRetry={reload} />;
   if (loading || !o) return <div className="grid gap-6 lg:grid-cols-[1fr_340px]"><Skeleton className="h-[520px]" /><Skeleton className="h-80" /></div>;
 
@@ -76,6 +80,11 @@ export default function EmailPage() {
     if (dirty && !confirm("Discard your edits and regenerate?")) return;
     return run("regen", async () => setData(await api<Outreach>("/api/emails/generate", { method: "POST", body: { founder_id: o.founder_id, regenerate: true, tone } })), "New draft generated");
   };
+  const approvedOrLater = ["approved", "sent_test", "follow_up", "replied"].includes(o.status) && !dirty;
+  // Opens a Gmail compose window with subject + body filled and NO recipient: the user decides
+  // whether and to whom to send, from their own account. ReachPilot itself never emails founders.
+  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
   const copy = async () => {
     await navigator.clipboard.writeText(`Subject: ${subject}\n\n${body}`);
     toast.success("Copied to clipboard");
@@ -106,6 +115,15 @@ export default function EmailPage() {
         </div>
         <div className="flex flex-wrap gap-2">
           <Button variant="secondary" size="sm" onClick={copy}><Copy />Copy</Button>
+          {approvedOrLater ? (
+            <Button variant="secondary" size="sm" asChild>
+              <a href={gmailUrl} target="_blank" rel="noopener noreferrer" title="Opens a Gmail draft with no recipient. You choose whether to send it.">
+                <ExternalLink />Open in Gmail
+              </a>
+            </Button>
+          ) : (
+            <Button variant="secondary" size="sm" disabled title="Approve the email first"><ExternalLink />Open in Gmail</Button>
+          )}
           {editable && <Button variant="secondary" size="sm" onClick={save} disabled={!dirty} loading={busy === "save"}><Save />Save draft</Button>}
           {editable && o.status !== "approved" && <Button size="sm" onClick={approve} loading={busy === "approve"}><Check />Approve</Button>}
           {(o.status === "approved" || o.status === "follow_up") && !dirty && (

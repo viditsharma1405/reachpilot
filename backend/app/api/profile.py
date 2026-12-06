@@ -5,6 +5,7 @@ from fastapi.concurrency import run_in_threadpool
 from sqlalchemy.orm import Session
 
 from app.api.deps import current_user
+from app.core import rate_limit
 from app.core.config import get_settings
 from app.core.database import get_db
 from app.models import User
@@ -31,6 +32,7 @@ def update_profile(data: ProfileUpdate, user: User = Depends(current_user), db: 
 async def upload_resume(
     file: UploadFile = File(...), user: User = Depends(current_user), db: Session = Depends(get_db)
 ) -> ResumeParseResult:
+    rate_limit.check("ai", str(user.id))
     settings = get_settings()
     max_bytes = settings.max_upload_mb * 1024 * 1024
     name = (file.filename or "resume.pdf").replace("/", "_").replace("\\", "_")

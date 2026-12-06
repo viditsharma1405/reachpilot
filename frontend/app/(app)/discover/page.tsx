@@ -133,7 +133,15 @@ function Discover() {
         subtitle={data && data.total > 0 ? <>{data.total} founders ranked for you · {data.semantic_method.startsWith("embeddings") ? "semantic embeddings" : "TF-IDF similarity"} + structured matching</> : "Founders from our curated Indian startup database, ranked by relevance to you."}
         actions={<Button variant="secondary" onClick={recompute} loading={recomputing}><RefreshCw />Re-run matching</Button>} />
 
-      {params.get("fresh") && data && data.total > 0 && (
+      {data?.stale && (
+        <Alert tone="amber" className="mb-5" title="Your profile changed since these matches were calculated">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span>Scores and reasons below reflect your previous profile.</span>
+            <Button size="sm" onClick={recompute} loading={recomputing}><RefreshCw />Update matches</Button>
+          </div>
+        </Alert>
+      )}
+      {params.get("fresh") && data && data.total > 0 && !data.stale && (
         <Alert tone="green" className="mb-5" title="Your matches are ready">Start with the top few — open a profile to see why they match, then generate an email.</Alert>
       )}
 

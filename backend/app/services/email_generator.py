@@ -329,6 +329,9 @@ def _commonality_in_email(c: str) -> str:
     m = re.match(r"You both have worked at (.+)", c)
     if m:
         return f"we've both worked at {m.group(1)}"
+    m = re.match(r"You've worked at (.+?), the company", c)
+    if m:
+        return f"I've already worked at {m.group(1)}, so I know the product from the inside"
     return _lower_first(c)
 
 
@@ -339,7 +342,11 @@ def template_draft(fs: FactSheet, tone: str) -> EmailDraft:
 
     intro = f"I'm {c['name'] or 'a job seeker'}, {_status_line(c)}."
     if fs.commonalities:
-        intro = f"I'm {c['name']}, {_status_line(c)} — I noticed {_commonality_in_email(fs.commonalities[0])}."
+        common = _commonality_in_email(fs.commonalities[0])
+        if common.startswith("I've already worked at"):
+            intro = f"I'm {c['name']}, {_status_line(c)} — and {common}."
+        else:
+            intro = f"I'm {c['name']}, {_status_line(c)} — I noticed {common}."
         notes.append(f"Opened with a verified shared background: {fs.commonalities[0]}.")
 
     company_text = (f["industry"] + " " + " ".join(f["tags"]) + " " + f["description"]).lower()
@@ -378,7 +385,9 @@ def template_draft(fs: FactSheet, tone: str) -> EmailDraft:
         body += f"\n{links}"
     body = re.sub(r"\n{3,}", "\n\n", body)
 
-    if fs.commonalities and "studied" in fs.commonalities[0]:
+    if fs.commonalities and fs.commonalities[0].startswith("You've worked at"):
+        subject = f"{f['company']} alum — {role} conversation"[:110]
+    elif fs.commonalities and "studied" in fs.commonalities[0]:
         subject = f"Fellow {fs.commonalities[0].split(' at ', 1)[1]} alum — {role} at {f['company']}"[:110]
     elif proj:
         subject = f"{role} at {f['company']} — built {proj['name']}"[:110]
@@ -420,4 +429,4 @@ def generate(profile: CandidateProfile, founder: Founder, match: MatchResult | N
             warnings.append("No AI provider was available — generated from a fact-only template.")
         residual = [p for p in validate_draft(draft, fs) if "too" in p]
         warnings += [f"Template {p}" for p in residual]
-    return GeneratedEmail(draft.subject.strip(), draft.body.strip(), draft.personalization[:6], fs.lines, method, warnings)
+    return GeneratedEmail(" ".join(draft.subject.split()), draft.body.strip(), draft.personalization[:6], fs.lines, method, warnings)

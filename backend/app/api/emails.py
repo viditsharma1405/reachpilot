@@ -4,6 +4,7 @@ from fastapi.concurrency import run_in_threadpool
 from sqlalchemy.orm import Session, joinedload
 
 from app.api.deps import current_user
+from app.core import rate_limit
 from app.core.config import get_settings
 from app.core.database import get_db
 from app.models import Outreach, User
@@ -20,12 +21,13 @@ def _raise(exc: OutreachError):
 
 @router.post("/emails/generate", response_model=OutreachOut)
 async def generate_email(data: GenerateEmailIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    rate_limit.check("ai", str(user.id))
     profile = profile_service.get_or_create(db, user)
     if not (profile.name and (profile.skills or profile.projects or profile.experience or profile.education)):
         raise HTTPException(400, "Add your name and at least your skills, a project or education before generating emails.")
     try:
         o = await run_in_threadpool(outreach_service.generate, db, user.id, profile, data.founder_id,
-                                    data.objective, data.tone, data.regenerate)
+                                    data.objective, data.tone, data.regenerate, data.confirm_same_company)
     except OutreachError as exc:
         _raise(exc)
     return outreach_service.to_out(db, o)
@@ -61,6 +63,7 @@ def approve_email(outreach_id: int, user: User = Depends(current_user), db: Sess
 
 @router.post("/emails/{outreach_id}/send-test", response_model=SendResultOut)
 async def send_test_email(outreach_id: int, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    rate_limit.check("send_test", str(user.id))
     try:
         o = outreach_service.get_owned(db, user.id, outreach_id)
         ok, message = await run_in_threadpool(outreach_service.send_test, db, o, get_settings())

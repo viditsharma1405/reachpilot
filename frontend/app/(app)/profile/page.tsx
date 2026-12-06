@@ -33,7 +33,7 @@ export default function ProfilePage() {
       if (rematch) {
         await api("/api/matching/recommendations", { method: "POST" });
         toast.success("Profile saved and recommendations refreshed");
-      } else toast.success("Profile saved");
+      } else toast.success("Profile saved", { description: "Use “Save & re-match” to refresh your recommendations." });
     } catch (e) {
       toast.error(e instanceof ApiError ? e.message : "Save failed");
     } finally {

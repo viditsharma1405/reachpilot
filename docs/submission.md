@@ -12,7 +12,7 @@
 
 | Required | Status | Where |
 |---|---|---|
-| Working tool: background → ranked people → profile → personalised email → review/edit → test send → tracking | ✅ Built, tested end to end in a browser and with 26 API tests | app |
+| Working tool: background → ranked people → profile → personalised email → review/edit → test send → tracking | ✅ Built, tested end to end in a browser and with 41 API tests | app |
 | Own database of Indian startups, self-sourced | ✅ 33 startups / 74 founders with citations | `data/` |
 | How to find and verify founder emails, cost per 1,000 | ✅ Implemented MX + patterns; designed SMTP and vendor tiers; cost table | `docs/methodology.md` §3 |
 | Open-source models / free tools only, no API keys needed | ✅ Free tiers: Gemini (primary) → Groq `gpt-oss-120b` (fallback) → Ollama; the app runs with **no** keys via templates + TF-IDF | `app/services/llm.py` |

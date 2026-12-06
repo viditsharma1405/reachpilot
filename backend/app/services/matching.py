@@ -160,8 +160,14 @@ def find_commonalities(p: CandidateProfile, f: Founder) -> list[str]:
                 break
     for exp in p.experience or []:
         comp = exp.get("company", "")
+        if not comp:
+            continue
+        # Strongest tie of all: the candidate has worked at the founder's own startup.
+        if same_org(comp, f.startup.name):
+            out.insert(0, f"You've worked at {f.startup.name}, the company {f.full_name.split()[0]} co-founded")
+            continue
         for fc in f.previous_companies or []:
-            if comp and same_org(comp, fc):
+            if same_org(comp, fc):
                 out.append(f"You both have worked at {fc}")
                 break
     return list(dict.fromkeys(out))

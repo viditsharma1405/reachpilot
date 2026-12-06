@@ -1,3 +1,4 @@
+import re
 from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -62,7 +63,21 @@ class ProfileBase(BaseModel):
 
 
 class ProfileUpdate(ProfileBase):
-    pass
+    # Validated on input only, so legacy stored values can still be read and fixed.
+    @field_validator("linkedin_url", "github_url")
+    @classmethod
+    def _http_url(cls, v: str) -> str:
+        """Only plain http(s) links: blocks javascript:/data: URLs. Bare domains get https:// added."""
+        v = (v or "").strip()
+        if not v:
+            return ""
+        if re.match(r"^[a-z][a-z0-9+.-]*:", v, re.I) and not re.match(r"^https?://", v, re.I):
+            raise ValueError("must be an http(s) link")
+        if not re.match(r"^https?://", v, re.I):
+            v = "https://" + v
+        if not re.match(r"^https?://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(/[^\s<>\"']*)?$", v):
+            raise ValueError("must be a valid web address")
+        return v
 
 
 class ProfileOut(ProfileBase):

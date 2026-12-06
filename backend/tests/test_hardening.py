@@ -1,0 +1,114 @@
+"""Regression tests for the issues found in the end-user / tester review."""
+import pytest
+from pydantic import ValidationError
+
+from app.core import rate_limit
+from app.core.config import Settings, get_settings
+from tests.test_flow import _setup_profile, _top_founder
+
+
+# ---------------------------------------------------------------- 1. header injection + URLs
+def test_subject_line_breaks_are_stripped_and_send_works(client, auth):
+    founder = _top_founder(client, auth)
+    e = client.post("/api/emails/generate", headers=auth, json={"founder_id": founder["id"]}).json()
+    r = client.put(f"/api/emails/{e['id']}", headers=auth, json={"subject": "Hi\r\nBcc: victim@example.com", "body": e["body"]})
+    assert r.status_code == 200 and r.json()["subject"] == "Hi Bcc: victim@example.com"
+    client.post(f"/api/emails/{e['id']}/approve", headers=auth)
+    r = client.post(f"/api/emails/{e['id']}/send-test", headers=auth)
+    assert r.status_code == 200 and r.json()["ok"], r.text
+
+
+def test_profile_urls_validated(client, auth):
+    for bad in ("javascript:alert(1)", "data:text/html,hi", "not a url"):
+        r = client.put("/api/profile", headers=auth, json={"name": "T", "linkedin_url": bad})
+        assert r.status_code == 422, bad
+    r = client.put("/api/profile", headers=auth, json={"name": "T", "github_url": "github.com/someone"})
+    assert r.status_code == 200 and r.json()["github_url"] == "https://github.com/someone"
+
+
+# ---------------------------------------------------------------- 2. rate limits
+@pytest.fixture()
+def limits_on(monkeypatch):
+    monkeypatch.setattr(get_settings(), "rate_limit_enabled", True)
+    rate_limit.reset()
+    yield
+    rate_limit.reset()
+
+
+def test_login_brute_force_is_throttled(client, auth, limits_on):
+    me = client.get("/api/auth/me", headers=auth).json()["email"]
+    codes = [client.post("/api/auth/login", json={"email": me, "password": f"wrong{i}"}).status_code for i in range(12)]
+    assert codes[:10] == [401] * 10 and codes[10] == 429
+    r = client.post("/api/auth/login", json={"email": me, "password": "wrong"})
+    assert r.status_code == 429 and int(r.headers["Retry-After"]) > 0
+
+
+def test_registration_and_ai_calls_are_throttled(client, auth, limits_on, monkeypatch):
+    codes = [client.post("/api/auth/register", json={"email": f"spam{i}@example.org", "password": "spam-pass-1",
+                                                     "full_name": "S"}).status_code for i in range(6)]
+    assert codes[:5] == [201] * 5 and codes[5] == 429
+    monkeypatch.setitem(rate_limit.LIMITS, "ai", (2, 600))
+    founder = _top_founder(client, auth)  # resume upload = 1 AI call
+    assert client.post("/api/emails/generate", headers=auth, json={"founder_id": founder["id"]}).status_code == 200
+    r = client.post("/api/emails/generate", headers=auth, json={"founder_id": founder["id"], "regenerate": True})
+    assert r.status_code == 429
+
+
+# ---------------------------------------------------------------- 3. secrets + passwords
+@pytest.mark.parametrize("pw", ["aaaaaaaa", "password1", "abcdefgh", "12345678"])
+def test_weak_passwords_rejected(client, pw):
+    r = client.post("/api/auth/register", json={"email": f"w{abs(hash(pw))}@example.org", "password": pw, "full_name": "W"})
+    assert r.status_code == 422
+
+
+def test_production_refuses_default_jwt_secret():
+    with pytest.raises(ValidationError):
+        Settings(environment="production", jwt_secret="dev-only-change-me")
+    with pytest.raises(ValidationError):
+        Settings(environment="production", jwt_secret="tooshort-but-8+")
+    assert Settings(environment="production", jwt_secret="x" * 40).environment == "production"
+
+
+# ---------------------------------------------------------------- 4. same-company warning
+def test_second_cofounder_requires_confirmation(client, auth):
+    _setup_profile(client, auth)
+    client.post("/api/matching/recommendations", headers=auth)
+    results = client.get("/api/matching/recommendations?limit=200", headers=auth).json()["results"]
+    by_co: dict[int, list[int]] = {}
+    for m in results:
+        by_co.setdefault(m["founder"]["startup"]["id"], []).append(m["founder"]["id"])
+    a, b = next(v for v in by_co.values() if len(v) >= 2)[:2]
+    assert client.post("/api/emails/generate", headers=auth, json={"founder_id": a}).status_code == 200
+    r = client.post("/api/emails/generate", headers=auth, json={"founder_id": b})
+    assert r.status_code == 428 and "already have an email" in r.json()["detail"]
+    r = client.post("/api/emails/generate", headers=auth, json={"founder_id": b, "confirm_same_company": True})
+    assert r.status_code == 200
+
+
+# ---------------------------------------------------------------- 5. matches survive a save
+def test_profile_save_keeps_matches_and_flags_stale(client, auth):
+    prof = _setup_profile(client, auth)
+    client.post("/api/matching/recommendations", headers=auth)
+    assert client.get("/api/matching/recommendations", headers=auth).json()["stale"] is False
+    for k in ("resume_filename", "extraction_method", "updated_at", "completeness", "missing_fields"):
+        prof.pop(k, None)
+    client.put("/api/profile", headers=auth, json={**prof, "headline": "small edit"})
+    r = client.get("/api/matching/recommendations", headers=auth).json()
+    assert r["total"] > 0 and r["stale"] is True
+    client.post("/api/matching/recommendations", headers=auth)
+    assert client.get("/api/matching/recommendations", headers=auth).json()["stale"] is False
+
+
+# ---------------------------------------------------------------- 7. worked at the founder's company
+def test_ex_employee_tie_is_a_commonality(client, auth):
+    client.put("/api/profile", headers=auth, json={
+        "name": "Priya Nair", "skills": ["Python", "SQL"], "target_roles": ["Product Manager"],
+        "preferred_industries": ["Fintech"],
+        "experience": [{"company": "Razorpay", "title": "Product Intern", "start": "2025", "end": "2025",
+                        "description": "Worked on the payouts dashboard"}]})
+    recs = client.post("/api/matching/recommendations", headers=auth).json()["results"]
+    rz = [m for m in recs if m["founder"]["startup"]["name"] == "Razorpay"]
+    assert rz and all(m["commonalities"] and "worked at Razorpay" in m["commonalities"][0] for m in rz)
+    assert all(m["components"]["commonality_bonus"] >= 6 for m in rz)
+    e = client.post("/api/emails/generate", headers=auth, json={"founder_id": rz[0]["founder"]["id"]}).json()
+    assert "I've already worked at Razorpay" in e["body"], e["body"]

@@ -1,10 +1,11 @@
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from fastapi.concurrency import run_in_threadpool
+from sqlalchemy import func
 from sqlalchemy.orm import Session, joinedload
 
 from app.api.deps import current_user
 from app.core.database import get_db
-from app.models import Founder, MatchResult, Outreach, Startup, User
+from app.models import CandidateProfile, Founder, MatchResult, Outreach, Startup, User
 from app.schemas.common import FounderOut, MatchComponents, MatchOut, RecommendationsOut
 from app.services import matching, profile_service
 from app.utils.taxonomy import ROLE_FAMILIES, role_family
@@ -71,5 +72,8 @@ def _query(db: Session, user: User, industry: str | None = None, location: str |
                     or set(spec["skills"]) & set(r.matched_skills)]
     total = len(rows)
     method = rows[0].semantic_method if rows else "none"
+    computed_at = db.query(func.max(MatchResult.computed_at)).filter(MatchResult.user_id == user.id).scalar()
+    updated_at = db.query(CandidateProfile.updated_at).filter_by(user_id=user.id).scalar()
+    stale = bool(computed_at and updated_at and updated_at > computed_at)
     return RecommendationsOut(total=total, semantic_method=method, weights=matching.WEIGHTS,
-                              results=_serialise(db, user.id, rows[:limit]))
+                              results=_serialise(db, user.id, rows[:limit]), stale=stale, computed_at=computed_at)

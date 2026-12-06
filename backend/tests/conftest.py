@@ -6,6 +6,7 @@ os.environ["DATABASE_URL"] = os.environ.get("TEST_DATABASE_URL", "postgresql+psy
 os.environ["LLM_ENABLED"] = "false"  # deterministic: template + TF-IDF paths
 os.environ["GEMINI_API_KEY"] = ""     # never use a developer's real keys in tests
 os.environ["GROQ_API_KEY"] = ""
+os.environ["RATE_LIMIT_ENABLED"] = "false"  # enabled explicitly in test_hardening.py
 os.environ["EMAIL_BACKEND"] = "file"
 os.environ["TEST_RECIPIENT"] = "me.tester@example.org"
 os.environ["OUTBOX_DIR"] = tempfile.mkdtemp(prefix="rp-outbox-")

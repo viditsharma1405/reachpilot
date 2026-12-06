@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 
-from app.models import CandidateProfile, MatchResult, User
+from app.models import CandidateProfile, User
 from app.schemas.profile import ProfileOut, ProfileUpdate
 from app.services.resume_parser import ParsedResume
 from app.utils.taxonomy import canonical_skills
@@ -42,16 +42,12 @@ def to_out(profile: CandidateProfile) -> ProfileOut:
     return out
 
 
-def _invalidate_matches(db: Session, user_id: int) -> None:
-    db.query(MatchResult).filter_by(user_id=user_id).delete()
-
-
 def update(db: Session, profile: CandidateProfile, data: ProfileUpdate) -> CandidateProfile:
     payload = data.model_dump()
     payload["skills"] = canonical_skills(payload["skills"])
     for key, value in payload.items():
         setattr(profile, key, value)
-    _invalidate_matches(db, profile.user_id)  # stale scores must not survive a profile edit
+    # Matches are kept; the API reports them as stale until the user re-runs matching.
     db.commit()
     db.refresh(profile)
     return profile
@@ -73,7 +69,6 @@ def merge_parsed(db: Session, profile: CandidateProfile, parsed: ParsedResume, f
     profile.resume_filename = filename[:255]
     profile.resume_text = parsed.text[:50000]
     profile.extraction_method = parsed.method
-    _invalidate_matches(db, profile.user_id)
     db.commit()
     db.refresh(profile)
     return profile

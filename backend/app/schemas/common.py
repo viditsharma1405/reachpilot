@@ -1,15 +1,32 @@
 from datetime import date, datetime
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
 from app.schemas.profile import ProfileOut  # noqa: F401  (re-export convenience)
 
 
 # ---------- auth ----------
+COMMON_PASSWORDS = {
+    "password", "password1", "password123", "12345678", "123456789", "1234567890", "qwerty123", "qwertyuiop",
+    "iloveyou1", "welcome1", "admin123", "letmein1", "abc12345", "11111111", "00000000", "passw0rd", "india123",
+}
+
+
 class RegisterIn(BaseModel):
     email: EmailStr
     password: str = Field(min_length=8, max_length=72)
     full_name: str = Field(min_length=1, max_length=120)
+
+    @field_validator("password")
+    @classmethod
+    def _strong_enough(cls, v: str) -> str:
+        if v.lower() in COMMON_PASSWORDS:
+            raise ValueError("This password is too common. Choose another one.")
+        if len(set(v)) < 4:
+            raise ValueError("Use at least 4 different characters.")
+        if not (any(c.isalpha() for c in v) and any(c.isdigit() for c in v)):
+            raise ValueError("Use at least one letter and one number.")
+        return v
 
 
 class LoginIn(BaseModel):
@@ -129,6 +146,8 @@ class RecommendationsOut(BaseModel):
     semantic_method: str
     weights: dict[str, float]
     results: list[MatchOut]
+    stale: bool = False          # profile changed after these scores were computed
+    computed_at: datetime | None = None
 
 
 # ---------- email discovery ----------
@@ -156,11 +175,26 @@ class GenerateEmailIn(BaseModel):
     objective: str | None = Field(default=None, max_length=300)
     tone: str = Field(default="warm", pattern="^(warm|direct|formal)$")
     regenerate: bool = False
+    confirm_same_company: bool = False
+
+
+def single_line(v: str) -> str:
+    """Email subjects are a single header line: collapse CR/LF/tabs (prevents header injection and crashes)."""
+    import re as _re
+    return _re.sub(r"[\r\n\t\x00-\x1f]+", " ", v).strip()
 
 
 class EmailUpdateIn(BaseModel):
     subject: str = Field(min_length=1, max_length=200)
     body: str = Field(min_length=1, max_length=5000)
+
+    @field_validator("subject")
+    @classmethod
+    def _one_line(cls, v: str) -> str:
+        v = single_line(v)
+        if not v:
+            raise ValueError("Subject can't be empty")
+        return v
 
 
 class StatusUpdateIn(BaseModel):

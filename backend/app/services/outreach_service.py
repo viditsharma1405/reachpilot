@@ -62,7 +62,7 @@ def to_out(db: Session, o: Outreach) -> OutreachOut:
 
 
 def generate(db: Session, user_id: int, profile: CandidateProfile, founder_id: int,
-             objective: str | None, tone: str, regenerate: bool) -> Outreach:
+             objective: str | None, tone: str, regenerate: bool, confirm_same_company: bool = False) -> Outreach:
     founder = db.query(Founder).options(joinedload(Founder.startup)).filter_by(id=founder_id).one_or_none()
     if founder is None:
         raise OutreachError("Founder not found.", 404)
@@ -73,6 +73,16 @@ def generate(db: Session, user_id: int, profile: CandidateProfile, founder_id: i
             "Open it to edit, or regenerate it.", 409)
     if existing and existing.status in ("sent_test", "replied", "follow_up"):
         raise OutreachError("This email was already sent. Regenerating it would rewrite history.", 409)
+    if not existing and not confirm_same_company:
+        # Founders of the same startup compare notes: emailing all of them reads as spam.
+        siblings = (db.query(Outreach).join(Founder, Outreach.founder_id == Founder.id)
+                    .filter(Outreach.user_id == user_id, Outreach.startup_id == founder.startup_id,
+                            Outreach.status != "rejected").all())
+        if siblings:
+            names = ", ".join(o.founder.full_name for o in siblings)
+            raise OutreachError(
+                f"You already have an email to {names} at {founder.startup.name}. Writing to several co-founders "
+                "of the same startup usually looks like mass outreach. Continue anyway?", 428)
 
     match = db.query(MatchResult).filter_by(user_id=user_id, founder_id=founder_id).one_or_none()
     g = email_generator.generate(profile, founder, match, objective, tone)

@@ -25,7 +25,7 @@ Built for the Proofr Founding Full-Stack Tech Internship assignment, using [mppe
 | **Founder profiles** | Background, education, past companies, company details, sources, verification badges, "not publicly available" labels, co-founders, and a live **email-discovery** panel (MX lookup + clearly-labelled pattern guesses). |
 | **Email generation** | Fact sheet → LLM provider chain (Gemini → Groq → Ollama) → validator (proper nouns and numbers must come from the fact sheet, no clichés, 60–170 words) → retry → deterministic template fallback. Shows which path ran, the personalisation choices, and the exact fact sheet. Edit, regenerate (warm/direct/formal), copy, save, approve. |
 | **Test sending** | Preview + confirmation → SMTP (e.g. Gmail app password) or a local `.eml` outbox. Errors recorded; attempts counted. |
-| **Outreach tracking** | Draft → Approved → Sent (test) → Replied / Follow-up / Rejected, with enforced transitions, duplicate prevention (one outreach per founder), notes, and a full event timeline. |
+| **Outreach tracking** | Draft → Approved → Sent (test) → Replied / Follow-up / Rejected, with enforced transitions, duplicate prevention (one outreach per founder, and a confirmation before writing to a second co-founder of the same startup), notes, and a full event timeline. Approved emails can be opened as a Gmail draft with no recipient. |
 | **Dashboard** | Live counts (startups, founders, recommendations, drafts, approved, sent, follow-ups, replies), funnel chart, top matches, recent activity, database coverage. |
 
 ## Screenshots
@@ -63,7 +63,7 @@ reachpilot/
 │   ├── app/{api,core,models,schemas,services,utils}
 │   ├── migrations/          # Alembic
 │   ├── seed/seed.py         # loads data/startups.json (+ --check-mx)
-│   └── tests/               # 26 API tests + sample resume generator
+│   └── tests/               # 41 API tests + sample resume generator
 ├── frontend/
 │   ├── app/                 # routes: (auth), (app)/dashboard, discover, founders/[id], emails/[id], outreach, ...
 │   ├── components/ lib/ types/
@@ -160,7 +160,7 @@ Secrets live only in `backend/.env` and `frontend/.env.local`, both git-ignored.
 
 ```bash
 createdb reachpilot_test
-cd backend && uv run pytest -q          # 26 tests (no network; providers mocked)
+cd backend && uv run pytest -q          # 41 tests (no network; providers mocked)
 cd frontend && npx tsc --noEmit && npm run lint && npm run build
 ```
 
@@ -187,5 +187,7 @@ The hosted demo uses Gemini/Groq for writing and extraction. Semantic matching t
 - **Free-tier rate limits:** Groq allows 8,000 tokens/min (≈ 3 emails/min). Under heavy use, requests move down the chain to Ollama or templates.
 - **Resume parser** is tuned for one-column tech resumes. No OCR for scanned PDFs.
 - **Replies are tracked manually.** No inbox integration.
-- **Demo-grade auth:** no email verification or password reset; JWT in localStorage.
+- **Auth is hardened but not complete:** rate-limited login and sign-up, password strength rules, and a server that won't boot in production with a weak `JWT_SECRET`. Still missing: email verification, password reset, and server-side logout (a token stays valid for up to 24 hours).
+- **Rate limits are in-process memory:** correct for a single instance (Render free tier). With several instances they'd need Redis.
+- **Test sends share one inbox:** every user's test emails go to the server's `TEST_RECIPIENT` (capped at 10 sends per user per hour).
 - **LLM calls block the request** (~2–10s with cloud providers, 5–40s locally). A job queue would fix this.

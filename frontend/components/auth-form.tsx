@@ -25,6 +25,8 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
     e.preventDefault();
     setError(null);
     if (mode === "register" && form.password.length < 8) return setError("Password must be at least 8 characters.");
+    if (mode === "register" && !(/[a-z]/i.test(form.password) && /\d/.test(form.password)))
+      return setError("Use at least one letter and one number in your password.");
     setBusy(true);
     try {
       if (mode === "login") await login(form.email, form.password);
@@ -62,7 +64,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
               <Input id="password" type="password" required minLength={mode === "register" ? 8 : 1} maxLength={72}
                 autoComplete={mode === "login" ? "current-password" : "new-password"} value={form.password}
                 onChange={(e) => setForm({ ...form, password: e.target.value })} />
-              {mode === "register" && <p className="mt-1 text-[12px] text-muted-foreground">At least 8 characters.</p>}
+              {mode === "register" && <p className="mt-1 text-[12px] text-muted-foreground">At least 8 characters, with a letter and a number.</p>}
             </div>
             {error && <Alert tone="red">{error}</Alert>}
             <Button type="submit" className="w-full" loading={busy}>{mode === "login" ? "Log in" : "Create account"}</Button>
