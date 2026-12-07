@@ -26,7 +26,7 @@
 | No emails to real founders | ✅ Server-enforced test recipient |
 | Methodology Google Doc (9 headings, in order, anyone with link) | ⏳ Paste `docs/methodology.md` (see below) |
 | GitHub repo with README + screenshots | ⏳ Set your git identity, rewrite authors, push |
-| Hosted link | ⏳ Neon + Render + Vercel (last step) |
+| Hosted link | ✅ https://reachpilot-gamma.vercel.app (Vercel) · API on Render · Postgres on Neon |
 
 ## Before you submit (only you can do these)
 
@@ -37,7 +37,7 @@
    - how the fact check works (show the fact sheet + a repaired draft)
    - how the Gemini → Groq → template fallback works
    - why test sends can't reach founders (`email_sender.resolve_test_recipient`)
-4. **Fill the hosted link and GitHub link** into the doc header.
+4. ✅ Hosted link and GitHub link are in the methodology header (re-check them in the Google Doc copy).
 
 ## Google Doc
 

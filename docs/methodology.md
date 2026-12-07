@@ -2,7 +2,7 @@
 
 *A cold-outreach tool for reaching founders of Indian startups. Proofr Founding Full-Stack Tech Internship assignment.*
 
-**Links:** Tool: `<hosted link>` · Code: `<GitHub link>` · Screenshots: `docs/screenshots/` in the repo
+**Links:** Tool: https://reachpilot-gamma.vercel.app · Code: https://github.com/viditsharma1405/reachpilot · Screenshots: `docs/screenshots/` in the repo
 
 ---
 

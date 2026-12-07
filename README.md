@@ -6,6 +6,9 @@ ReachPilot is an AI-assisted cold-outreach tool for reaching founders of **India
 
 Built for the Proofr Founding Full-Stack Tech Internship assignment, using [mpped.com](https://mpped.com) as a reference. It's an original implementation: no code or UI copied, no paid APIs. AI uses free tiers (Gemini, with Groq as fallback) and is optional: with no keys set, the app still runs end to end.
 
+**Live demo:** https://reachpilot-gamma.vercel.app · API: https://reachpilot-api-9w62.onrender.com/docs  
+*(Free-tier hosting: the first request after ~15 min idle takes 30–60 s while the backend wakes up.)*
+
 > **Test mode only.** Emails are delivered *only* to the server-configured `TEST_RECIPIENT`. The send path never reads a founder's address and refuses any recipient on a startup's domain.
 
 - **Methodology (all 9 required sections):** [`docs/methodology.md`](docs/methodology.md)
